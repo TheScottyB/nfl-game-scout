@@ -23,7 +23,9 @@ YOUTUBE_API_HELPER = (
     / "youtube_api.py"
 )
 UPLOAD_INIT_URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
+VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
 MAX_TITLE_LEN = 100
+SAFE_VIDEO_ID_RE = __import__("re").compile(r"^[A-Za-z0-9_-]{6,32}$")
 
 
 def _load_access_token() -> str:
@@ -123,16 +125,46 @@ def upload_short(
     }
 
 
+def delete_video(video_id: str) -> dict[str, Any]:
+    vid = video_id.strip()
+    if not SAFE_VIDEO_ID_RE.fullmatch(vid):
+        raise ValueError(f"Invalid YouTube video ID: {video_id!r}")
+    token = _load_access_token()
+    req = urllib.request.Request(
+        f"{VIDEOS_URL}?id={vid}",
+        headers={"Authorization": f"Bearer {token}"},
+        method="DELETE",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            if resp.status not in (200, 204):
+                raise RuntimeError(f"Unexpected HTTP {resp.status} deleting video {vid}")
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="replace")[:500]
+        raise RuntimeError(f"Delete video {vid} failed (HTTP {exc.code}): {err_body}") from None
+    return {"deleted": True, "videoId": vid}
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Upload an NFL Game Scout Short to YouTube via Data API v3")
-    parser.add_argument("--file", required=True, type=Path, help="Path to MP4 file")
-    parser.add_argument("--title", required=True, help="Video title (<= 100 chars)")
+    parser = argparse.ArgumentParser(description="Upload or delete an NFL Game Scout Short on YouTube via Data API v3")
+    parser.add_argument("--file", type=Path, default=None, help="Path to MP4 file")
+    parser.add_argument("--title", default=None, help="Video title (<= 100 chars)")
     parser.add_argument("--description", default=None, help="Video description text")
     parser.add_argument("--description-file", type=Path, default=None, help="Path to text file with description")
     parser.add_argument("--privacy", choices=["public", "unlisted", "private"], default="public")
     parser.add_argument("--tags", default="NFL,NFLPredictions,AI,SportsAnalytics,Shorts", help="Comma-separated tags")
     parser.add_argument("--category-id", default="17", help="YouTube category ID (default: 17 Sports)")
+    parser.add_argument("--delete", default=None, help="YouTube video ID to permanently delete")
     args = parser.parse_args()
+
+    if args.delete:
+        if args.file is not None or args.title is not None:
+            raise ValueError("--delete cannot be combined with --file or --title")
+        print(json.dumps(delete_video(args.delete), indent=2))
+        return 0
+
+    if args.file is None or args.title is None:
+        raise ValueError("Provide --file and --title for upload (or --delete <videoId>)")
 
     if args.description_file is not None:
         description = args.description_file.read_text(encoding="utf-8")
