@@ -21,9 +21,11 @@ from __future__ import annotations
 import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+import hashlib
 from datetime import datetime, timedelta, timezone
 import html
+import io
 import json
 import math
 import os
@@ -111,6 +113,29 @@ def _safe_hex_color(value: str, fallback: str = "#22d3ee") -> str:
     if isinstance(value, str) and SAFE_HEX_RE.fullmatch(value.strip()):
         return value.strip()
     return fallback
+
+
+def _relative_luminance(hex_color: str) -> float:
+    r, g, b = (int(hex_color[i : i + 2], 16) / 255.0 for i in (1, 3, 5))
+
+    def _lin(c: float) -> float:
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+    return 0.2126 * _lin(r) + 0.7152 * _lin(g) + 0.0722 * _lin(b)
+
+
+def _ensure_readable_accent(hex_color: str, min_luminance: float = 0.22) -> str:
+    """Lighten dark team colors (e.g. navy #002244) so HUD pills/text stay readable on dark cards."""
+    clean = _safe_hex_color(hex_color)
+    r, g, b = (int(clean[i : i + 2], 16) for i in (1, 3, 5))
+    for _ in range(6):
+        candidate = f"#{r:02x}{g:02x}{b:02x}"
+        if _relative_luminance(candidate) >= min_luminance:
+            return candidate
+        r = min(255, round(r + (255 - r) * 0.25))
+        g = min(255, round(g + (255 - g) * 0.25))
+        b = min(255, round(b + (255 - b) * 0.25))
+    return f"#{r:02x}{g:02x}{b:02x}"
 
 
 def _safe_slug(value: str) -> str:
@@ -839,13 +864,14 @@ def _build_arena_faceoff_copy(active: list[dict[str, Any]], away_abbr: str, home
         name = _short_model_name(only)
         proj = only.get("projectedScore") or {"away": 0, "home": 0}
         winner = only.get("winnerAbbr") or home_abbr
+        win_pts, lose_pts = (proj["away"], proj["home"]) if winner == away_abbr else (proj["home"], proj["away"])
         spread_total = f"{only.get('spreadLean', winner)} • {only.get('totalLean', '')}".strip(" •")
         return (
             f"{name.upper()} • 100-PT ARENA",
             f"PICK: {winner}<br>{proj['away']} – {proj['home']}",
             spread_total,
             f"Locked by {name} on GitHub before kickoff. Graded out of 100 after final.",
-            f"Locked pick from {name}: {winner}, {away_abbr} {proj['away']} to {home_abbr} {proj['home']}.",
+            f"Locked pick from {name}: {winner}, {win_pts} to {lose_pts}.",
         )
 
     winners = [str(p.get("winnerAbbr") or "") for p in active]
@@ -867,8 +893,9 @@ def _build_arena_faceoff_copy(active: list[dict[str, Any]], away_abbr: str, home
         name = _short_model_name(p)
         proj = p.get("projectedScore") or {"away": 0, "home": 0}
         w = p.get("winnerAbbr") or home_abbr
+        win_pts, lose_pts = (proj["away"], proj["home"]) if w == away_abbr else (proj["home"], proj["away"])
         score_parts.append(f"{name}: {w} ({proj['away']}–{proj['home']})")
-        spoken_parts.append(f"{name} takes {w}, {proj['away']} to {proj['home']}")
+        spoken_parts.append(f"{name} takes {w}, {win_pts} to {lose_pts}")
 
     top_badge = f"{len(active)}-MODEL ARENA • 100-PT RECEIPTS"
     call_pill = " • ".join(pill_parts)[:52]
@@ -1111,6 +1138,8 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
         ),
     )
 
+    scenes = _apply_studio_narration(scenes, game.get("studioNarration"))
+
     return StudioCut(
         cut_id=gid,
         output_filename=f"{idx:02d}-{gid}-{slate_id}-studio.mp4",
@@ -1120,6 +1149,39 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
         yt_description=yt_desc,
         scenes=scenes,
     )
+
+
+def _apply_studio_narration(
+    scenes: tuple[StudioScene, ...], narration: dict[str, Any] | None
+) -> tuple[StudioScene, ...]:
+    """Swap templated voiceover lines for hand-written spoken lines from the slate (`studioNarration`).
+
+    The slate's scouting fields are written for the screen (slashes, ranges, abbreviations, stacked names);
+    read aloud they sound like a spreadsheet. `studioNarration` maps a scene slug to {speaker: line}.
+    On-screen text is unchanged.
+    """
+    if not narration:
+        return scenes
+    if not isinstance(narration, dict):
+        raise ValueError("studioNarration must be an object of {scene_slug: {speaker: text}}")
+    known = {sc.slug for sc in scenes}
+    unknown = sorted(set(narration) - known)
+    if unknown:
+        raise ValueError(f"studioNarration has unknown scene slugs {unknown}; expected some of {sorted(known)}")
+    out: list[StudioScene] = []
+    for sc in scenes:
+        lines = narration.get(sc.slug)
+        if not lines:
+            out.append(sc)
+            continue
+        if not isinstance(lines, dict):
+            raise ValueError(f"studioNarration[{sc.slug!r}] must map speaker -> text")
+        turns = []
+        for turn in sc.dialogue:
+            text = lines.get(turn.speaker)
+            turns.append(replace(turn, text=" ".join(str(text).split())) if text else turn)
+        out.append(replace(sc, dialogue=tuple(turns)))
+    return tuple(out)
 
 
 def _build_generic_supercut(slate_id: str, slate: dict[str, Any]) -> StudioCut:
@@ -1356,7 +1418,13 @@ def call_interactions(api_key: str, payload: dict, timeout_sec: int = 180) -> di
             if exc.code == 429 and ("limit: 0 " in err_body or "requests per day" in err_body):
                 raise last_err from None
             if exc.code in (429, 500, 502, 503, 504) and attempt < len(backoffs):
-                time.sleep(backoffs[attempt])
+                delay = backoffs[attempt]
+                retry_match = re.search(r"retry in (\d+(?:\.\d+)?)s", err_body, re.IGNORECASE)
+                if retry_match:
+                    parsed_sec = float(retry_match.group(1))
+                    if parsed_sec <= 75.0:
+                        delay = max(delay, min(parsed_sec + 2.0, 75.0))
+                time.sleep(delay)
                 continue
             raise last_err from None
         except (urllib.error.URLError, TimeoutError) as exc:
@@ -1483,6 +1551,14 @@ def synthesize_say_dialogue(scene: StudioScene, out_wav: Path) -> Path:
     return out_wav
 
 
+def tts_cache_key(scene: StudioScene) -> str:
+    """Hash of exactly what the TTS hears (post-pronunciation text, speaker, style, voices)."""
+    parts = [f"{t.speaker}|{t.style}|{apply_tts_pronunciations(t.text)}" for t in scene.dialogue]
+    route = "vertex" if os.environ.get("VERTEX_ACCESS_TOKEN") else "interactions"
+    route = "vertex-lines" if route == "vertex" else route
+    return hashlib.sha256((f"route:{route}\nvoices:Puck+Kore\n" + "\n".join(parts)).encode("utf-8")).hexdigest()
+
+
 def generate_scene_tts(
     api_key: str | None,
     scene: StudioScene,
@@ -1490,12 +1566,35 @@ def generate_scene_tts(
     force: bool,
     tts_backend: str = "auto",
     allow_say_fallback: bool = False,
+    allow_lite_tts: bool = False,
+) -> Path:
+    out = _generate_scene_tts_uncached(
+        api_key, scene, asset_dir, force, tts_backend, allow_say_fallback, allow_lite_tts
+    )
+    (asset_dir / f"{scene.slug}_vo.key.txt").write_text(tts_cache_key(scene), encoding="utf-8")
+    return out
+
+
+def _generate_scene_tts_uncached(
+    api_key: str | None,
+    scene: StudioScene,
+    asset_dir: Path,
+    force: bool,
+    tts_backend: str,
+    allow_say_fallback: bool,
+    allow_lite_tts: bool,
 ) -> Path:
     out_wav = asset_dir / f"{scene.slug}_vo.wav"
     meta_file = asset_dir / f"{scene.slug}_vo.source.txt"
-    if out_wav.exists() and not force and out_wav.stat().st_size > 10_000:
+    key_file = asset_dir / f"{scene.slug}_vo.key.txt"
+    spoken_key = tts_cache_key(scene)
+    cached_key = key_file.read_text(encoding="utf-8").strip() if key_file.exists() else ""
+    if out_wav.exists() and not force and out_wav.stat().st_size > 10_000 and cached_key == spoken_key:
         print(f"[cache] tts  {asset_dir.name}/{scene.slug} -> {out_wav.name}")
         return out_wav
+    if out_wav.exists() and cached_key != spoken_key and not force:
+        print(f"[stale] tts  {asset_dir.name}/{scene.slug}: spoken text changed, re-recording")
+    key_file.unlink(missing_ok=True)
 
     if tts_backend == "say":
         synthesize_say_dialogue(scene, out_wav)
@@ -1525,10 +1624,16 @@ def generate_scene_tts(
         }
         for turn in scene.dialogue
     ]
+    vertex_token = os.environ.get("VERTEX_ACCESS_TOKEN", "").strip()
+    if vertex_token:
+        return _vertex_scene_tts(scene, asset_dir, out_wav, meta_file, vertex_token)
+
     last_err: Exception | None = None
     resp = None
     used_model = "gemini-3.8-flash-tts"
-    for tts_model in ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"):
+    # The lite model sounds like a different speaker; mixing it into one Short is audible, so it is opt-in.
+    tts_models = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts") if allow_lite_tts else ("gemini-3.8-flash-tts",)
+    for tts_model in tts_models:
         print(f"[gen]   tts  {asset_dir.name}/{scene.slug} ({tts_model}, Puck + Kore)...")
         payload = {
             "model": tts_model,
@@ -1549,7 +1654,17 @@ def generate_scene_tts(
             break
         except Exception as exc:
             last_err = exc
-            print(f"[warn]  tts model {tts_model} failed for {scene.slug}: {exc}", file=sys.stderr)
+            paid_key = os.environ.get("GEMINI_PAID_API_KEY", "").strip()
+            if "429" in str(exc) and paid_key and paid_key != api_key:
+                # Free-tier daily limit: same model and voices on the paid key, so the Short keeps one voice.
+                print(f"[paid]  tts  {asset_dir.name}/{scene.slug}: free-tier limit, retrying {tts_model} on paid key")
+                try:
+                    resp = call_interactions(paid_key, payload, timeout_sec=180)
+                    used_model = tts_model
+                    break
+                except Exception as paid_exc:
+                    last_err = paid_exc
+            print(f"[warn]  tts model {tts_model} failed for {scene.slug}: {last_err}", file=sys.stderr)
 
     if resp is None:
         if allow_say_fallback:
@@ -1577,6 +1692,101 @@ def generate_scene_tts(
     meta_file.write_text(used_model, encoding="utf-8")
     dur = probe_duration(out_wav)
     print(f"[done]  tts  {asset_dir.name}/{scene.slug} ({used_model}, {mime_type or 'audio/wav'}, {dur:.2f}s)")
+    return out_wav
+
+
+VERTEX_TTS_MODEL = "gemini-3.8-flash-tts"
+
+
+VERTEX_VOICES = {"Alex": "Puck", "Maya": "Kore"}
+
+
+def _vertex_line_wav(text: str, voice: str, project: str, location: str, token: str) -> bytes:
+    """One line, one voice, plain text only. Returns WAV bytes; re-takes a read that runs long."""
+    payload = {
+        "contents": [{"role": "user", "parts": [{"text": text}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
+        },
+    }
+    url = (
+        f"https://aiplatform.googleapis.com/v1beta1/projects/{project}/locations/{location}"
+        f"/publishers/google/models/{VERTEX_TTS_MODEL}:generateContent"
+    )
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    words = len(text.split())
+    max_sec = words / 1.9 + 1.5  # normal read is about 2.5-3 words/s
+    secs = 0.0
+    for take in range(1, 4):
+        last_exc: Exception | None = None
+        for delay in (0, 5, 15, 40):
+            if delay:
+                time.sleep(delay)
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    body = json.loads(r.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                last_exc = RuntimeError(f"HTTP {exc.code} from Vertex ({VERTEX_TTS_MODEL}): {exc.read()[:300]!r}")
+                if exc.code not in (429, 500, 502, 503, 504):
+                    raise last_exc from None
+        else:
+            assert last_exc is not None
+            raise last_exc
+        part = body["candidates"][0]["content"]["parts"][0]["inlineData"]
+        raw = base64.b64decode(part["data"])
+        mime = str(part.get("mimeType", "audio/wav")).lower()
+        if "wav" not in mime:
+            raise RuntimeError(f"Vertex TTS returned {mime}, expected audio/wav")
+        with wave.open(io.BytesIO(raw), "rb") as wf:
+            secs = wf.getnframes() / float(wf.getframerate())
+        if secs <= max_sec:
+            return raw
+        print(f"[retry] tts  line ran long ({secs:.1f}s for {words} words), take {take}")
+    raise RuntimeError(f"TTS line kept running long ({secs:.1f}s for {words} words): {text[:60]!r}")
+
+
+def _vertex_scene_tts(scene: StudioScene, asset_dir: Path, out_wav: Path, meta_file: Path, token: str) -> Path:
+    """Paid route: Vertex AI generateContent (ADC token in VERTEX_ACCESS_TOKEN, project in VERTEX_PROJECT).
+
+    Each line is recorded alone in its host's voice and the lines are joined with a short breath.
+    The two-speaker mode on this route read the prompt and the speaker names aloud and repeated
+    lines (heard 2026-11-28), so it is not used. Styles are not sent: they get spoken too.
+    """
+    project = os.environ.get("VERTEX_PROJECT", "").strip()
+    if not project:
+        raise RuntimeError("VERTEX_ACCESS_TOKEN is set but VERTEX_PROJECT is not")
+    location = os.environ.get("VERTEX_LOCATION", "global").strip() or "global"
+    print(f"[gen]   tts  {asset_dir.name}/{scene.slug} ({VERTEX_TTS_MODEL} on Vertex {project}, per line)...")
+    frames: list[bytes] = []
+    params = None
+    for turn in scene.dialogue:
+        voice = VERTEX_VOICES.get(turn.speaker)
+        if not voice:
+            raise ValueError(f"No Vertex voice for speaker {turn.speaker!r}")
+        raw = _vertex_line_wav(apply_tts_pronunciations(turn.text), voice, project, location, token)
+        with wave.open(io.BytesIO(raw), "rb") as wf:
+            p = (wf.getnchannels(), wf.getsampwidth(), wf.getframerate())
+            if params and p != params:
+                raise RuntimeError(f"Vertex TTS lines differ in format: {p} vs {params}")
+            params = p
+            if frames:
+                frames.append(b"\x00" * int(0.35 * p[2]) * p[0] * p[1])
+            frames.append(wf.readframes(wf.getnframes()))
+    assert params is not None
+    with wave.open(str(out_wav), "wb") as out:
+        out.setnchannels(params[0])
+        out.setsampwidth(params[1])
+        out.setframerate(params[2])
+        out.writeframes(b"".join(frames))
+    meta_file.write_text(f"{VERTEX_TTS_MODEL}@vertex-lines", encoding="utf-8")
+    print(f"[done]  tts  {asset_dir.name}/{scene.slug} ({VERTEX_TTS_MODEL}@vertex-lines, {probe_duration(out_wav):.2f}s)")
     return out_wav
 
 
@@ -1760,9 +1970,9 @@ def build_hud_html(scene: StudioScene, total_scenes: int) -> str:
     safe_headline = "<br>".join(html.escape(part) for part in scene.headline.split("<br>"))
     safe_pill = html.escape(scene.call_pill)
     safe_caption = html.escape(scene.caption)
-    accent = scene.accent_hex
-    if not SAFE_HEX_RE.fullmatch(accent):
-        raise ValueError(f"Invalid accent hex color: {accent}")
+    if not SAFE_HEX_RE.fullmatch(scene.accent_hex):
+        raise ValueError(f"Invalid accent hex color: {scene.accent_hex}")
+    accent = _ensure_readable_accent(scene.accent_hex)
 
     seg_html = "".join(
         f'<div class="{"seg active" if i <= scene.index else "seg"}"></div>'
@@ -2403,6 +2613,7 @@ def render_cut(
     max_mb: float,
     slate_data: dict[str, Any] | None = None,
     expire_hours_after_kickoff: float = DEFAULT_EXPIRE_HOURS_AFTER_KICKOFF,
+    allow_lite_tts: bool = False,
 ) -> tuple[Path, dict[str, Any]]:
     asset_dir = ASSETS_ROOT / cut.asset_subdir
     asset_dir.mkdir(parents=True, exist_ok=True)
@@ -2431,6 +2642,7 @@ def render_cut(
                     force,
                     tts_backend,
                     allow_say_fallback,
+                    allow_lite_tts,
                 )
             ] = ("tts", scene.index)
         for fut in as_completed(futures):
@@ -2495,6 +2707,9 @@ def render_cut(
         art_src = asset_dir / f"{scene.slug}_art.source.txt"
         tts_sources.add(vo_src.read_text(encoding="utf-8").strip() if vo_src.exists() else "cached")
         art_sources.add(art_src.read_text(encoding="utf-8").strip() if art_src.exists() else "cached")
+    if len(tts_sources) > 1:
+        # Any mix (say + Gemini, or flash + flash-lite) is audible as a voice change mid-Short.
+        raise RuntimeError("QA GATE FAILED (mixed TTS voices): " + ", ".join(sorted(tts_sources)))
 
     pred_models: list[dict[str, Any]] = []
     if slate_data is not None:
@@ -2535,6 +2750,11 @@ def main() -> int:
     parser.add_argument("--tts-workers", type=int, default=3, help="Concurrent TTS/art workers [1..8]")
     parser.add_argument("--tts-backend", choices=["auto", "gemini", "say"], default="auto")
     parser.add_argument("--allow-say-fallback", action="store_true", help="Fallback to macOS `say` if Gemini TTS RPD is exhausted")
+    parser.add_argument(
+        "--allow-lite-tts",
+        action="store_true",
+        help="Let a scene fall back to gemini-3.8-flash-lite-tts (sounds different; QA gate rejects a mixed Short)",
+    )
     parser.add_argument("--chrome-bin", type=Path, default=None, help="Path to Chrome/Chromium binary")
     parser.add_argument("--max-mb", type=float, default=20.0, help="QA gate max file size in MB (default: 20.0)")
     parser.add_argument("--upload-kit", type=Path, default=DEFAULT_STUDIO_KIT, help="Path to Studio upload kit Markdown")
@@ -2581,6 +2801,7 @@ def main() -> int:
             tts_workers=args.tts_workers,
             tts_backend=args.tts_backend,
             allow_say_fallback=args.allow_say_fallback,
+            allow_lite_tts=args.allow_lite_tts,
             max_mb=args.max_mb,
             slate_data=slate_data,
             expire_hours_after_kickoff=args.expire_hours_after_kickoff,

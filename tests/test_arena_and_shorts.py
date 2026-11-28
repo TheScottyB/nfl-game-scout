@@ -667,6 +667,75 @@ class TestArenaRun(unittest.TestCase):
         self.assertEqual(arena_cli._primary_model_usage(None), (None, {}))
         self.assertEqual(arena_cli._primary_model_usage({}), (None, {}))
 
+    def test_tts_shorthand_expansion_accent_contrast_and_winner_first_scores(self):
+        # Shorthand expansions + updated pronunciations without breaking lowercase words
+        self.assertEqual(
+            tts_pronunciation.apply_tts_pronunciations(
+                "LV OL vs. CLE DL and Sr. Def. Asst. Dom Capers under Kris Kocurek"
+            ),
+            "Las Vegas offensive line versus Cleveland defensive line and Senior Defensive Assistant Dom Capers under Kris Koh-sir-ick",
+        )
+        self.assertEqual(
+            tts_pronunciation.apply_tts_pronunciations(
+                "Mid-60s°F, 12-21 mph S/SW, 15 flags/gm, CAR +2.5 vs car drive, Mike Bercovici & Tetairoa McMillan"
+            ),
+            "mid 60s Fahrenheit, 12 to 21 miles per hour south-southwest, 15 flags per game, Carolina +2.5 vs car drive, Mike Bur-koh-vee-chee & Teh-tie-row-uh McMillan",
+        )
+
+        # Dark team colors get lifted for readable HUD contrast while bright gold stays intact
+        lifted_navy = render_studio_short._ensure_readable_accent("#002244")
+        self.assertGreaterEqual(render_studio_short._relative_luminance(lifted_navy), 0.22)
+        self.assertEqual(render_studio_short._ensure_readable_accent("#facc15"), "#facc15")
+
+        # Scene 5 spoken summary always speaks winner's points first
+        _, _, _, _, spoken = render_studio_short._build_arena_faceoff_copy(
+            [
+                {"modelId": "gemini-3-flash-preview", "modelLabel": "Gemini 3 Flash Preview", "winnerAbbr": "SF", "projectedScore": {"away": 16, "home": 20}},
+                {"modelId": "claude-sonnet-5-5", "modelLabel": "Claude Sonnet 5.5", "winnerAbbr": "SEA", "projectedScore": {"away": 24, "home": 20}},
+            ],
+            "SEA",
+            "SF",
+        )
+        self.assertIn("Gemini 3 Flash Preview takes SF, 20 to 16", spoken)
+        self.assertIn("Claude Sonnet 5.5 takes SEA, 24 to 20", spoken)
+
+
+class TestStudioVoice(unittest.TestCase):
+    """Week 12 voices read slashes, ranges and stats aloud; these keep the spoken track plain."""
+
+    def test_ranges_and_slashes_are_spoken_as_words(self):
+        n = tts_pronunciation.normalize_tts_shorthand
+        self.assertEqual(n("12.8-18.1 flags/gm"), "12.8 to 18.1 flags per game")
+        self.assertEqual(n("99% steady rain/drizzle"), "99% steady rain and drizzle")
+        self.assertNotIn("/", n("~12.1 multi-year / 17.4 2026 accepted penalties/gm"))
+
+    def test_studio_narration_replaces_spoken_lines_only(self):
+        slate = DOCS_DIR / "data" / "2026-week12-marquee.json"
+        cuts = render_studio_short.build_cuts_from_slate(slate)
+        data = json.loads(slate.read_text(encoding="utf-8"))
+        for game in data["games"]:
+            narration = game.get("studioNarration")
+            if not narration:
+                continue
+            cut = cuts[game["id"]]
+            for scene in cut.scenes:
+                for turn in scene.dialogue:
+                    if scene.slug in narration and turn.speaker in narration[scene.slug]:
+                        self.assertEqual(turn.text, narration[scene.slug][turn.speaker])
+                    spoken = tts_pronunciation.apply_tts_pronunciations(turn.text)
+                    self.assertNotRegex(spoken, r"/|\bslash\b|\d+\.\d+\.\d+")
+
+    def test_unknown_narration_slug_is_rejected(self):
+        cut = next(iter(render_studio_short.build_cuts_from_slate(DOCS_DIR / "data" / "2026-week12-marquee.json").values()))
+        with self.assertRaises(ValueError):
+            render_studio_short._apply_studio_narration(cut.scenes, {"99-nope": {"Alex": "x"}})
+
+    def test_tts_cache_key_changes_with_spoken_text(self):
+        cut = render_studio_short.build_cuts_from_slate(DOCS_DIR / "data" / "2026-week12-marquee.json")["seahawks-at-49ers"]
+        scene = cut.scenes[0]
+        changed = render_studio_short._apply_studio_narration((scene,), {scene.slug: {"Alex": "Different words."}})[0]
+        self.assertNotEqual(render_studio_short.tts_cache_key(scene), render_studio_short.tts_cache_key(changed))
+
 
 if __name__ == "__main__":
     unittest.main()

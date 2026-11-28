@@ -313,7 +313,25 @@
           "grade": null
         }
       ],
-      "studioShortUrl": "https://youtube.com/shorts/F8XrUW2DrjI"
+      "studioShortUrl": "https://youtube.com/shorts/PqkSwFVhHr4",
+      "studioNarration": {
+        "01-hook": {
+          "Alex": "Sunday afternoon on Fox: the Seattle Seahawks visit the San Francisco 49ers at Levi's Stadium. San Francisco is favored by three.",
+          "Maya": "Expect rain and gusty wind. The key: Seattle is missing two starting offensive linemen, and the 49ers' pass rush is built to punish that."
+        },
+        "02-mismatch": {
+          "Alex": "Our hidden coaching mismatch: 49ers defensive line coach Kris Kocurek against Seattle line coach John Benton.",
+          "Maya": "Seattle is without right tackle Abraham Lucas and left guard Quenton Nelson. Both locker rooms feel good this month, San Francisco a little more."
+        },
+        "03-refs": {
+          "Alex": "Watch referee Carl Cheffers. His crews throw a lot of flags, about thirteen to fifteen a game.",
+          "Maya": "And he calls holding tight. That puts Seattle's backup linemen on the spot all afternoon."
+        },
+        "04-freak-play": {
+          "Alex": "Our locked freak-play call, about eighteen percent: a holding penalty in the end zone!",
+          "Maya": "Under pressure, a Seattle backup lineman grabs a jersey in his own end zone, and the 49ers get a safety. Bonus sleeper: former Seahawk K.J. Wright, now a 49ers coach, baits Sam Darnold into a red-zone interception."
+        }
+      }
     },
     {
       "id": "raiders-at-browns",
@@ -621,7 +639,25 @@
           "grade": null
         }
       ],
-      "studioShortUrl": "https://youtube.com/shorts/vo-DxYcADoE"
+      "studioShortUrl": "https://youtube.com/shorts/GqJj71Np49I",
+      "studioNarration": {
+        "01-hook": {
+          "Alex": "Sunday Night Football on NBC: the Las Vegas Raiders visit the Cleveland Browns on the Lake Erie waterfront. Cleveland is favored by four and a half.",
+          "Maya": "It will be cold and rainy all night, with gusts near thirty miles an hour. The key: Cleveland's defensive front against a banged-up Raiders line."
+        },
+        "02-mismatch": {
+          "Alex": "Our hidden coaching mismatch: Browns line coach Jacques Cesaire and veteran assistant Dom Capers against Raiders line coach Rick Dennison.",
+          "Maya": "Las Vegas lost left guard Jackson Powers-Johnson on Friday. The Browns locker room is riding high, while the Raiders reset with a rookie quarterback."
+        },
+        "03-refs": {
+          "Alex": "Watch referee Craig Wrolstad. His crew usually lets players battle up front.",
+          "Maya": "In steady rain, that favors Cleveland's pass rush over the Raiders' backup blockers."
+        },
+        "04-freak-play": {
+          "Alex": "Our locked freak-play call, about twenty-five percent: a Lake Erie special-teams disaster!",
+          "Maya": "In the second half, wind and a wet ball lead to a bad snap for a safety, or a blocked punt, against the Raiders. Bonus sleeper: Browns kicker Andre Szmyt outscores the Raiders' touchdowns with three field goals in the wind."
+        }
+      }
     },
     {
       "id": "panthers-at-buccaneers",
@@ -930,8 +966,26 @@
           "grade": null
         }
       ],
-      "studioShortUrl": "https://youtube.com/shorts/7sIT-8-0MC8"
+      "studioShortUrl": "https://youtube.com/shorts/Ub-J-BVWbMU",
+      "studioNarration": {
+        "01-hook": {
+          "Alex": "Monday Night Football on ESPN: the Carolina Panthers visit the Tampa Bay Buccaneers at Raymond James Stadium. Tampa Bay is favored by two and a half.",
+          "Maya": "A calm, mild night in Tampa. The key: Tampa's secondary is banged up, and Bryce Young can test it deep."
+        },
+        "02-mismatch": {
+          "Alex": "Our hidden coaching mismatch: Tampa Bay's pass defense, led by George Edwards, against Carolina pass coordinator Mike Bercovici.",
+          "Maya": "Tampa may be without safety Antoine Winfield Junior. Carolina's locker room is surging after beating Baltimore, while Tampa has lost two straight."
+        },
+        "03-refs": {
+          "Alex": "Watch referee Clete Blakeman. His crews are among the most flag-happy in the league.",
+          "Maya": "He calls pass interference often downfield. With Tampa's secondary thin, that helps Carolina's deep shots."
+        },
+        "04-freak-play": {
+          "Alex": "Our locked freak-play call, about thirty-five percent: a sixty-yard kicking duel!",
+          "Maya": "The two kickers combine for four field goals of fifty yards or more, including a sixty-yarder from Chase McLaughlin. Bonus sleeper: tight end Darren Waller attacks the deep middle for big yards and a score."
+        }
+      }
     }
   ],
-  "studioShortUrl": "https://youtube.com/shorts/F8XrUW2DrjI"
+  "studioShortUrl": "https://youtube.com/shorts/PqkSwFVhHr4"
 }

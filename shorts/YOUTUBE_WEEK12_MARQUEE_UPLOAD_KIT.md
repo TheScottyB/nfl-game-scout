@@ -20,7 +20,7 @@ https://thescottyb.github.io/nfl-game-scout/
 #NFL #NFLPredictions #AI #SportsAnalytics #Shorts
 ```
 
-## 2. `seahawks-at-49ers` (`shorts/output/01-seahawks-at-49ers-2026-week12-marquee-studio.mp4` · `87.57s` · `17.63 MB` · tail RMS `-77.8 dB` (QA PASS))
+## 2. `seahawks-at-49ers` (`shorts/output/01-seahawks-at-49ers-2026-week12-marquee-studio.mp4` · `85.17s` · `16.86 MB` · tail RMS `-73.9 dB` (QA PASS))
 
 - **Suggested YouTube Short Title:** `SEA vs SF Studio Scout: The End-Zone Holding Safety (~18%)! #shorts` (67 chars)
 - **Audience:** No, it's not made for kids
@@ -41,7 +41,7 @@ https://thescottyb.github.io/nfl-game-scout/
 #NFL #SEAvsSF #NFLPredictions #AI #SportsAnalytics #Shorts
 ```
 
-## 3. `raiders-at-browns` (`shorts/output/02-raiders-at-browns-2026-week12-marquee-studio.mp4` · `87.80s` · `18.38 MB` · tail RMS `-67.6 dB` (QA PASS))
+## 3. `raiders-at-browns` (`shorts/output/02-raiders-at-browns-2026-week12-marquee-studio.mp4` · `82.47s` · `17.19 MB` · tail RMS `-73.5 dB` (QA PASS))
 
 - **Suggested YouTube Short Title:** `LV vs CLE Studio Scout: The Lake Erie Special Teams Disaster (~25%)! #shorts` (76 chars)
 - **Audience:** No, it's not made for kids
@@ -62,7 +62,7 @@ https://thescottyb.github.io/nfl-game-scout/
 #NFL #LVvsCLE #NFLPredictions #AI #SportsAnalytics #Shorts
 ```
 
-## 4. `panthers-at-buccaneers` (`shorts/output/03-panthers-at-buccaneers-2026-week12-marquee-studio.mp4` · `96.37s` · `18.95 MB` · tail RMS `-70.7 dB` (QA PASS))
+## 4. `panthers-at-buccaneers` (`shorts/output/03-panthers-at-buccaneers-2026-week12-marquee-studio.mp4` · `84.33s` · `16.68 MB` · tail RMS `-91.0 dB` (QA PASS))
 
 - **Suggested YouTube Short Title:** `CAR vs TB Studio Scout: The 60-Yard Kicking Duel (~35%)! #shorts` (64 chars)
 - **Audience:** No, it's not made for kids
