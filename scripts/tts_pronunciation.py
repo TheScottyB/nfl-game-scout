@@ -27,9 +27,21 @@ _TEAM_ABBR_SPEECH: dict[str, str] = {
     "BUF": "Buffalo",
     "GB": "Green Bay",
     "LAR": "the Rams",
+    "LAC": "the Chargers",
     "MIN": "Minnesota",
     "CIN": "Cincinnati",
     "WAS": "Washington",
+    "NE": "New England",
+    "NYG": "the Giants",
+    "NYJ": "the Jets",
+    "BAL": "Baltimore",
+    "IND": "Indianapolis",
+    "HOU": "Houston",
+    "JAX": "Jacksonville",
+    "TEN": "Tennessee",
+    "MIA": "Miami",
+    "ATL": "Atlanta",
+    "ARI": "Arizona",
 }
 
 _POSITION_ABBR_SPEECH: dict[str, str] = {
@@ -67,11 +79,15 @@ def normalize_tts_shorthand(text: str) -> str:
     out = re.sub(r"(\d+)\s*-\s*(\d+)\s*mph\b", r"\1 to \2 miles per hour", out, flags=re.IGNORECASE)
     out = re.sub(r"\bmph\b", "miles per hour", out, flags=re.IGNORECASE)
     out = re.sub(r"/gm\b", " per game", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bO/U\b", "over under", out)
+    out = re.sub(r"\bEPA/play\b", "E P A per play", out, flags=re.IGNORECASE)
     out = re.sub(r"\bS/SW\b", "south-southwest", out)
     out = re.sub(r"\bW/SW\b", "west-southwest", out)
     out = re.sub(r"~(?=\d)", "about ", out)
     # Numeric ranges ("12.8-18.1", "13–15") read as "12.8 to 18.1", never "12.8 18.1" or "12.18.1".
     out = re.sub(r"(?<![\w.])(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)(?![\w.])", r"\1 to \2", out)
+    # Whole-number decimals ("47.0") read as "47", never "forty-seven and zero".
+    out = re.sub(r"(?<![\d.])(\d+)\.0(?![\d])", r"\1", out)
     # Slashes are never spoken as "slash": "rain/drizzle" -> "rain and drizzle", "12.1 / 17.4" -> "12.1, 17.4".
     out = re.sub(r"(?<=[A-Za-z.])\s*/\s*(?=[A-Za-z])", " and ", out)
     out = re.sub(r"\s*/\s*", ", ", out)

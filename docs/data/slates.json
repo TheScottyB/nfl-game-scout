@@ -1,8 +1,15 @@
 {
-  "defaultSlateId": "2026-week12-marquee",
+  "defaultSlateId": "2026-week15-weekend",
   "repoUrl": "https://github.com/TheScottyB/nfl-game-scout",
   "pagesUrl": "https://thescottyb.github.io/nfl-game-scout/",
   "slates": [
+    {
+      "id": "2026-week15-weekend",
+      "title": "Week 15 Weekend Slate — 5 National + 10 Regional Quick Picks",
+      "subtitle": "Week 15 · Sat/Sun/Mon Dec 19–21, 2026 · 4-Model Arena (Helium, Neon, Carbon & Opus)",
+      "file": "data/2026-week15-weekend.json",
+      "badge": "Week 15 Live (4 Models)"
+    },
     {
       "id": "2026-week12-marquee",
       "title": "Week 12 Marquee Tripleheader — Sun/Mon",

@@ -210,8 +210,16 @@ When checking in during a live game (Q1, Halftime, Q3, Q4):
 Always conclude a Mode A Full Pregame Dossier with the standardized
 **Model Arena Scorecard** from
 [`references/model-arena-template.md`](./references/model-arena-template.md) so
-the user can run the same matchup across different models (Gemini, Claude,
-GPT, etc.) and grade accuracy + creativity after the final whistle. Every stored
-prediction in `docs/data/<slate>.json` must record exact model provenance inside
-`modelMeta` (`provider`, `exactModelId`, `harness`, `promptSha256`, `runAtUtc`,
-`latencySec`, and `usage`).
+the user can run the same matchup across different models (Gemini 4, Claude
+Opus/Sonnet, GPT, etc.) and grade accuracy + creativity after the final whistle.
+Every stored prediction in `docs/data/<slate>.json` must record exact model
+provenance inside `modelMeta` (`provider`, `exactModelId`, `harness`,
+`promptSha256`, `runAtUtc`, `latencySec`, and `usage`), never echo prompt
+placeholders, and keep `winnerAbbr` strictly consistent with `projectedScore`
+(unless tied).
+
+Optional slate game fields supported by `scripts/arena_cli.py`:
+- `tier` (`"national"` | `"regional"`), `playoffStakes`, `efficiencyEdge`, and `lineMovement` for richer December calibration.
+- `consensus` (synthesized automatically after `run`/`ingest`): `winnerAbbr`, `agreement`, `isSplit`, `avgScore`, `confidenceTier` (`"LOCK"` | `"LEAN"` | `"TOSS-UP"`), and `topSurpriseCall`.
+- Engine flags on `arena_cli.py run`: `--google-search` (adds `google_search` grounding for `gemini:`/`vertex:`), `--thinking-level minimal|low|medium|high|xhigh` (Gemini Helium / Gemini 4), and `--workers <N>` (per-game parallelism with incremental atomic checkpointing).
+- Canonical 4-model frontier lineup (Dec 2026): `gemini:gemini-helium` (`"Gemini Helium"`), `vertex:gemini-4-neon` (`"Gemini 4 Neon"`), `vertex:gemini-4-carbon` (`"Gemini 4 Carbon"`), and `claude-cli:opus` (`"Claude Opus 5.5"`). Route via `vertex:<model>` (`VERTEX_ACCESS_TOKEN` + `VERTEX_PROJECT`, location `global`) when free-tier `GEMINI_API_KEY` reports `limit: 0`.

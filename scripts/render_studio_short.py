@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Render NotebookLM-style Studio YouTube Shorts (9:16, 1080x1920, 30fps) from any NFL Game Scout slate JSON.
+"""Render NotebookLM-style Studio v3 YouTube Shorts (9:16, 1080x1920, 30fps) from any NFL Game Scout slate JSON.
 
 Features:
-  - Data-driven from any `docs/data/<slate>.json` (with flagship Thanksgiving 2026 scripts built-in
-    and automatic 5-scene dual-host storyboard generation for any future weekly/playoff slate).
-  - Bespoke 9:16 editorial artwork plates (cached or generated via `gemini-nano-banana-2.1`).
-  - Dual-host sports-desk voiceover via `gemini-3.8-flash-tts` -> `gemini-3.8-flash-lite-tts`
-    (optional macOS `say` fallback via `--allow-say-fallback` / `--tts-backend say`).
-  - Instrumental primetime broadcast underscore (`lyria-3.5` / `lyria-3-clip-preview` -> 118-BPM synth).
-  - Transparent RGBA Chrome HUD overlays (`1080x1920`, Shorts-safe margins, HTML-escaped).
-  - Smooth Ken Burns `zoompan`, `xfade` transitions, exact post-`atempo` timing (zero WSOLA drift),
+  - Data-driven from any `docs/data/<slate>.json` (flagship Thanksgiving 2026 scripts, automatic
+    5-scene dual-host game cuts, supercut, and 7-scene `quick-picks` dual-game regional blitz).
+  - Next-gen 9:16 visual plates via `gemini-nano-banana-3` (Interactions API or Vertex AI ADC,
+    fallback `gemini-nano-banana-2.1`) plus optional `gemini-omni-1.2-flash` motion video plates
+    (`--motion-backend auto|omni|image`) looped seamlessly under the HUD.
+  - Dual-host sports-desk voiceover via `gemini-3.8-flash-tts` (Vertex AI per-line or Interactions API;
+    optional macOS `say` / lite fallback only when explicitly opted in).
+  - Instrumental primetime broadcast underscore (`lyria-4` -> `lyria-3.5` -> `lyria-3-clip-preview`
+    -> Vertex `lyria-002` -> 118/126-BPM synth fallback).
+  - Broadcast-grade transparent RGBA Chrome HUD overlays (`1080x1920`, top Matchup Scoreboard Bug,
+    Multi-Model Consensus Strip, Split-Card Dual-Game Boards, Shorts-safe margins, HTML-escaped).
+  - Smooth Ken Burns `zoompan` or motion video loop, `xfade` transitions, exact post-`atempo` timing,
     2-pass linear `loudnorm` (-14 LUFS) + post-master fade-out (no abrupt EOF cutoff).
   - Automated post-render QA gate asserting resolution, FPS, V/A sync, zero voice overlaps,
-    tail fade RMS <= -40 dB, and size <= 20 MB.
+    tail fade RMS <= -40 dB, and size cap (20 MB single-game, 25 MB Quick Picks).
   - Auto-generates `shorts/YOUTUBE_STUDIO_UPLOAD_KIT.md` (100-char title enforced) and JSON manifest.
 """
 
@@ -96,6 +100,10 @@ class StudioScene:
     transition_out: str  # fade | smoothleft | smoothright
     art_prompt: str
     dialogue: tuple[DialogueTurn, ...]
+    motion_video_prompt: str | None = None
+    scoreboard_bug: dict[str, Any] | None = None
+    consensus_strip: dict[str, Any] | None = None
+    split_games: tuple[dict[str, Any], ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -842,8 +850,13 @@ def _short_model_name(pred: dict[str, Any]) -> str:
 def _compact_pill_name(pred: dict[str, Any]) -> str:
     raw = _short_model_name(pred).upper()
     raw = raw.replace(" PREVIEW", "")
+    raw = re.sub(r"\bGEMINI\s+(?:4\s+)?HELIUM\b", "HELIUM", raw)
+    raw = re.sub(r"\bGEMINI\s+(?:4\s+)?NEON\b", "NEON", raw)
+    raw = re.sub(r"\bGEMINI\s+(?:4\s+)?CARBON\b", "CARBON", raw)
+    raw = re.sub(r"\bGEMINI\s+(?:4\s+)?HYDROGEN\b", "HYDRO", raw)
     raw = re.sub(r"\bGEMINI\s+", "G", raw)
     raw = re.sub(r"\s+FLASH\b", "F", raw)
+    raw = re.sub(r"\bCLAUDE\s+OPUS(?:\s+[\d.]+)?\b", "OPUS", raw)
     raw = re.sub(r"\bCLAUDE\s+SONNET\s+", "CLAUDE ", raw)
     return raw
 
@@ -868,7 +881,7 @@ def _build_arena_faceoff_copy(active: list[dict[str, Any]], away_abbr: str, home
         spread_total = f"{only.get('spreadLean', winner)} • {only.get('totalLean', '')}".strip(" •")
         return (
             f"{name.upper()} • 100-PT ARENA",
-            f"PICK: {winner}<br>{proj['away']} – {proj['home']}",
+            f"PICK: {winner}<br>{win_pts} – {lose_pts}",
             spread_total,
             f"Locked by {name} on GitHub before kickoff. Graded out of 100 after final.",
             f"Locked pick from {name}: {winner}, {win_pts} to {lose_pts}.",
@@ -876,40 +889,121 @@ def _build_arena_faceoff_copy(active: list[dict[str, Any]], away_abbr: str, home
 
     winners = [str(p.get("winnerAbbr") or "") for p in active]
     unique_winners = {w for w in winners if w}
-    lead = active[0]
-    lead_proj = lead.get("projectedScore") or {"away": 0, "home": 0}
     if len(unique_winners) == 1:
         winner = next(iter(unique_winners))
-        headline = f"CONSENSUS: {winner}<br>{len(active)} MODELS LOCKED"
+        headline = f"CONSENSUS: {winner}<br>{len(active)}/{len(active)} MODELS LOCKED"
     else:
         counts = {w: winners.count(w) for w in unique_winners}
         top_w = max(counts, key=lambda w: counts[w])
         headline = f"MODELS SPLIT!<br>EDGE: {top_w} ({counts[top_w]}/{len(active)})"
 
-    pill_parts = [f"{_compact_pill_name(p)}: {p.get('winnerAbbr', '?')}" for p in active[:3]]
+    shown = active[:4]
+    pill_parts = [f"{_compact_pill_name(p)}: {p.get('winnerAbbr', '?')}" for p in shown]
     score_parts = []
     spoken_parts = []
-    for p in active[:3]:
+    for p in shown:
         name = _short_model_name(p)
         proj = p.get("projectedScore") or {"away": 0, "home": 0}
         w = p.get("winnerAbbr") or home_abbr
         win_pts, lose_pts = (proj["away"], proj["home"]) if w == away_abbr else (proj["home"], proj["away"])
-        score_parts.append(f"{name}: {w} ({proj['away']}–{proj['home']})")
+        score_parts.append(f"{name}: {w} {win_pts}–{lose_pts}")
         spoken_parts.append(f"{name} takes {w}, {win_pts} to {lose_pts}")
 
     top_badge = f"{len(active)}-MODEL ARENA • 100-PT RECEIPTS"
-    call_pill = " • ".join(pill_parts)[:52]
-    caption = " | ".join(score_parts)[:115]
+    call_pill = _trim_words(" • ".join(pill_parts), 68)
+    caption = _trim_words(" | ".join(score_parts), 140)
     dialogue = ". ".join(spoken_parts) + "."
     return top_badge, headline, call_pill, caption, dialogue
+
+
+def _short_kickoff_chip(game: dict[str, Any]) -> str:
+    label = str(game.get("label") or "").strip()
+    broadcast = str(game.get("broadcast") or "").strip()
+    m_day = re.search(r"\b(Thu|Fri|Sat|Sun|Mon)\w*", label, re.IGNORECASE)
+    m_time = re.search(r"(\d{1,2}:\d{2}\s*(?:AM|PM))", label, re.IGNORECASE)
+    parts = []
+    if broadcast:
+        parts.append(broadcast.split()[0].upper())
+    if m_day:
+        parts.append(m_day.group(1)[:3].upper())
+    if m_time:
+        parts.append(m_time.group(1).replace(" ", "").upper())
+    return " • ".join(parts) if parts else _trim_words(label or "NFL", 18).upper()
+
+
+def _build_scoreboard_bug(game: dict[str, Any]) -> dict[str, Any]:
+    away = game.get("away") or {}
+    home = game.get("home") or {}
+    odds = game.get("odds") or {}
+    return {
+        "away_abbr": str(away.get("abbr") or "AWY").upper(),
+        "away_record": str(away.get("record") or ""),
+        "away_color": _safe_hex_color(str(away.get("color") or ""), "#38bdf8"),
+        "home_abbr": str(home.get("abbr") or "HME").upper(),
+        "home_record": str(home.get("record") or ""),
+        "home_color": _safe_hex_color(str(home.get("color") or ""), "#f59e0b"),
+        "spread": str(odds.get("spread") or ""),
+        "total": str(odds.get("total") or ""),
+        "broadcast_chip": _short_kickoff_chip(game),
+    }
+
+
+def _build_consensus_strip(
+    active: list[dict[str, Any]], away_abbr: str, home_abbr: str
+) -> dict[str, Any] | None:
+    if not active:
+        return None
+    winners = [str(p.get("winnerAbbr") or home_abbr).upper() for p in active]
+    unique_winners = set(winners)
+    total = len(active)
+    if len(unique_winners) == 1:
+        top_w = winners[0]
+        label = f"{total}/{total} CONSENSUS • {top_w}"
+        is_unanimous = True
+    else:
+        counts = {w: winners.count(w) for w in unique_winners}
+        top_w = max(counts, key=lambda w: counts[w])
+        other_counts = sorted((c for w, c in counts.items() if w != top_w), reverse=True)
+        split_str = "-".join(str(x) for x in [counts[top_w], *other_counts])
+        label = f"SPLIT {split_str} • EDGE {top_w}"
+        is_unanimous = False
+
+    pills: list[dict[str, str]] = []
+    for p in active[:4]:
+        proj = p.get("projectedScore") or {}
+        w = str(p.get("winnerAbbr") or "?").upper()
+        if "away" in proj and "home" in proj:
+            wp, lp = (proj["away"], proj["home"]) if w == away_abbr.upper() else (proj["home"], proj["away"])
+            score_txt = f"{wp}–{lp}"
+        else:
+            score_txt = ""
+        pills.append(
+            {
+                "name": _compact_pill_name(p),
+                "winner": w,
+                "score": score_txt,
+                "is_top": "1" if w == top_w else "0",
+            }
+        )
+    return {
+        "label": label,
+        "top_winner": top_w,
+        "count": total,
+        "top_count": winners.count(top_w),
+        "is_unanimous": is_unanimous,
+        "pills": pills,
+    }
 
 
 def validate_cut_models(cut: StudioCut, slate: dict[str, Any]) -> list[str]:
     """Ensure pending models are never advertised as active participants in Scene 5."""
     errors: list[str] = []
     games = slate.get("games", [])
-    target_game = next((g for g in games if g.get("id") == cut.cut_id), None)
-    check_games = [target_game] if target_game is not None else games
+    if cut.cut_id == "quick-picks":
+        check_games = _select_regional_games(games)
+    else:
+        target_game = next((g for g in games if g.get("id") == cut.cut_id), None)
+        check_games = [target_game] if target_game is not None else games
 
     pending_terms: set[str] = set()
     active_terms: set[str] = set()
@@ -941,6 +1035,14 @@ def validate_cut_models(cut: StudioCut, slate: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _short_prob(raw: Any) -> str:
+    txt = str(raw or "~10%").strip()
+    m = re.search(r"~?\d+(?:\s*[-–]\s*\d+)?%", txt)
+    if m:
+        return m.group(0).replace(" ", "")
+    return _trim_words(txt.split("—", 1)[0].split("-", 1)[0], 10) or "~10%"
+
+
 def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> StudioCut:
     gid = _safe_slug(str(game["id"]))
     away = game["away"]
@@ -951,7 +1053,7 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
     bs = pred.get("bonusSleeper") or {}
     proj = pred.get("projectedScore") or {"away": 0, "home": 0}
     winner = pred.get("winnerAbbr") or home["abbr"]
-    prob = sc.get("probability") or "~10%"
+    prob = _short_prob(sc.get("probability"))
     sc_title = sc.get("title") or "Late Special-Teams Chaos"
     sc_detail = sc.get("detail") or "Watch for rare-rule chaos in the fourth quarter."
     mismatch = game.get("orgChart", {}).get("hiddenMismatch") or pred.get("hiddenMismatch") or "Trench coaching battle"
@@ -967,6 +1069,8 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
     faceoff_badge, faceoff_headline, faceoff_pill, faceoff_caption, faceoff_spoken = _build_arena_faceoff_copy(
         active_preds, away["abbr"], home["abbr"]
     )
+    scoreboard_bug = _build_scoreboard_bug(game)
+    consensus_strip = _build_consensus_strip(active_preds, away["abbr"], home["abbr"])
     arena_summary_lines = "\n".join(
         f"- {_short_model_name(p)} ({p.get('modelMeta', {}).get('exactModelId', p.get('modelId'))}): "
         f"{p.get('winnerAbbr')} ({away['abbr']} {p['projectedScore']['away']}-{home['abbr']} {p['projectedScore']['home']}) | "
@@ -977,7 +1081,7 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
 
     fallback_summary = f"- Pick: {winner} ({away['abbr']} {proj['away']}-{home['abbr']} {proj['home']})"
     yt_title = _truncate_yt_title(
-        f"{away['abbr']} vs {home['abbr']} Studio Scout: {sc_title[:42]} ({prob})! #shorts"
+        f"{away['abbr']} vs {home['abbr']} Studio Scout: {_trim_words(sc_title, 42)} ({prob})! #shorts"
     )
     yt_desc = (
         f"Pre-kickoff AI Studio Scout for {away['name']} ({away['record']}) at {home['name']} ({home['record']}):\n"
@@ -990,6 +1094,7 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
         f"#NFL #{away['abbr']}vs{home['abbr']} #NFLPredictions #AI #SportsAnalytics #Shorts"
     )
 
+    ref_display = "PENDING CREW" if ref_name.strip().upper().startswith("TBA") else ref_name.upper()
     scenes = (
         StudioScene(
             index=1,
@@ -1006,6 +1111,12 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
                 f"in {game['venue']['city']} ({game['weather']['summary']}), two blank-jersey rival quarterbacks "
                 "facing off under dramatic stadium lights, dark top and bottom vignette, no text, no logos."
             ),
+            motion_video_prompt=(
+                f"Cinematic vertical 9:16 slow-motion aerial sweep over an American football stadium "
+                f"({game['venue']['stadium']} vibe, {game['weather']['summary']}) under blazing floodlights, "
+                "moody dark atmosphere, no text, no logos, no scoreboard text."
+            ),
+            scoreboard_bug=scoreboard_bug,
             dialogue=(
                 DialogueTurn(
                     speaker="Alex",
@@ -1037,6 +1148,7 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
                 "line-of-scrimmage trench clash with rival coach silhouettes on the sidelines, "
                 "high contrast, dark top and bottom vignette, no text, no logos."
             ),
+            scoreboard_bug=scoreboard_bug,
             dialogue=(
                 DialogueTurn(
                     speaker="Alex",
@@ -1054,7 +1166,7 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
             index=3,
             slug="03-refs",
             top_badge="REF CREW & PHYSICS",
-            headline=f"REF CREW:<br>{ref_name.upper()}",
+            headline=f"REF CREW:<br>{ref_display}",
             call_pill=_trim_words(ref_flags, 42),
             caption=_trim_words(ref_impact, 118),
             accent_hex="#facc15",
@@ -1065,6 +1177,7 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
                 "striped football referee throwing a glowing yellow penalty flag under intense stadium lights, "
                 "dark top and bottom vignette, no text, no logos."
             ),
+            scoreboard_bug=scoreboard_bug,
             dialogue=(
                 DialogueTurn(
                     speaker="Alex",
@@ -1093,6 +1206,12 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
                 f"football special-teams and trick-play chaos at {game['venue']['stadium']}, "
                 "high contrast rim lighting, dark top and bottom vignette, no text, no logos."
             ),
+            motion_video_prompt=(
+                f"Cinematic vertical 9:16 dramatic slow-motion football spiraling high toward stadium "
+                f"goalposts under intense floodlights ({game['weather']['summary']}), dynamic sports "
+                "broadcast energy, dark vignette, no text, no logos."
+            ),
+            scoreboard_bug=scoreboard_bug,
             dialogue=(
                 DialogueTurn(
                     speaker="Alex",
@@ -1123,6 +1242,8 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
                 "Vertical 9:16 futuristic sports-tech illustration of a glowing holographic football field "
                 "flanked by emerald-cyan and amber-gold AI neural cores in a dark studio, no text, no logos."
             ),
+            scoreboard_bug=scoreboard_bug,
+            consensus_strip=consensus_strip,
             dialogue=(
                 DialogueTurn(
                     speaker="Alex",
@@ -1132,7 +1253,7 @@ def _build_generic_game_cut(slate_id: str, idx: int, game: dict[str, Any]) -> St
                 DialogueTurn(
                     speaker="Maya",
                     style="warm, energetic call-to-action",
-                    text="Every model is graded out of a hundred after the final whistle—link is in the description!",
+                    text="Drop your score below before kickoff—and check the full timestamped Arena receipts in the description!",
                 ),
             ),
         ),
@@ -1225,7 +1346,10 @@ def _build_generic_supercut(slate_id: str, slate: dict[str, Any]) -> StudioCut:
         proj = pred.get("projectedScore") or {"away": 0, "home": 0}
         winner = pred.get("winnerAbbr") or game["home"]["abbr"]
         sc_title = sc.get("title") or "Rare-Rule Chaos"
-        prob = sc.get("probability") or "~10%"
+        prob = _short_prob(sc.get("probability"))
+        win_pts_sc, lose_pts_sc = (
+            (proj["away"], proj["home"]) if winner == game["away"]["abbr"] else (proj["home"], proj["away"])
+        )
         bullet_lines.append(f"{g_idx}) {game['away']['abbr']} @ {game['home']['abbr']}: {sc_title} ({prob})")
         scenes.append(
             StudioScene(
@@ -1233,7 +1357,7 @@ def _build_generic_supercut(slate_id: str, slate: dict[str, Any]) -> StudioCut:
                 slug=f"{g_idx + 1:02d}-{_safe_slug(game['id'])}",
                 top_badge=f"{game['away']['abbr']} @ {game['home']['abbr']} • {game['broadcast']}",
                 headline=_trim_words(sc_title, 40).upper(),
-                call_pill=f"{prob} • PICK: {winner} {proj['away']}–{proj['home']}",
+                call_pill=f"{prob} • PICK: {winner} {win_pts_sc}–{lose_pts_sc}",
                 caption=_trim_words(str(sc.get("detail", "")), 118),
                 accent_hex=_safe_hex_color(game["home"].get("color", ""), "#38bdf8"),
                 motion=motions[(g_idx - 1) % len(motions)],
@@ -1251,7 +1375,7 @@ def _build_generic_supercut(slate_id: str, slate: dict[str, Any]) -> StudioCut:
                     DialogueTurn(
                         speaker="Maya",
                         style="sharp sports analyst",
-                        text=f"Freak call at {prob}: {sc_title}. Pick: {winner}, {proj['away']} to {proj['home']}.",
+                        text=f"Freak call at {prob}: {sc_title}. Pick: {winner}, {win_pts_sc} to {lose_pts_sc}.",
                     ),
                 ),
             )
@@ -1272,7 +1396,7 @@ def _build_generic_supercut(slate_id: str, slate: dict[str, Any]) -> StudioCut:
         else f"{(active_models[0].upper() if active_models else 'AI SCOUT')} • 100-PT ARENA"
     )
     outro_spoken = (
-        f"Every call across {', '.join(active_models[:3])} is timestamped on GitHub before kickoff and graded out of a hundred."
+        f"Every call across {', '.join(active_models[:4])} is timestamped on GitHub before kickoff and graded out of a hundred."
         if active_models
         else "Every call is timestamped on GitHub before kickoff and graded out of a hundred."
     )
@@ -1329,6 +1453,280 @@ def _build_generic_supercut(slate_id: str, slate: dict[str, Any]) -> StudioCut:
     )
 
 
+def _select_regional_games(games: list[dict[str, Any]], allow_untiered: bool = False) -> list[dict[str, Any]]:
+    regional = [g for g in games if isinstance(g, dict) and g.get("tier") == "regional"]
+    if regional:
+        return regional
+    has_any_tier = any(isinstance(g, dict) and g.get("tier") in {"national", "regional"} for g in games)
+    if has_any_tier or allow_untiered:
+        return [g for g in games if isinstance(g, dict) and g.get("tier") != "national"]
+    return []
+
+
+def _build_split_game_card(game: dict[str, Any], speaker: str) -> dict[str, Any]:
+    away = game["away"]
+    home = game["home"]
+    active = _active_predictions(game)
+    lead = _primary_locked_pred(game)
+    winner = str(lead.get("winnerAbbr") or home["abbr"]).upper()
+    proj = lead.get("projectedScore") or {"away": 0, "home": 0}
+    win_pts, lose_pts = (
+        (proj.get("away", 0), proj.get("home", 0))
+        if winner == away["abbr"].upper()
+        else (proj.get("home", 0), proj.get("away", 0))
+    )
+    consensus = _build_consensus_strip(active, away["abbr"], home["abbr"])
+    if consensus:
+        winner = consensus["top_winner"]
+        consensus_chip = f"{consensus['top_count']}/{consensus['count']} {'LOCK' if consensus['is_unanimous'] else 'EDGE'}"
+        is_unanimous = bool(consensus["is_unanimous"])
+        model_pills = consensus["pills"]
+    else:
+        consensus_chip = "PENDING"
+        is_unanimous = False
+        model_pills = []
+
+    edge_raw = (
+        game.get("efficiencyEdge")
+        or lead.get("primaryKey")
+        or game.get("orgChart", {}).get("hiddenMismatch")
+        or "Key trench mismatch"
+    )
+    winner_color = away.get("color", "") if winner == away["abbr"].upper() else home.get("color", "")
+    return {
+        "game_id": str(game.get("id") or ""),
+        "speaker": speaker.upper(),
+        "broadcast_chip": _short_kickoff_chip(game),
+        "away_abbr": str(away["abbr"]).upper(),
+        "away_record": str(away.get("record") or ""),
+        "away_color": _safe_hex_color(str(away.get("color") or ""), "#38bdf8"),
+        "home_abbr": str(home["abbr"]).upper(),
+        "home_record": str(home.get("record") or ""),
+        "home_color": _safe_hex_color(str(home.get("color") or ""), "#f59e0b"),
+        "spread": str(game.get("odds", {}).get("spread") or ""),
+        "total": str(game.get("odds", {}).get("total") or ""),
+        "winner_abbr": winner,
+        "winner_color": _ensure_readable_accent(_safe_hex_color(str(winner_color), "#34d399")),
+        "score_text": f"{win_pts}–{lose_pts}" if active else "TBD",
+        "consensus_chip": consensus_chip,
+        "is_unanimous": is_unanimous,
+        "edge_line": _trim_words(str(edge_raw), 74),
+        "model_pills": model_pills,
+        "margin": abs(int(win_pts) - int(lose_pts)) if active else 0,
+        "is_upset": _is_underdog_pick(game, winner),
+    }
+
+
+def _is_underdog_pick(game: dict[str, Any], winner_abbr: str) -> bool:
+    spread_raw = str(game.get("odds", {}).get("spread") or "")
+    m = re.search(r"([A-Za-z0-9]+)\s*-\d", spread_raw)
+    if not m:
+        return False
+    fav_token = m.group(1).upper()
+    away = game.get("away") or {}
+    home = game.get("home") or {}
+    fav_abbr = ""
+    if fav_token in {str(away.get("abbr", "")).upper(), str(away.get("name", "")).split()[-1].upper()}:
+        fav_abbr = str(away.get("abbr", "")).upper()
+    elif fav_token in {str(home.get("abbr", "")).upper(), str(home.get("name", "")).split()[-1].upper()}:
+        fav_abbr = str(home.get("abbr", "")).upper()
+    return bool(fav_abbr and winner_abbr.upper() != fav_abbr)
+
+
+def _quick_picks_game_spoken(game: dict[str, Any]) -> str:
+    away = game["away"]
+    home = game["home"]
+    active = _active_predictions(game)
+    lead = _primary_locked_pred(game)
+    if not active:
+        return f"{away['name']} at {home['name']}, awaiting model lock."
+    consensus = _build_consensus_strip(active, away["abbr"], home["abbr"])
+    winner = consensus["top_winner"] if consensus else str(lead.get("winnerAbbr") or home["abbr"]).upper()
+    proj = lead.get("projectedScore") or {"away": 0, "home": 0}
+    win_name = away["name"].split()[-1] if winner == away["abbr"].upper() else home["name"].split()[-1]
+    win_pts, lose_pts = (
+        (proj.get("away", 0), proj.get("home", 0))
+        if winner == away["abbr"].upper()
+        else (proj.get("home", 0), proj.get("away", 0))
+    )
+    cons_spoken = (
+        f"unanimous {consensus['count']} of {consensus['count']}"
+        if consensus and consensus["is_unanimous"]
+        else f"split {consensus['top_count']} to {consensus['count'] - consensus['top_count']}"
+        if consensus
+        else "model edge"
+    )
+    edge = _trim_words(str(game.get("efficiencyEdge") or lead.get("primaryKey") or "big trench edge"), 68)
+    return f"{away['name'].split()[-1]} at {home['name'].split()[-1]}: {cons_spoken} on the {win_name}, {win_pts} to {lose_pts}. {edge}"
+
+
+def _build_quick_picks_cut(slate_id: str, slate: dict[str, Any], allow_untiered: bool = False) -> StudioCut | None:
+    """Build a 7-scene rapid-fire dual-game regional Quick Picks Short (95-155s target)."""
+    regional = _select_regional_games(slate.get("games", []), allow_untiered=allow_untiered)
+    if not regional:
+        return None
+    board_games = regional[:10]
+    pairs = [board_games[i : i + 2] for i in range(0, len(board_games), 2)]
+    # Cap/pad pair scenes at 5 so total is always 7 tight scenes (hook + 5 boards + outro)
+    pairs = pairs[:5]
+
+    all_cards = [_build_split_game_card(g, "Alex" if i % 2 == 0 else "Maya") for i, g in enumerate(board_games)]
+    lock_card = max(all_cards, key=lambda c: (1 if c["is_unanimous"] else 0, c["margin"]))
+    upset_candidates = [c for c in all_cards if c["is_upset"] or not c["is_unanimous"]]
+    upset_card = (
+        upset_candidates[0]
+        if upset_candidates
+        else min(all_cards, key=lambda c: c["margin"])
+    )
+
+    model_count = max((len(_active_predictions(g)) for g in board_games), default=0)
+    blitz_pill = f"{model_count}-MODEL CONSENSUS BLITZ" if model_count >= 2 else "AI CONSENSUS BLITZ"
+    model_word = "three" if model_count == 3 else "four" if model_count == 4 else str(model_count or "AI")
+    week_label = str(slate.get("week", "NFL SLATE")).upper()
+    scenes: list[StudioScene] = [
+        StudioScene(
+            index=1,
+            slug="01-qp-hook",
+            top_badge=f"{week_label} • QUICK PICKS",
+            headline=f"{len(board_games)} GAMES IN<br>TWO MINUTES",
+            call_pill=blitz_pill,
+            caption=f"All {len(board_games)} regional matchups, two per board, locked pre-kickoff on GitHub.",
+            accent_hex="#22d3ee",
+            motion="zoom_in",
+            transition_out="smoothleft",
+            art_prompt=(
+                "Vertical 9:16 ESPN graphic-novel editorial sports illustration of a high-energy "
+                "broadcast studio desk overlooking an electric NFL Sunday stadium slate, glowing cyan "
+                "and amber accent lighting, dark top and bottom vignette, no text, no logos."
+            ),
+            dialogue=(
+                DialogueTurn(
+                    speaker="Alex",
+                    style="fast, hyped sports anchor blitz opener",
+                    text=f"Ten regional Sunday games, zero fluff—here is our rapid-fire {slate.get('week', 'Week 15')} Quick Picks blitz!"
+                    if len(board_games) == 10
+                    else f"{len(board_games)} regional Sunday games, zero fluff—here is our rapid-fire {slate.get('week', 'weekly')} Quick Picks blitz!",
+                ),
+                DialogueTurn(
+                    speaker="Maya",
+                    style="sharp, brisk co-host",
+                    text=f"Two matchups per board, {model_word} AI models on every pick, locked on GitHub before kickoff. Let's roll!",
+                ),
+            ),
+        )
+    ]
+
+    motions = ("pan_right", "zoom_in_high", "pan_left", "zoom_in", "pan_right")
+    transitions = ("smoothleft", "smoothright", "smoothleft", "smoothright", "fade")
+    pair_accents = ("#38bdf8", "#f59e0b", "#a78bfa", "#fb7185", "#34d399")
+    for p_idx, pair in enumerate(pairs, start=1):
+        cards: list[dict[str, Any]] = []
+        turns: list[DialogueTurn] = []
+        g_a = pair[0]
+        cards.append(_build_split_game_card(g_a, "Alex"))
+        turns.append(
+            DialogueTurn(
+                speaker="Alex",
+                style="fast, crisp sports anchor, punchy pacing",
+                text=_quick_picks_game_spoken(g_a),
+            )
+        )
+        if len(pair) > 1:
+            g_b = pair[1]
+            cards.append(_build_split_game_card(g_b, "Maya"))
+            turns.append(
+                DialogueTurn(
+                    speaker="Maya",
+                    style="fast, sharp sports analyst, brisk",
+                    text=_quick_picks_game_spoken(g_b),
+                )
+            )
+        pair_label = " + ".join(f"{g['away']['abbr']}@{g['home']['abbr']}" for g in pair)
+        scenes.append(
+            StudioScene(
+                index=p_idx + 1,
+                slug=f"{p_idx + 1:02d}-qp-pair-{p_idx}",
+                top_badge=f"BOARD {p_idx}/{len(pairs)} • {pair_label}",
+                headline=pair_label,
+                call_pill="SPLIT-BOARD RAPID PICKS",
+                caption=f"Board {p_idx}: " + " · ".join(f"{c['winner_abbr']} {c['score_text']} ({c['consensus_chip']})" for c in cards),
+                accent_hex=pair_accents[(p_idx - 1) % len(pair_accents)],
+                motion=motions[(p_idx - 1) % len(motions)],
+                transition_out=transitions[(p_idx - 1) % len(transitions)],
+                art_prompt=(
+                    f"Vertical 9:16 moody dark editorial football stadium backdrop at {pair[0]['venue']['stadium']}, "
+                    "deep navy atmospheric shadows with subtle stadium rim lighting, ultra clean low-detail background "
+                    "for scoreboard overlay, no text, no logos."
+                ),
+                dialogue=tuple(turns),
+                split_games=tuple(cards),
+            )
+        )
+
+    lock_line = f"{lock_card['winner_abbr']} ({lock_card['score_text']}, {lock_card['consensus_chip']})"
+    upset_line = f"{upset_card['away_abbr']}@{upset_card['home_abbr']}: {upset_card['winner_abbr']} ({upset_card['consensus_chip']})"
+    scenes.append(
+        StudioScene(
+            index=len(scenes) + 1,
+            slug=f"{len(scenes) + 1:02d}-qp-outro",
+            top_badge="LOCK & UPSET ALERT • 100-PT ARENA",
+            headline=f"LOCK: {lock_card['winner_abbr']}<br>WATCH: {upset_card['winner_abbr']}",
+            call_pill=f"LOCK {lock_card['winner_abbr']} • UPSET {upset_card['winner_abbr']}",
+            caption=_trim_words(f"Lock: {lock_line} | Upset/Split Alert: {upset_line}", 118),
+            accent_hex="#34d399",
+            motion="zoom_out",
+            transition_out="fade",
+            art_prompt=(
+                "Vertical 9:16 futuristic editorial sports-tech illustration of a glowing holographic "
+                "football field flanked by emerald-cyan and amber-gold AI neural cores, dark vignette, no text, no logos."
+            ),
+            dialogue=(
+                DialogueTurn(
+                    speaker="Alex",
+                    style="energetic sports anchor sign-off",
+                    text=f"Lock of the day: {lock_card['winner_abbr']}, {lock_card['score_text']}. Upset and split alert: watch {upset_card['winner_abbr']} in {upset_card['away_abbr']} at {upset_card['home_abbr']}.",
+                ),
+                DialogueTurn(
+                    speaker="Maya",
+                    style="warm, punchy call-to-action",
+                    text="Every single pick is timestamped on GitHub and graded out of a hundred in the Arena—link is in the description!",
+                ),
+            ),
+        )
+    )
+
+    scenes_tuple = _apply_studio_narration(tuple(scenes), slate.get("quickPicksNarration"))
+
+    bullet_lines = [
+        f"- {c['away_abbr']} @ {c['home_abbr']}: {c['winner_abbr']} ({c['score_text']}) [{c['consensus_chip']}]"
+        for c in all_cards
+    ]
+    yt_title = _truncate_yt_title(
+        f"{len(board_games)} NFL {slate.get('week', '')} Quick Picks Under 3 Minutes! ({model_count}-Model AI) #shorts"
+        if model_count >= 2
+        else f"{len(board_games)} NFL {slate.get('week', '')} Quick Picks Under 3 Minutes! #shorts"
+    )
+    yt_desc = (
+        f"Rapid-fire Quick Picks across {len(board_games)} regional games for {slate.get('title', slate_id)}:\n"
+        + "\n".join(bullet_lines)
+        + f"\n\nLock of the Day: {lock_line}\n"
+        + f"Upset / Split Alert: {upset_line}\n\n"
+        "Full Multi-Model Arena & 100-pt pre-kickoff receipts:\n"
+        "https://thescottyb.github.io/nfl-game-scout/\n\n"
+        "#NFL #NFLPicks #QuickPicks #AI #SportsAnalytics #Shorts"
+    )
+
+    return StudioCut(
+        cut_id="quick-picks",
+        output_filename=f"00-{slate_id}-quick-picks-studio.mp4",
+        asset_subdir=f"00-{slate_id}-quick-picks",
+        default_tempo=1.12,
+        yt_title=yt_title,
+        yt_description=yt_desc,
+        scenes=scenes_tuple,
+    )
+
+
 def build_cuts_from_slate(slate_path: Path) -> dict[str, StudioCut]:
     slate = json.loads(slate_path.read_text(encoding="utf-8"))
     slate_id = _safe_slug(str(slate.get("slateId", slate_path.stem)))
@@ -1336,6 +1734,9 @@ def build_cuts_from_slate(slate_path: Path) -> dict[str, StudioCut]:
         return dict(THANKSGIVING_2026_CUTS)
 
     cuts: dict[str, StudioCut] = {"supercut": _build_generic_supercut(slate_id, slate)}
+    qp_cut = _build_quick_picks_cut(slate_id, slate)
+    if qp_cut is not None:
+        cuts["quick-picks"] = qp_cut
     for idx, game in enumerate(slate.get("games", []), start=1):
         cut = _build_generic_game_cut(slate_id, idx, game)
         cuts[cut.cut_id] = cut
@@ -1348,7 +1749,7 @@ def write_studio_upload_kit(
     qa_reports: dict[str, dict[str, Any]] | None = None,
 ) -> Path:
     lines = [
-        "# NFL Game Scout — Studio v2 YouTube Shorts Upload Kit",
+        "# NFL Game Scout — Studio v3 YouTube Shorts Upload Kit",
         "",
         "Generated automatically by `scripts/render_studio_short.py`. All titles are enforced `<= 100` characters and ready to copy-paste into YouTube Studio (`#shorts`).",
         "",
@@ -1388,6 +1789,19 @@ MUSIC_PROMPT = (
     "deep driving bassline, high-stakes stadium anticipation, 118 BPM, clean studio mix. "
     "Strictly instrumental only, no vocals, no lyrics, no chanting."
 )
+
+QUICK_PICKS_MUSIC_PROMPT = (
+    "Fast-paced energetic NFL Sunday blitz highlights television underscore, "
+    "driving 126 BPM crisp breakbeat sports percussion, snappy brass stabs, "
+    "tight pulsing bassline, rapid countdown adrenaline, clean broadcast studio mix. "
+    "Strictly instrumental only, no vocals, no lyrics, no chanting."
+)
+
+LYRIA_MODELS_PRIORITY = ("lyria-4", "lyria-3.5", "lyria-3-clip-preview")
+IMAGE_MODELS_PRIORITY = ("gemini-nano-banana-3", "gemini-nano-banana-2.1")
+OMNI_VIDEO_MODEL = "gemini-omni-1.2-flash"
+VERTEX_LYRIA_MODEL = "lyria-002"
+HYBRID_OMNI_SCENE_SLUGS = frozenset({"01-hook", "04-freak-play"})
 
 
 def require_env_api_key() -> str:
@@ -1480,6 +1894,75 @@ def save_audio_bytes(raw: bytes, mime_type: str, out_path: Path) -> Path:
     return out_path
 
 
+def _vertex_env() -> tuple[str, str, str] | None:
+    token = os.environ.get("VERTEX_ACCESS_TOKEN", "").strip()
+    project = os.environ.get("VERTEX_PROJECT", "").strip()
+    if not token or not project:
+        return None
+    location = os.environ.get("VERTEX_LOCATION", "global").strip() or "global"
+    return token, project, location
+
+
+def _save_image_bytes_as_png(raw: bytes, out_png: Path, tmp_stem: Path) -> None:
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    if raw[:8] == b"\x89PNG\r\n\x1a\n":
+        out_png.write_bytes(raw)
+        return
+    tmp_raw = tmp_stem.with_suffix(".raw.bin")
+    tmp_raw.write_bytes(raw)
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(tmp_raw), str(out_png)],
+            check=True,
+        )
+    finally:
+        tmp_raw.unlink(missing_ok=True)
+
+
+def _call_vertex_image(model_name: str, prompt: str, token: str, project: str, location: str) -> tuple[bytes, str]:
+    url = (
+        f"https://aiplatform.googleapis.com/v1beta1/projects/{project}/locations/{location}"
+        f"/publishers/google/models/{model_name}:generateContent"
+    )
+    payload = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["IMAGE"],
+            "imageConfig": {"aspectRatio": "9:16", "imageSize": "2K"},
+        },
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    body: dict[str, Any] | None = None
+    last_err: Exception | None = None
+    for delay in (0, 6, 14, 26, 45):
+        if delay:
+            time.sleep(delay)
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                body = json.loads(r.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as exc:
+            err_txt = exc.read().decode("utf-8", errors="replace")[:300]
+            last_err = RuntimeError(f"HTTP {exc.code} from Vertex {model_name}: {err_txt}")
+            if exc.code not in (429, 500, 502, 503, 504):
+                raise last_err from None
+    if body is None:
+        assert last_err is not None
+        raise last_err
+    for cand in body.get("candidates", []):
+        for part in cand.get("content", {}).get("parts", []):
+            inline = part.get("inlineData") or part.get("inline_data")
+            if inline and inline.get("data"):
+                mt = str(inline.get("mimeType") or inline.get("mime_type") or "image/png")
+                return base64.b64decode(inline["data"]), mt
+    raise RuntimeError(f"No inline image data returned from Vertex {model_name}")
+
+
 def generate_scene_art(api_key: str | None, scene: StudioScene, asset_dir: Path, force: bool) -> Path:
     out_png = asset_dir / f"{scene.slug}_art.png"
     meta_file = asset_dir / f"{scene.slug}_art.source.txt"
@@ -1487,37 +1970,206 @@ def generate_scene_art(api_key: str | None, scene: StudioScene, asset_dir: Path,
         print(f"[cache] art  {asset_dir.name}/{scene.slug} -> {out_png.name}")
         return out_png
 
-    if not api_key:
+    vertex = _vertex_env()
+    if not api_key and not vertex:
         raise RuntimeError(
-            f"Missing cached artwork {out_png} and GEMINI_API_KEY is unset."
+            f"Missing cached artwork {out_png} and neither GEMINI_API_KEY nor VERTEX_ACCESS_TOKEN+VERTEX_PROJECT is set."
         )
 
-    print(f"[gen]   art  {asset_dir.name}/{scene.slug} (gemini-nano-banana-2.1, 9:16 2K)...")
-    payload = {
-        "model": "gemini-nano-banana-2.1",
-        "input": scene.art_prompt,
-        "response_format": {
-            "type": "image",
-            "aspect_ratio": "9:16",
-            "image_size": "2K",
-        },
+    last_err: Exception | None = None
+    for model_name in IMAGE_MODELS_PRIORITY:
+        if api_key:
+            try:
+                print(f"[gen]   art  {asset_dir.name}/{scene.slug} ({model_name}, 9:16 2K)...")
+                payload = {
+                    "model": model_name,
+                    "input": scene.art_prompt,
+                    "response_format": {
+                        "type": "image",
+                        "aspect_ratio": "9:16",
+                        "image_size": "2K",
+                    },
+                }
+                resp = call_interactions(api_key, payload, timeout_sec=180)
+                raw, mime_type = extract_media_block(resp, "image")
+                _save_image_bytes_as_png(raw, out_png, asset_dir / f"{scene.slug}_art")
+                meta_file.write_text(model_name, encoding="utf-8")
+                print(f"[done]  art  {asset_dir.name}/{scene.slug} ({model_name}, {mime_type or 'image/png'}, {out_png.stat().st_size // 1024} KB)")
+                return out_png
+            except Exception as exc:
+                last_err = exc
+                print(f"[warn]  art model {model_name} (Interactions) failed for {scene.slug}: {exc}", file=sys.stderr)
+
+        if vertex:
+            token, project, location = vertex
+            try:
+                print(f"[gen]   art  {asset_dir.name}/{scene.slug} ({model_name}@vertex {project}, 9:16 2K)...")
+                raw, mime_type = _call_vertex_image(model_name, scene.art_prompt, token, project, location)
+                _save_image_bytes_as_png(raw, out_png, asset_dir / f"{scene.slug}_art")
+                source_tag = f"{model_name}@vertex"
+                meta_file.write_text(source_tag, encoding="utf-8")
+                print(f"[done]  art  {asset_dir.name}/{scene.slug} ({source_tag}, {mime_type}, {out_png.stat().st_size // 1024} KB)")
+                return out_png
+            except Exception as exc:
+                last_err = exc
+                print(f"[warn]  art model {model_name}@vertex failed for {scene.slug}: {exc}", file=sys.stderr)
+
+    assert last_err is not None
+    raise last_err
+
+
+def _extract_video_ref(resp: dict[str, Any]) -> tuple[bytes | None, str | None, str]:
+    candidates: list[dict[str, Any]] = []
+    for step in resp.get("steps", []):
+        if step.get("type") == "model_output":
+            candidates.extend(step.get("content", []))
+    for out in resp.get("outputs", []):
+        if isinstance(out, dict):
+            candidates.append(out)
+    for item in reversed(candidates):
+        if item.get("type") == "video":
+            if item.get("data"):
+                return base64.b64decode(item["data"]), None, str(item.get("mime_type", "video/mp4"))
+            uri = item.get("uri") or item.get("url")
+            if isinstance(uri, str) and uri.strip():
+                return None, uri.strip(), str(item.get("mime_type", "video/mp4"))
+    return None, None, ""
+
+
+def _build_omni_payload(prompt: str, delivery: str | None = "uri", resolution: str = "720p") -> dict[str, Any]:
+    resp_fmt: dict[str, Any] = {
+        "type": "video",
+        "aspect_ratio": "9:16",
+        "resolution": resolution,
     }
-    resp = call_interactions(api_key, payload, timeout_sec=180)
-    raw, mime_type = extract_media_block(resp, "image")
+    if delivery:
+        resp_fmt["delivery"] = delivery
+    payload: dict[str, Any] = {
+        "model": OMNI_VIDEO_MODEL,
+        "input": prompt,
+        "response_format": resp_fmt,
+    }
+    # gemini-omni-1.2-flash requires store=True whenever response_format.delivery == "uri".
+    if delivery == "uri":
+        payload["store"] = True
+    return payload
 
-    if raw[:8] == b"\x89PNG\r\n\x1a\n":
-        out_png.write_bytes(raw)
-    else:
-        tmp_raw = asset_dir / f"{scene.slug}_art_raw.bin"
-        tmp_raw.write_bytes(raw)
-        subprocess.run(
-            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(tmp_raw), str(out_png)],
-            check=True,
+
+def _poll_and_download_omni(
+    endpoint_base: str,
+    headers: dict[str, str],
+    resp: dict[str, Any],
+    timeout_sec: int = 240,
+) -> bytes:
+    deadline = time.time() + timeout_sec
+    current = resp
+    inter_id = current.get("id")
+    while str(current.get("status", "")).lower() in {"in_progress", "queued", "processing", "running"}:
+        if not inter_id or time.time() > deadline:
+            raise RuntimeError(f"Omni interaction did not complete (status={current.get('status')}, id={inter_id})")
+        time.sleep(6)
+        poll_req = urllib.request.Request(f"{endpoint_base}/{inter_id}", headers=headers, method="GET")
+        with urllib.request.urlopen(poll_req, timeout=60) as r:
+            current = json.loads(r.read().decode("utf-8"))
+
+    raw, uri, _ = _extract_video_ref(current)
+    if raw is not None:
+        return raw
+    if not uri:
+        raise RuntimeError(f"No video data or URI in Omni response (status={current.get('status')})")
+    if not uri.startswith("https://"):
+        raise RuntimeError(f"Refusing non-HTTPS video URI from Omni: {uri[:80]!r}")
+
+    dl_headers: dict[str, str] = {}
+    if "googleapis.com" in uri:
+        for hk in ("x-goog-api-key", "Authorization"):
+            if hk in headers:
+                dl_headers[hk] = headers[hk]
+    dl_req = urllib.request.Request(uri, headers=dl_headers, method="GET")
+    with urllib.request.urlopen(dl_req, timeout=180) as r:
+        return r.read()
+
+
+def generate_scene_motion_video(
+    api_key: str | None,
+    scene: StudioScene,
+    asset_dir: Path,
+    force: bool,
+    motion_backend: str = "auto",
+) -> tuple[Path | None, str]:
+    """Generate a 9:16 motion video plate via gemini-omni-1.2-flash when enabled."""
+    if motion_backend == "image" or not scene.motion_video_prompt:
+        return None, ""
+
+    out_mp4 = asset_dir / f"{scene.slug}_motion.mp4"
+    meta_file = asset_dir / f"{scene.slug}_motion.source.txt"
+    if out_mp4.exists() and not force and out_mp4.stat().st_size > 50_000:
+        src = meta_file.read_text(encoding="utf-8").strip() if meta_file.exists() else OMNI_VIDEO_MODEL
+        print(f"[cache] vid  {asset_dir.name}/{scene.slug} -> {out_mp4.name} ({src})")
+        return out_mp4, src
+
+    attempts: list[tuple[str, str, dict[str, str], dict[str, Any]]] = []
+    if api_key:
+        attempts.append(
+            (
+                OMNI_VIDEO_MODEL,
+                INTERACTIONS_URL,
+                {"x-goog-api-key": api_key, "Content-Type": "application/json", "Api-Revision": API_REVISION},
+                _build_omni_payload(scene.motion_video_prompt, delivery="uri", resolution="720p"),
+            )
         )
-        tmp_raw.unlink(missing_ok=True)
-    meta_file.write_text("gemini-nano-banana-2.1", encoding="utf-8")
-    print(f"[done]  art  {asset_dir.name}/{scene.slug} ({mime_type or 'image/png'}, {out_png.stat().st_size // 1024} KB)")
-    return out_png
+    vertex = _vertex_env()
+    if vertex:
+        token, project, location = vertex
+        if location in {"global", "us", "eu"}:
+            v_url = f"https://aiplatform.googleapis.com/v1beta1/projects/{project}/locations/{location}/interactions"
+            # Vertex AI requires gcs_uri for delivery='uri'; omit delivery to receive inline MP4 bytes directly.
+            attempts.append(
+                (
+                    f"{OMNI_VIDEO_MODEL}@vertex",
+                    v_url,
+                    {"Authorization": f"Bearer {token}", "Content-Type": "application/json", "Api-Revision": API_REVISION},
+                    _build_omni_payload(scene.motion_video_prompt, delivery=None, resolution="720p"),
+                )
+            )
+
+    if not attempts:
+        if motion_backend == "omni":
+            raise RuntimeError("motion_backend='omni' requires GEMINI_API_KEY or VERTEX_ACCESS_TOKEN+VERTEX_PROJECT")
+        return None, ""
+
+    last_err: Exception | None = None
+    for source_tag, url, headers, attempt_payload in attempts:
+        try:
+            mode_label = "uri" if attempt_payload["response_format"].get("delivery") == "uri" else "inline"
+            print(f"[gen]   vid  {asset_dir.name}/{scene.slug} ({source_tag}, 9:16 720p {mode_label})...")
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(attempt_payload).encode("utf-8"),
+                headers=headers,
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=240) as r:
+                resp = json.loads(r.read().decode("utf-8"))
+            video_bytes = _poll_and_download_omni(url, headers, resp, timeout_sec=240)
+            out_mp4.parent.mkdir(parents=True, exist_ok=True)
+            out_mp4.write_bytes(video_bytes)
+            dur = probe_duration(out_mp4)
+            if dur < 1.5:
+                out_mp4.unlink(missing_ok=True)
+                raise RuntimeError(f"Omni video too short ({dur:.2f}s)")
+            meta_file.write_text(source_tag, encoding="utf-8")
+            print(f"[done]  vid  {asset_dir.name}/{scene.slug} ({source_tag}, {dur:.2f}s, {out_mp4.stat().st_size // 1024} KB)")
+            return out_mp4, source_tag
+        except Exception as exc:
+            last_err = exc
+            print(f"[warn]  vid model {source_tag} failed for {scene.slug}: {exc}", file=sys.stderr)
+
+    if motion_backend == "omni":
+        assert last_err is not None
+        raise last_err
+    print(f"[fallback] vid {asset_dir.name}/{scene.slug} -> gemini-nano-banana-3 + Ken Burns", file=sys.stderr)
+    return None, ""
 
 
 def synthesize_say_dialogue(scene: StudioScene, out_wav: Path) -> Path:
@@ -1790,10 +2442,9 @@ def _vertex_scene_tts(scene: StudioScene, asset_dir: Path, out_wav: Path, meta_f
     return out_wav
 
 
-def synthesize_broadcast_bed(out_music: Path, duration_sec: float = 96.0) -> None:
-    """Synthesize a crisp 118-BPM primetime NFL broadcast groove (kick, snare, hats, bass, brass pad)."""
+def synthesize_broadcast_bed(out_music: Path, duration_sec: float = 96.0, bpm: float = 118.0) -> None:
+    """Synthesize a crisp primetime NFL broadcast groove (kick, snare, hats, bass, brass pad)."""
     sr = 48000
-    bpm = 118.0
     beat_sec = 60.0 / bpm
     step_sec = beat_sec / 4.0
     n_samples = int(sr * duration_sec)
@@ -1889,46 +2540,142 @@ def synthesize_broadcast_bed(out_music: Path, duration_sec: float = 96.0) -> Non
     tmp_wav.unlink(missing_ok=True)
 
 
-def generate_music_bed(api_key: str | None, music_dir: Path, force: bool) -> tuple[Path, str]:
+def _encode_looped_music_mp3(src_audio: Path, out_music: Path, target_sec: float = 96.0) -> None:
+    """Normalize any generated music clip to 48 kHz stereo -16 LUFS MP3, seamlessly crossfade-looped if short."""
+    dur = probe_duration(src_audio)
+    out_music.parent.mkdir(parents=True, exist_ok=True)
+    if dur >= 45.0:
+        af = "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=9"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-i", str(src_audio), "-af", af,
+                "-ar", "48000", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k",
+                str(out_music),
+            ],
+            check=True,
+        )
+        return
+    # Build a smooth ~96s looped track using 1.5s equal-power crossfades so short Lyria clips have no hard loop seams
+    xf = min(1.5, max(0.3, dur * 0.1))
+    reps = max(2, math.ceil((target_sec + xf) / max(dur - xf, 1.0)))
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+    for _ in range(reps):
+        cmd.extend(["-i", str(src_audio)])
+    parts: list[str] = []
+    prev = "[0:a]"
+    for i in range(1, reps):
+        nxt = f"[xf{i}]"
+        parts.append(f"{prev}[{i}:a]acrossfade=d={xf:.2f}:c1=tri:c2=tri{nxt}")
+        prev = nxt
+    parts.append(
+        f"{prev}aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,"
+        f"atrim=end={target_sec:.2f},loudnorm=I=-16:TP=-1.5:LRA=9[mout]"
+    )
+    cmd.extend(
+        [
+            "-filter_complex", ";".join(parts),
+            "-map", "[mout]",
+            "-ar", "48000", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k",
+            str(out_music),
+        ]
+    )
+    subprocess.run(cmd, check=True)
+
+
+def _call_vertex_lyria002(prompt: str, token: str, project: str) -> bytes:
+    """Fallback Vertex AI lyria-002:predict (us-central1) returning 48 kHz stereo WAV bytes."""
+    url = (
+        f"https://us-central1-aiplatform.googleapis.com/v1/projects/{project}"
+        f"/locations/us-central1/publishers/google/models/{VERTEX_LYRIA_MODEL}:predict"
+    )
+    payload = {
+        "instances": [
+            {
+                "prompt": prompt,
+                "negative_prompt": "vocals, singing, speech, lyrics, chanting, crowd noise, distorted",
+            }
+        ],
+        "parameters": {},
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=120) as r:
+        body = json.loads(r.read().decode("utf-8"))
+    preds = body.get("predictions") or []
+    if not preds or not preds[0].get("bytesBase64Encoded"):
+        raise RuntimeError(f"Empty response from Vertex {VERTEX_LYRIA_MODEL}")
+    return base64.b64decode(preds[0]["bytesBase64Encoded"])
+
+
+def generate_music_bed(
+    api_key: str | None,
+    music_dir: Path,
+    force: bool,
+    style: str = "primetime",
+) -> tuple[Path, str]:
     music_dir.mkdir(parents=True, exist_ok=True)
-    out_music = music_dir / "music_bed.mp3"
-    meta_file = music_dir / "music_bed.source.txt"
+    is_qp = style == "quick-picks"
+    stem = "music_bed_quick_picks" if is_qp else "music_bed"
+    prompt = QUICK_PICKS_MUSIC_PROMPT if is_qp else MUSIC_PROMPT
+    synth_bpm = 126.0 if is_qp else 118.0
+    out_music = music_dir / f"{stem}.mp3"
+    meta_file = music_dir / f"{stem}.source.txt"
     if out_music.exists() and not force and out_music.stat().st_size > 20_000:
         src = meta_file.read_text(encoding="utf-8").strip() if meta_file.exists() else "cached"
-        print(f"[cache] music -> {out_music.name} ({src})")
+        print(f"[cache] music ({style}) -> {out_music.name} ({src})")
         return out_music, src
 
     if api_key:
-        for model_name in ("lyria-3.5", "lyria-3-clip-preview"):
+        for model_name in LYRIA_MODELS_PRIORITY:
             try:
-                print(f"[gen]   music ({model_name})...")
-                payload = {"model": model_name, "input": MUSIC_PROMPT}
+                print(f"[gen]   music ({model_name}, {style})...")
+                payload = {"model": model_name, "input": prompt}
                 resp = call_interactions(api_key, payload, timeout_sec=240)
                 raw, mime_type = extract_media_block(resp, "audio")
-                if "wav" in mime_type.lower() or raw[:4] == b"RIFF":
-                    tmp_wav = music_dir / "music_bed_raw.wav"
-                    save_audio_bytes(raw, mime_type, tmp_wav)
-                    subprocess.run(
-                        [
-                            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                            "-i", str(tmp_wav), "-c:a", "libmp3lame", "-b:a", "192k", str(out_music),
-                        ],
-                        check=True,
-                    )
-                    tmp_wav.unlink(missing_ok=True)
-                else:
-                    out_music.write_bytes(raw)
+                suffix = ".wav" if ("wav" in mime_type.lower() or raw[:4] == b"RIFF") else ".mp3"
+                tmp_raw = music_dir / f"{stem}_raw{suffix}"
+                save_audio_bytes(raw, mime_type, tmp_raw)
+                try:
+                    _encode_looped_music_mp3(tmp_raw, out_music)
+                finally:
+                    tmp_raw.unlink(missing_ok=True)
                 dur = probe_duration(out_music)
                 meta_file.write_text(model_name, encoding="utf-8")
-                print(f"[done]  music ({model_name}, {dur:.2f}s, {out_music.stat().st_size // 1024} KB)")
+                print(f"[done]  music ({model_name}, {style}, {dur:.2f}s, {out_music.stat().st_size // 1024} KB)")
                 return out_music, model_name
             except Exception as exc:
-                print(f"[warn]  music model {model_name} failed: {exc}", file=sys.stderr)
+                print(f"[warn]  music model {model_name} failed ({style}): {exc}", file=sys.stderr)
 
-    print("[synth] generating 118-BPM primetime NFL broadcast underscore bed...")
-    synthesize_broadcast_bed(out_music, duration_sec=96.0)
-    meta_file.write_text("python-broadcast-synth-118bpm", encoding="utf-8")
-    return out_music, "python-broadcast-synth-118bpm"
+    vertex = _vertex_env()
+    if vertex:
+        token, project, _ = vertex
+        try:
+            print(f"[gen]   music ({VERTEX_LYRIA_MODEL}@vertex {project}, {style})...")
+            raw_wav = _call_vertex_lyria002(prompt, token, project)
+            tmp_wav = music_dir / f"{stem}_vertex.wav"
+            tmp_wav.write_bytes(raw_wav)
+            try:
+                _encode_looped_music_mp3(tmp_wav, out_music)
+            finally:
+                tmp_wav.unlink(missing_ok=True)
+            dur = probe_duration(out_music)
+            source_tag = f"{VERTEX_LYRIA_MODEL}@vertex"
+            meta_file.write_text(source_tag, encoding="utf-8")
+            print(f"[done]  music ({source_tag}, {style}, {dur:.2f}s, {out_music.stat().st_size // 1024} KB)")
+            return out_music, source_tag
+        except Exception as exc:
+            print(f"[warn]  music model {VERTEX_LYRIA_MODEL}@vertex failed ({style}): {exc}", file=sys.stderr)
+
+    synth_label = f"python-broadcast-synth-{int(synth_bpm)}bpm"
+    print(f"[synth] generating {int(synth_bpm)}-BPM NFL broadcast underscore bed ({style})...")
+    synthesize_broadcast_bed(out_music, duration_sec=96.0, bpm=synth_bpm)
+    meta_file.write_text(synth_label, encoding="utf-8")
+    return out_music, synth_label
 
 
 def probe_json(path: Path) -> dict[str, Any]:
@@ -1965,6 +2712,115 @@ def probe_pix_fmt(path: Path) -> str:
     ).strip()
 
 
+def _render_scoreboard_bug_html(bug: dict[str, Any] | None) -> str:
+    if not bug:
+        return ""
+    away_abbr = html.escape(str(bug.get("away_abbr") or ""))
+    away_rec = html.escape(str(bug.get("away_record") or ""))
+    away_col = _safe_hex_color(str(bug.get("away_color") or ""), "#38bdf8")
+    home_abbr = html.escape(str(bug.get("home_abbr") or ""))
+    home_rec = html.escape(str(bug.get("home_record") or ""))
+    home_col = _safe_hex_color(str(bug.get("home_color") or ""), "#f59e0b")
+    spread = html.escape(str(bug.get("spread") or ""))
+    total = html.escape(str(bug.get("total") or ""))
+    bchip = html.escape(str(bug.get("broadcast_chip") or ""))
+    meta_parts = [p for p in (spread, f"O/U {total}" if total else "") if p]
+    meta_html = f'<div class="sb-meta">{" • ".join(meta_parts)}</div>' if meta_parts else ""
+    chip_html = f'<div class="sb-chip">{bchip}</div>' if bchip else ""
+    return (
+        '<div class="scoreboard-bug">'
+        '<div class="sb-teams">'
+        f'<span class="sb-team"><span class="sb-swatch" style="background:{away_col}"></span>'
+        f'<span class="sb-abbr">{away_abbr}</span><span class="sb-rec">{away_rec}</span></span>'
+        '<span class="sb-at">@</span>'
+        f'<span class="sb-team"><span class="sb-swatch" style="background:{home_col}"></span>'
+        f'<span class="sb-abbr">{home_abbr}</span><span class="sb-rec">{home_rec}</span></span>'
+        "</div>"
+        f"{meta_html}"
+        f"{chip_html}"
+        "</div>"
+    )
+
+
+def _render_consensus_strip_html(strip: dict[str, Any] | None) -> str:
+    if not strip:
+        return ""
+    label = html.escape(str(strip.get("label") or ""))
+    is_unan = bool(strip.get("is_unanimous"))
+    badge_cls = "cons-badge cons-unan" if is_unan else "cons-badge cons-split"
+    pills_html_parts: list[str] = []
+    for pill in (strip.get("pills") or [])[:4]:
+        pname = html.escape(str(pill.get("name") or ""))
+        pwinner = html.escape(str(pill.get("winner") or ""))
+        pscore = html.escape(str(pill.get("score") or ""))
+        p_cls = "cons-pill top" if str(pill.get("is_top")) == "1" else "cons-pill"
+        score_span = f'<span class="cp-score">{pscore}</span>' if pscore else ""
+        pills_html_parts.append(
+            f'<div class="{p_cls}"><span class="cp-name">{pname}</span>'
+            f'<span class="cp-pick">{pwinner}</span>{score_span}</div>'
+        )
+    return (
+        '<div class="consensus-strip">'
+        f'<div class="{badge_cls}">{label}</div>'
+        f'<div class="cons-pills">{"".join(pills_html_parts)}</div>'
+        "</div>"
+    )
+
+
+def _render_split_games_html(split_games: tuple[dict[str, Any], ...] | None) -> str:
+    if not split_games:
+        return ""
+    cards_html: list[str] = []
+    for card in split_games[:2]:
+        speaker = html.escape(str(card.get("speaker") or "HOST"))
+        bchip = html.escape(str(card.get("broadcast_chip") or ""))
+        cons_chip = html.escape(str(card.get("consensus_chip") or ""))
+        is_unan = bool(card.get("is_unanimous"))
+        cons_cls = "sg-cons sg-unan" if is_unan else "sg-cons sg-split"
+        away_abbr = html.escape(str(card.get("away_abbr") or ""))
+        away_rec = html.escape(str(card.get("away_record") or ""))
+        away_col = _safe_hex_color(str(card.get("away_color") or ""), "#38bdf8")
+        home_abbr = html.escape(str(card.get("home_abbr") or ""))
+        home_rec = html.escape(str(card.get("home_record") or ""))
+        home_col = _safe_hex_color(str(card.get("home_color") or ""), "#f59e0b")
+        spread = html.escape(str(card.get("spread") or ""))
+        total = html.escape(str(card.get("total") or ""))
+        winner = html.escape(str(card.get("winner_abbr") or ""))
+        winner_col = _ensure_readable_accent(_safe_hex_color(str(card.get("winner_color") or ""), "#34d399"))
+        score_text = html.escape(str(card.get("score_text") or ""))
+        edge_line = html.escape(str(card.get("edge_line") or ""))
+        mpills = []
+        for p in (card.get("model_pills") or [])[:4]:
+            pn = html.escape(str(p.get("name") or ""))
+            pw = html.escape(str(p.get("winner") or ""))
+            pcls = "sg-mpill top" if str(p.get("is_top")) == "1" else "sg-mpill"
+            mpills.append(f'<span class="{pcls}">{pn}: {pw}</span>')
+        odds_line = " • ".join(x for x in (spread, f"O/U {total}" if total else "") if x)
+        cards_html.append(
+            f'<div class="sg-card" style="border-left-color:{winner_col}">'
+            '<div class="sg-head">'
+            f'<span class="sg-speaker" style="color:{winner_col}">{speaker}</span>'
+            f'<span class="sg-bchip">{bchip}</span>'
+            f'<span class="{cons_cls}">{cons_chip}</span>'
+            "</div>"
+            '<div class="sg-matchup">'
+            f'<div class="sg-team"><span class="sg-bar" style="background:{away_col}"></span>'
+            f'<span class="sg-abbr">{away_abbr}</span><span class="sg-rec">{away_rec}</span></div>'
+            '<span class="sg-at">@</span>'
+            f'<div class="sg-team"><span class="sg-bar" style="background:{home_col}"></span>'
+            f'<span class="sg-abbr">{home_abbr}</span><span class="sg-rec">{home_rec}</span></div>'
+            f'<div class="sg-odds">{odds_line}</div>'
+            "</div>"
+            '<div class="sg-pick-row">'
+            f'<div class="sg-pick" style="color:{winner_col}">PICK: {winner} {score_text}</div>'
+            f'<div class="sg-mpills">{"".join(mpills)}</div>'
+            "</div>"
+            f'<div class="sg-edge">{edge_line}</div>'
+            "</div>"
+        )
+    return f'<div class="split-board">{"".join(cards_html)}</div>'
+
+
 def build_hud_html(scene: StudioScene, total_scenes: int) -> str:
     safe_badge = html.escape(scene.top_badge)
     safe_headline = "<br>".join(html.escape(part) for part in scene.headline.split("<br>"))
@@ -1978,6 +2834,11 @@ def build_hud_html(scene: StudioScene, total_scenes: int) -> str:
         f'<div class="{"seg active" if i <= scene.index else "seg"}"></div>'
         for i in range(1, total_scenes + 1)
     )
+    bug_html = _render_scoreboard_bug_html(scene.scoreboard_bug)
+    consensus_html = _render_consensus_strip_html(scene.consensus_strip)
+    split_html = _render_split_games_html(scene.split_games)
+    is_split = bool(scene.split_games)
+    lower_cls = "lower-third lower-compact" if is_split else "lower-third"
 
     return f"""<!doctype html>
 <html lang="en">
@@ -2003,38 +2864,38 @@ def build_hud_html(scene: StudioScene, total_scenes: int) -> str:
   .top-scrim {{
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: 320px;
+    height: 360px;
     background: linear-gradient(
       to bottom,
-      rgba(5, 9, 18, 0.88) 0%,
-      rgba(5, 9, 18, 0.56) 52%,
+      rgba(5, 9, 18, 0.92) 0%,
+      rgba(5, 9, 18, 0.62) 55%,
       rgba(5, 9, 18, 0.0) 100%
     );
   }}
   .bottom-scrim {{
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    height: 820px;
+    height: {"1560px" if is_split else "880px"};
     background: linear-gradient(
       to top,
       rgba(5, 9, 18, 0.96) 0%,
       rgba(5, 9, 18, 0.86) 44%,
-      rgba(5, 9, 18, 0.42) 76%,
+      rgba(5, 9, 18, {"0.68" if is_split else "0.42"}) 76%,
       rgba(5, 9, 18, 0.0) 100%
     );
   }}
   .top-bar {{
     position: absolute;
-    top: 72px;
+    top: 68px;
     left: 44px;
     right: 44px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }}
   .progress {{
     display: flex;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
   }}
   .seg {{
@@ -2051,38 +2912,231 @@ def build_hud_html(scene: StudioScene, total_scenes: int) -> str:
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
   }}
   .brand-pill {{
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 22px;
+    gap: 11px;
+    padding: 10px 20px;
     border-radius: 999px;
-    background: rgba(9, 15, 28, 0.78);
+    background: rgba(9, 15, 28, 0.82);
     border: 1.5px solid rgba(255, 255, 255, 0.18);
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    white-space: nowrap;
   }}
   .live-dot {{
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
     background: {accent};
     box-shadow: 0 0 12px {accent};
   }}
   .scene-badge {{
-    padding: 12px 22px;
+    padding: 10px 20px;
     border-radius: 999px;
-    background: rgba(9, 15, 28, 0.78);
+    background: rgba(9, 15, 28, 0.82);
     border: 1.5px solid {accent}88;
     color: {accent};
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    white-space: nowrap;
+  }}
+  .scoreboard-bug {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    border-radius: 16px;
+    background: rgba(8, 13, 25, 0.88);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  }}
+  .sb-teams {{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }}
+  .sb-team {{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }}
+  .sb-swatch {{
+    width: 8px;
+    height: 24px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }}
+  .sb-abbr {{
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+  }}
+  .sb-rec {{
+    font-size: 19px;
+    font-weight: 700;
+    color: rgba(203, 213, 225, 0.85);
+  }}
+  .sb-at {{
+    font-size: 19px;
+    font-weight: 800;
+    color: rgba(148, 163, 184, 0.85);
+  }}
+  .sb-meta {{
+    font-size: 20px;
+    font-weight: 800;
+    color: #e2e8f0;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }}
+  .sb-chip {{
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.14);
+    border: 1px solid {accent}77;
+    color: {accent};
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }}
+  .split-board {{
+    position: absolute;
+    top: 320px;
+    left: 44px;
+    right: 162px;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }}
+  .sg-card {{
+    padding: 34px 30px;
+    border-radius: 26px;
+    background: rgba(8, 13, 25, 0.90);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    border-left: 10px solid {accent};
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }}
+  .sg-head {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }}
+  .sg-speaker {{
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }}
+  .sg-bchip {{
+    font-size: 18px;
+    font-weight: 800;
+    color: rgba(203, 213, 225, 0.86);
+    letter-spacing: 0.04em;
+  }}
+  .sg-cons {{
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+  }}
+  .sg-unan {{
+    background: rgba(16, 185, 129, 0.22);
+    border: 1.5px solid #34d399;
+    color: #6ee7b7;
+  }}
+  .sg-split {{
+    background: rgba(245, 158, 11, 0.22);
+    border: 1.5px solid #fbbf24;
+    color: #fde68a;
+  }}
+  .sg-matchup {{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }}
+  .sg-team {{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }}
+  .sg-bar {{
+    width: 10px;
+    height: 36px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }}
+  .sg-abbr {{
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: #ffffff;
+  }}
+  .sg-rec {{
+    font-size: 22px;
+    font-weight: 700;
+    color: rgba(203, 213, 225, 0.85);
+  }}
+  .sg-at {{
+    font-size: 26px;
+    font-weight: 800;
+    color: rgba(148, 163, 184, 0.8);
+  }}
+  .sg-odds {{
+    margin-left: auto;
+    font-size: 22px;
+    font-weight: 800;
+    color: #e2e8f0;
+  }}
+  .sg-pick-row {{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }}
+  .sg-pick {{
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }}
+  .sg-mpills {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }}
+  .sg-mpill {{
+    padding: 6px 13px;
+    border-radius: 10px;
+    background: rgba(30, 41, 59, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    font-size: 17px;
+    font-weight: 800;
+    color: #cbd5e1;
+  }}
+  .sg-mpill.top {{
+    background: rgba(52, 211, 153, 0.16);
+    border-color: rgba(52, 211, 153, 0.65);
+    color: #a7f3d0;
+  }}
+  .sg-edge {{
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.28;
+    color: #f1f5f9;
   }}
   .lower-third {{
     position: absolute;
@@ -2091,7 +3145,72 @@ def build_hud_html(scene: StudioScene, total_scenes: int) -> str:
     bottom: 292px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
+  }}
+  .lower-compact {{
+    bottom: 286px;
+    gap: 12px;
+  }}
+  .consensus-strip {{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: rgba(8, 13, 25, 0.90);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  }}
+  .cons-badge {{
+    align-self: flex-start;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }}
+  .cons-unan {{
+    background: rgba(16, 185, 129, 0.22);
+    border: 1.5px solid #34d399;
+    color: #6ee7b7;
+  }}
+  .cons-split {{
+    background: rgba(245, 158, 11, 0.22);
+    border: 1.5px solid #fbbf24;
+    color: #fde68a;
+  }}
+  .cons-pills {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }}
+  .cons-pill {{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    font-size: 18px;
+    font-weight: 800;
+  }}
+  .cons-pill.top {{
+    background: rgba(52, 211, 153, 0.16);
+    border-color: rgba(52, 211, 153, 0.72);
+  }}
+  .cp-name {{
+    color: #94a3b8;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+  }}
+  .cp-pick {{
+    color: #f8fafc;
+  }}
+  .cp-score {{
+    color: #cbd5e1;
+    font-weight: 700;
   }}
   .call-pill {{
     align-self: flex-start;
@@ -2103,14 +3222,14 @@ def build_hud_html(scene: StudioScene, total_scenes: int) -> str:
     border-right: 1px solid rgba(255,255,255,0.14);
     border-bottom: 1px solid rgba(255,255,255,0.14);
     color: {accent};
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 900;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     box-shadow: 0 10px 28px rgba(0,0,0,0.45);
   }}
   .headline {{
-    font-size: 66px;
+    font-size: {"44px" if is_split else "64px"};
     font-weight: 900;
     line-height: 1.02;
     letter-spacing: -0.02em;
@@ -2119,22 +3238,22 @@ def build_hud_html(scene: StudioScene, total_scenes: int) -> str:
     text-shadow: 0 6px 26px rgba(0, 0, 0, 0.78), 0 2px 6px rgba(0, 0, 0, 0.9);
   }}
   .caption-card {{
-    padding: 20px 24px;
+    padding: {"16px 20px" if is_split else "20px 24px"};
     border-radius: 20px;
     background: rgba(8, 13, 25, 0.84);
     border: 1.5px solid rgba(255, 255, 255, 0.16);
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
   }}
   .host-label {{
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: {accent};
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }}
   .caption-text {{
-    font-size: 31px;
+    font-size: {"25px" if is_split else "30px"};
     font-weight: 700;
     line-height: 1.28;
     color: #f1f5f9;
@@ -2158,11 +3277,14 @@ def build_hud_html(scene: StudioScene, total_scenes: int) -> str:
     <div class="top-bar">
       <div class="progress">{seg_html}</div>
       <div class="brand-row">
-        <div class="brand-pill"><span class="live-dot"></span>NFL GAME SCOUT • STUDIO</div>
+        <div class="brand-pill"><span class="live-dot"></span>NFL GAME SCOUT • STUDIO V3</div>
         <div class="scene-badge">{safe_badge}</div>
       </div>
+      {bug_html}
     </div>
-    <div class="lower-third">
+    {split_html}
+    <div class="{lower_cls}">
+      {consensus_html}
       <div class="call-pill">{safe_pill}</div>
       <div class="headline">{safe_headline}</div>
       <div class="caption-card">
@@ -2255,9 +3377,36 @@ def render_scene_clip(
     hud_png: Path,
     clip_dur: float,
     tmp_dir: Path,
+    motion_video: Path | None = None,
 ) -> Path:
     frames = max(int(round(clip_dur * FPS)), FPS)
+    exact_dur = frames / FPS
     out_clip = tmp_dir / f"{scene.slug}_clip.mp4"
+    if motion_video is not None and motion_video.exists():
+        filter_complex = (
+            f"[0:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+            f"crop={WIDTH}:{HEIGHT},setsar=1,fps={FPS},trim=duration={exact_dur:.3f},setpts=PTS-STARTPTS,format=rgba[bg];"
+            f"[1:v]scale={WIDTH}:{HEIGHT},format=rgba[hud];"
+            f"[bg][hud]overlay=0:0:shortest=1,format=yuv420p[vout]"
+        )
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-stream_loop", "-1", "-t", f"{exact_dur:.3f}", "-i", str(motion_video),
+                "-loop", "1", "-t", f"{exact_dur:.3f}", "-i", str(hud_png),
+                "-filter_complex", filter_complex,
+                "-map", "[vout]",
+                "-t", f"{exact_dur:.3f}",
+                "-r", str(FPS),
+                "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                "-pix_fmt", "yuv420p",
+                str(out_clip),
+            ],
+            check=True,
+        )
+        print(f"[clip]  {scene.slug} ({exact_dur:.2f}s, motion-video)")
+        return out_clip
+
     zp = zoompan_expr(scene.motion, frames)
     filter_complex = (
         f"[0:v]scale=2160:3840:force_original_aspect_ratio=increase,"
@@ -2269,10 +3418,10 @@ def render_scene_clip(
         [
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
             "-i", str(art_png),
-            "-loop", "1", "-t", f"{frames / FPS:.3f}", "-i", str(hud_png),
+            "-loop", "1", "-t", f"{exact_dur:.3f}", "-i", str(hud_png),
             "-filter_complex", filter_complex,
             "-map", "[vout]",
-            "-t", f"{frames / FPS:.3f}",
+            "-t", f"{exact_dur:.3f}",
             "-r", str(FPS),
             "-c:v", "libx264", "-preset", "medium", "-crf", "18",
             "-pix_fmt", "yuv420p",
@@ -2280,7 +3429,7 @@ def render_scene_clip(
         ],
         check=True,
     )
-    print(f"[clip]  {scene.slug} ({frames / FPS:.2f}s, {scene.motion})")
+    print(f"[clip]  {scene.slug} ({exact_dur:.2f}s, {scene.motion})")
     return out_clip
 
 
@@ -2588,6 +3737,13 @@ def _resolve_cut_kickoff_and_expiry(
         ]
         if kickoffs:
             kickoff_dt = max(kickoffs)
+    elif cut_id == "quick-picks":
+        reg_games = _select_regional_games(games)
+        kickoffs = [
+            dt for dt in (_parse_utc_iso(g.get("kickoffUtc")) for g in reg_games) if dt is not None
+        ]
+        if kickoffs:
+            kickoff_dt = max(kickoffs)
     else:
         target = next((g for g in games if isinstance(g, dict) and g.get("id") == cut_id), None)
         if target is not None:
@@ -2614,6 +3770,7 @@ def render_cut(
     slate_data: dict[str, Any] | None = None,
     expire_hours_after_kickoff: float = DEFAULT_EXPIRE_HOURS_AFTER_KICKOFF,
     allow_lite_tts: bool = False,
+    motion_backend: str = "auto",
 ) -> tuple[Path, dict[str, Any]]:
     asset_dir = ASSETS_ROOT / cut.asset_subdir
     asset_dir.mkdir(parents=True, exist_ok=True)
@@ -2628,11 +3785,29 @@ def render_cut(
     print(f"\n================ RENDERING CUT: {cut.cut_id} ================")
     art_map: dict[int, Path] = {}
     tts_map: dict[int, Path] = {}
+    video_map: dict[int, Path | None] = {}
+    video_sources: set[str] = set()
 
     with ThreadPoolExecutor(max_workers=tts_workers) as pool:
         futures = {}
         for scene in cut.scenes:
             futures[pool.submit(generate_scene_art, api_key, scene, asset_dir, force)] = ("art", scene.index)
+            if (
+                motion_backend != "image"
+                and scene.motion_video_prompt
+                and cut.cut_id not in {"quick-picks", "supercut"}
+                and scene.slug in HYBRID_OMNI_SCENE_SLUGS
+            ):
+                futures[
+                    pool.submit(
+                        generate_scene_motion_video,
+                        api_key,
+                        scene,
+                        asset_dir,
+                        force,
+                        motion_backend,
+                    )
+                ] = ("vid", scene.index)
             futures[
                 pool.submit(
                     generate_scene_tts,
@@ -2650,6 +3825,11 @@ def render_cut(
             res = fut.result()
             if kind == "art":
                 art_map[idx] = res
+            elif kind == "vid":
+                vpath, vsrc = res
+                video_map[idx] = vpath
+                if vsrc:
+                    video_sources.add(vsrc)
             else:
                 tts_map[idx] = res
 
@@ -2675,6 +3855,7 @@ def render_cut(
                     hud_map[scene.index],
                     clip_dur,
                     tmp_dir,
+                    video_map.get(scene.index),
                 ): scene.index
                 for scene, _, clip_dur in timed_specs
             }
@@ -2714,8 +3895,12 @@ def render_cut(
     pred_models: list[dict[str, Any]] = []
     if slate_data is not None:
         games = slate_data.get("games", [])
-        target_g = next((g for g in games if g.get("id") == cut.cut_id), None)
-        for g in ([target_g] if target_g is not None else games):
+        if cut.cut_id == "quick-picks":
+            target_games = _select_regional_games(games)
+        else:
+            target_g = next((g for g in games if g.get("id") == cut.cut_id), None)
+            target_games = [target_g] if target_g is not None else games
+        for g in target_games:
             for p in _active_predictions(g):
                 meta = p.get("modelMeta") or {}
                 pred_models.append(
@@ -2730,6 +3915,7 @@ def render_cut(
                 )
     qa_report["production_models"] = {
         "image_models": sorted(art_sources),
+        "video_models": sorted(video_sources),
         "tts_models": sorted(tts_sources),
         "music_model": music_source,
         "prediction_models": pred_models,
@@ -2739,16 +3925,22 @@ def render_cut(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Render Studio v2 NFL Game Scout Shorts from any Arena slate JSON")
+    parser = argparse.ArgumentParser(description="Render Studio v3 NFL Game Scout Shorts from any Arena slate JSON")
     parser.add_argument("--slate", type=Path, default=DEFAULT_SLATE, help="Path to Arena slate JSON")
     parser.add_argument(
         "--cut",
         default="supercut",
-        help="Cut id from slate (e.g. 'supercut', 'bears-at-lions'), 'games' (all non-supercut), or 'all'",
+        help="Cut id from slate (e.g. 'supercut', 'quick-picks', 'seahawks-at-eagles'), 'games' (all non-supercut/quick-picks), or 'all'",
     )
     parser.add_argument("--tempo", type=float, default=None, help="Override voice playback tempo [0.5..2.0]")
     parser.add_argument("--tts-workers", type=int, default=3, help="Concurrent TTS/art workers [1..8]")
     parser.add_argument("--tts-backend", choices=["auto", "gemini", "say"], default="auto")
+    parser.add_argument(
+        "--motion-backend",
+        choices=["auto", "omni", "image"],
+        default="auto",
+        help="Motion video plate backend for hero/freak-play scenes (default: auto with Ken Burns fallback)",
+    )
     parser.add_argument("--allow-say-fallback", action="store_true", help="Fallback to macOS `say` if Gemini TTS RPD is exhausted")
     parser.add_argument(
         "--allow-lite-tts",
@@ -2756,7 +3948,7 @@ def main() -> int:
         help="Let a scene fall back to gemini-3.8-flash-lite-tts (sounds different; QA gate rejects a mixed Short)",
     )
     parser.add_argument("--chrome-bin", type=Path, default=None, help="Path to Chrome/Chromium binary")
-    parser.add_argument("--max-mb", type=float, default=20.0, help="QA gate max file size in MB (default: 20.0)")
+    parser.add_argument("--max-mb", type=float, default=20.0, help="QA gate max file size in MB (default: 20.0; 25.0 auto for quick-picks)")
     parser.add_argument("--upload-kit", type=Path, default=DEFAULT_STUDIO_KIT, help="Path to Studio upload kit Markdown")
     parser.add_argument(
         "--expire-hours-after-kickoff",
@@ -2779,17 +3971,31 @@ def main() -> int:
     if args.cut == "all":
         selected = list(cuts_map.values())
     elif args.cut == "games":
-        selected = [c for cid, c in cuts_map.items() if cid != "supercut"]
+        selected = [c for cid, c in cuts_map.items() if cid not in {"supercut", "quick-picks"}]
+    elif args.cut == "quick-picks" and "quick-picks" not in cuts_map:
+        qp = _build_quick_picks_cut(
+            _safe_slug(str(slate_data.get("slateId", args.slate.stem))),
+            slate_data,
+            allow_untiered=True,
+        )
+        if qp is None:
+            raise ValueError("No non-national games available for --cut quick-picks")
+        selected = [qp]
     elif args.cut in cuts_map:
         selected = [cuts_map[args.cut]]
     else:
         raise ValueError(f"Unknown --cut {args.cut!r}; available: {sorted(cuts_map.keys()) + ['games', 'all']}")
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip() or None
-    music_path, music_source = generate_music_bed(api_key, SHARED_MUSIC_DIR, args.force)
+    music_cache: dict[str, tuple[Path, str]] = {}
 
     qa_reports: dict[str, dict[str, Any]] = {}
     for cut in selected:
+        m_style = "quick-picks" if cut.cut_id == "quick-picks" else "primetime"
+        if m_style not in music_cache:
+            music_cache[m_style] = generate_music_bed(api_key, SHARED_MUSIC_DIR, args.force, style=m_style)
+        music_path, music_source = music_cache[m_style]
+        cut_max_mb = max(args.max_mb, 25.0) if cut.cut_id == "quick-picks" else args.max_mb
         _, qa = render_cut(
             cut=cut,
             api_key=api_key,
@@ -2802,9 +4008,10 @@ def main() -> int:
             tts_backend=args.tts_backend,
             allow_say_fallback=args.allow_say_fallback,
             allow_lite_tts=args.allow_lite_tts,
-            max_mb=args.max_mb,
+            max_mb=cut_max_mb,
             slate_data=slate_data,
             expire_hours_after_kickoff=args.expire_hours_after_kickoff,
+            motion_backend=args.motion_backend,
         )
         qa_reports[cut.cut_id] = qa
 

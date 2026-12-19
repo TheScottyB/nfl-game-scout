@@ -737,5 +737,261 @@ class TestStudioVoice(unittest.TestCase):
         self.assertNotEqual(render_studio_short.tts_cache_key(scene), render_studio_short.tts_cache_key(changed))
 
 
+class TestArenaV3Engine(unittest.TestCase):
+    """Wave 1 tests for Gemini 4, anti-placeholder retries, score consistency, consensus, and checkpointing."""
+
+    def _make_multi_game_dir(self, count: int = 2) -> Path:
+        tmp = Path(tempfile.mkdtemp(prefix="arena-v3-"))
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        base = json.loads((DOCS_DIR / "data" / f"{SLATE_ID}.json").read_text(encoding="utf-8"))
+        future = (datetime.now(timezone.utc) + timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        games = []
+        for idx in range(count):
+            g = json.loads(json.dumps(base["games"][0]))
+            g["id"] = f"test-game-{idx + 1}"
+            g["kickoffUtc"] = future
+            g["predictions"] = []
+            g["tier"] = "national" if idx == 0 else "regional"
+            g["playoffStakes"] = "Division lead on the line"
+            g["efficiencyEdge"] = "AWAY +0.11 EPA/play pass"
+            g["lineMovement"] = "Opened -2.5, sharp money pushed to -3.5"
+            games.append(g)
+        base["games"] = games
+        (tmp / f"{SLATE_ID}.json").write_text(json.dumps(base, indent=2) + "\n", encoding="utf-8")
+        return tmp
+
+    def test_gemini_4_label_formatting(self):
+        self.assertEqual(arena_cli._format_model_label("gemini", "gemini-helium"), "Gemini Helium")
+        self.assertEqual(arena_cli._format_model_label("gemini", "gemini-4-helium"), "Gemini 4 Helium")
+        self.assertEqual(arena_cli._format_model_label("gemini", "gemini-4-neon"), "Gemini 4 Neon")
+        self.assertEqual(arena_cli._format_model_label("vertex", "gemini-4-carbon"), "Gemini 4 Carbon")
+        self.assertEqual(arena_cli._format_model_label("gemini", "gemini-4-hydrogen"), "Gemini 4 Hydrogen")
+        self.assertEqual(arena_cli._format_model_label("gemini", "models/gemini-4-neon"), "Gemini 4 Neon")
+        self.assertEqual(arena_cli._format_model_label("claude-cli", "claude-opus-5-5"), "Claude Opus 5.5")
+        self.assertEqual(arena_cli._format_model_label("vertex", "gemini-3.1-pro-preview"), "Gemini 3.1 Pro Preview")
+
+    def test_gemini_thought_part_skipping_and_google_search_payload(self):
+        p_plain = arena_cli._build_gemini_payload("hello", google_search=False)
+        self.assertNotIn("tools", p_plain)
+        self.assertNotIn("thinkingConfig", p_plain["generationConfig"])
+        p_search = arena_cli._build_gemini_payload("hello", google_search=True, thinking_level="high")
+        self.assertEqual(p_search["tools"], [{"google_search": {}}])
+        self.assertEqual(p_search["generationConfig"]["thinkingConfig"], {"thinkingLevel": "high"})
+        with self.assertRaises(ValueError):
+            arena_cli._build_gemini_payload("hello", thinking_level="turbo")
+
+        body = {
+            "modelVersion": "gemini-4-neon",
+            "candidates": [
+                {
+                    "content": {
+                        "parts": [
+                            {"thought": True, "text": '{"winnerAbbr": "BAD"}'},
+                            {"text": '{"winnerAbbr": "DEN", "projectedScore": {"away": 24, "home": 20}}'},
+                        ]
+                    },
+                    "groundingMetadata": {"webSearchQueries": ["broncos steelers injury report"]},
+                }
+            ],
+            "usageMetadata": {
+                "promptTokenCount": 100,
+                "candidatesTokenCount": 40,
+                "thoughtsTokenCount": 25,
+                "totalTokenCount": 165,
+            },
+        }
+        parsed, exact, usage = arena_cli._parse_gemini_generate_content_response(body, "gemini-4-neon")
+        self.assertEqual(parsed["winnerAbbr"], "DEN")
+        self.assertEqual(exact, "gemini-4-neon")
+        self.assertEqual(usage["thoughtTokens"], 25)
+        self.assertEqual(usage["searchQueries"], ["broncos steelers injury report"])
+
+        # Also verify vertex:<model> routes to global aiplatform host and forwards thinkingLevel
+        captured = {}
+
+        def fake_post(url, payload, headers, timeout_sec, label, model):
+            captured["url"] = url
+            captured["payload"] = payload
+            captured["auth"] = headers.get("Authorization")
+            return {
+                "modelVersion": "gemini-4-neon",
+                "candidates": [{"content": {"parts": [{"text": '{"winnerAbbr": "DEN"}'}]}}],
+                "usageMetadata": {"promptTokenCount": 5, "candidatesTokenCount": 5},
+            }
+
+        with mock.patch.dict(
+            arena_cli.os.environ,
+            {"VERTEX_ACCESS_TOKEN": "tok-test", "VERTEX_PROJECT": "proj-test", "VERTEX_LOCATION": "global"},
+            clear=False,
+        ), mock.patch.object(arena_cli, "_post_json_with_retry", side_effect=fake_post):
+            parsed_v, exact_v, _ = arena_cli._call_vertex_generate_content(
+                "gemini-4-neon", "hi", 30, google_search=True, thinking_level="medium"
+            )
+        self.assertEqual(parsed_v["winnerAbbr"], "DEN")
+        self.assertEqual(exact_v, "gemini-4-neon")
+        self.assertIn("https://aiplatform.googleapis.com/v1/projects/proj-test/locations/global/publishers/google/models/gemini-4-neon:generateContent", captured["url"])
+        self.assertEqual(captured["auth"], "Bearer tok-test")
+        self.assertEqual(captured["payload"]["generationConfig"]["thinkingConfig"], {"thinkingLevel": "medium"})
+        self.assertEqual(captured["payload"]["tools"], [{"google_search": {}}])
+
+        thought_only = {"candidates": [{"content": {"parts": [{"thought": True, "text": "{}"}]}}]}
+        with self.assertRaisesRegex(RuntimeError, "empty non-thought"):
+            arena_cli._parse_gemini_generate_content_response(thought_only, "gemini-4-neon")
+
+    def test_placeholder_rejection_and_retry_with_nudge(self):
+        for bad_override in (
+            {"spreadLean": "<TEAM abbr> -3.5"},
+            {"spreadLean": "DEN -3.5 — the side you take"},
+            {"totalLean": "Under 42.5 — against the listed total"},
+            {"projectedScore": {"away": "<integer>", "home": 20}},
+            {"surpriseCall": {"title": "T", "detail": "D", "probability": "~N% — your own estimate"}},
+        ):
+            hits = arena_cli._find_placeholder_echoes(_fake_pick(**bad_override))
+            self.assertTrue(hits, f"expected placeholder rejection for {bad_override}")
+
+        data_dir = self._make_multi_game_dir(count=1)
+        prompts_seen = []
+
+        def fake(provider, model, prompt, timeout_sec):
+            prompts_seen.append(prompt)
+            if len(prompts_seen) == 1:
+                return _fake_pick(spreadLean="the side you take against the listed spread"), "gemini-4-neon", {}, "h"
+            if len(prompts_seen) == 2:
+                return _fake_pick(winnerAbbr="PIT", projectedScore={"away": 24, "home": 17}), "gemini-4-neon", {}, "h"
+            return _fake_pick(winnerAbbr="DEN", projectedScore={"away": 24, "home": 17}), "gemini-4-neon", {}, "h"
+
+        with mock.patch.object(arena_cli, "_invoke_provider", side_effect=fake):
+            out = arena_cli.run_models_for_slate(SLATE_ID, ["vertex:gemini-4-neon"], data_dir=data_dir)
+        self.assertEqual(len(prompts_seen), 3)
+        self.assertIn("CORRECTION REQUIRED", prompts_seen[1])
+        self.assertIn("contradicts projectedScore", prompts_seen[2])
+        self.assertEqual(out[0]["winnerAbbr"], "DEN")
+        self.assertNotIn("error", out[0])
+
+    def test_score_winner_consistency_and_tie_handling(self):
+        # Away > home requires away abbr
+        self.assertIsNone(arena_cli._check_score_winner_consistency("DEN", {"away": 24, "home": 17}, "DEN", "PIT"))
+        self.assertIsNotNone(arena_cli._check_score_winner_consistency("PIT", {"away": 24, "home": 17}, "DEN", "PIT"))
+        # Home > away requires home abbr
+        self.assertIsNone(arena_cli._check_score_winner_consistency("PIT", {"away": 14, "home": 21}, "DEN", "PIT"))
+        self.assertIsNotNone(arena_cli._check_score_winner_consistency("DEN", {"away": 14, "home": 21}, "DEN", "PIT"))
+        # Tie accepts either team abbr or TIE
+        for ok_tie in ("DEN", "PIT", "TIE"):
+            self.assertIsNone(arena_cli._check_score_winner_consistency(ok_tie, {"away": 20, "home": 20}, "DEN", "PIT"))
+        self.assertIsNotNone(arena_cli._check_score_winner_consistency("BUF", {"away": 20, "home": 20}, "DEN", "PIT"))
+
+    def test_consensus_computation_tiers(self):
+        def _p(mid, winner, away, home, title, status="locked", excluded=False):
+            return {
+                "modelId": mid,
+                "status": status,
+                "winnerAbbr": winner,
+                "projectedScore": {"away": away, "home": home},
+                "surpriseCall": {"title": title, "detail": "d"},
+                "modelMeta": {"excludeFromStandings": excluded} if excluded else {},
+            }
+
+        base_game = {"away": {"abbr": "DEN"}, "home": {"abbr": "PIT"}}
+
+        # 3/3 unanimous with >=3.0 avg margin -> LOCK
+        c_lock = arena_cli.compute_game_consensus(
+            {
+                **base_game,
+                "predictions": [
+                    _p("m1", "DEN", 24, 17, "Blocked punt TD"),
+                    _p("m2", "DEN", 23, 20, "Fake FG"),
+                    _p("m3", "DEN", 20, 14, "Safety"),
+                    _p("p-pending", "PIT", 10, 20, "Ignored", status="pending"),
+                    _p("p-excl", "PIT", 10, 30, "Excluded", excluded=True),
+                ],
+            }
+        )
+        self.assertEqual(c_lock["winnerAbbr"], "DEN")
+        self.assertEqual(c_lock["agreement"], "3/3")
+        self.assertFalse(c_lock["isSplit"])
+        self.assertEqual(c_lock["confidenceTier"], "LOCK")
+        self.assertEqual(c_lock["avgScore"], {"away": 22.3, "home": 17.0})
+        self.assertEqual(c_lock["topSurpriseCall"], "Blocked punt TD")
+
+        # 2/3 majority -> LEAN
+        c_lean = arena_cli.compute_game_consensus(
+            {
+                **base_game,
+                "predictions": [
+                    _p("m1", "PIT", 17, 21, "Pick-six"),
+                    _p("m2", "DEN", 20, 17, "FG winner"),
+                    _p("m3", "PIT", 13, 19, "Onside recovery"),
+                ],
+            }
+        )
+        self.assertEqual(c_lean["winnerAbbr"], "PIT")
+        self.assertEqual(c_lean["agreement"], "2/3")
+        self.assertTrue(c_lean["isSplit"])
+        self.assertEqual(c_lean["confidenceTier"], "LEAN")
+
+        # 1-1 split -> TOSS-UP
+        c_split = arena_cli.compute_game_consensus(
+            {
+                **base_game,
+                "predictions": [
+                    _p("m1", "DEN", 20, 17, "S1"),
+                    _p("m2", "PIT", 17, 20, "S2"),
+                ],
+            }
+        )
+        self.assertEqual(c_split["agreement"], "1/2")
+        self.assertTrue(c_split["isSplit"])
+        self.assertEqual(c_split["confidenceTier"], "TOSS-UP")
+
+        # Empty eligible -> None
+        self.assertIsNone(arena_cli.compute_game_consensus({**base_game, "predictions": []}))
+
+    def test_optional_fields_prompt_and_incremental_checkpointing_workers(self):
+        data_dir = self._make_multi_game_dir(count=2)
+        slate_file = data_dir / f"{SLATE_ID}.json"
+        slate = json.loads(slate_file.read_text(encoding="utf-8"))
+        prompt = arena_cli.build_game_prediction_prompt(slate, slate["games"][0])
+        self.assertIn("playoffStakes", prompt)
+        self.assertIn("efficiencyEdge", prompt)
+        self.assertIn("lineMovement", prompt)
+        self.assertIn("December playoff stakes", prompt)
+
+        # Invalid tier rejected by validator
+        bad_tier = json.loads(json.dumps(slate))
+        bad_tier["games"][0]["tier"] = "international"
+        bad_tier["games"][0]["predictions"] = [_fake_pick(modelId="m1", status="locked", publishedAtUtc="2026-12-18T00:00:00Z")]
+        self.assertTrue(any(".tier:" in e for e in arena_cli.validate_slate_dict(bad_tier, "t.json")))
+
+        writes = []
+        orig_write = arena_cli._atomic_write_json
+
+        def spy_write(path, data):
+            writes.append([g["id"] for g in data["games"] if g["predictions"]])
+            return orig_write(path, data)
+
+        def fake(provider, model, prompt, timeout_sec):
+            return _fake_pick(), model, {"inputTokens": 10}, "test-h"
+
+        with mock.patch.object(arena_cli, "_invoke_provider", side_effect=fake), mock.patch.object(
+            arena_cli, "_atomic_write_json", side_effect=spy_write
+        ):
+            out = arena_cli.run_models_for_slate(
+                SLATE_ID,
+                ["vertex:gemini-4-neon", "vertex:gemini-4-carbon"],
+                data_dir=data_dir,
+                workers=2,
+            )
+
+        self.assertEqual(len(out), 4)
+        # Checkpointed incrementally once per completed game (2 total writes, progressive 1 -> 2 games saved)
+        self.assertEqual(len(writes), 2)
+        self.assertEqual(len(writes[0]), 1)
+        self.assertEqual(len(writes[1]), 2)
+        saved = json.loads(slate_file.read_text(encoding="utf-8"))
+        for g in saved["games"]:
+            self.assertEqual(g["consensus"]["agreement"], "2/2")
+            self.assertEqual(g["consensus"]["confidenceTier"], "LOCK")
+
+
 if __name__ == "__main__":
     unittest.main()

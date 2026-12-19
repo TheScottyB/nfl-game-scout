@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,7 +29,31 @@ SAFE_ID_RE = re.compile(r"^[a-z0-9-]+$")
 HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
-SUPPORTED_PROVIDERS = {"gemini", "claude-cli", "anthropic", "openai"}
+SUPPORTED_PROVIDERS = {"gemini", "vertex", "claude-cli", "anthropic", "openai"}
+
+PLACEHOLDER_PATTERNS = (
+    re.compile(r"<team\b", re.IGNORECASE),
+    re.compile(r"<integer>", re.IGNORECASE),
+    re.compile(r"<over\s+or\s+under>", re.IGNORECASE),
+    re.compile(r"\bthe side you take\b", re.IGNORECASE),
+    re.compile(r"\bagainst the listed total\b", re.IGNORECASE),
+    re.compile(r"\bagainst the listed spread\b", re.IGNORECASE),
+    re.compile(r"\byour own estimate\b", re.IGNORECASE),
+    re.compile(r"~\s*n\s*%", re.IGNORECASE),
+)
+
+MAX_VALIDATION_RETRIES = 2
+VALID_GAME_TIERS = {"national", "regional"}
+VALID_CONFIDENCE_TIERS = {"LOCK", "LEAN", "TOSS-UP"}
+VALID_THINKING_LEVELS = ("minimal", "low", "medium", "high", "xhigh")
+REQUIRED_PRED_TEXT_KEYS = (
+    "spreadLean",
+    "totalLean",
+    "primaryKey",
+    "refCall",
+    "sentimentEdge",
+    "hiddenMismatch",
+)
 
 # Example prediction objects shown to models carry placeholders, never sample values:
 # a sample score, line or probability gets echoed back as if it were the model's own call.
@@ -127,7 +152,11 @@ def _atomic_write_json(target_path: Path, data: dict[str, Any]) -> None:
         raise
 
 
-def validate_slate_dict(slate: dict[str, Any], source_name: str = "<slate>") -> list[str]:
+def validate_slate_dict(
+    slate: dict[str, Any],
+    source_name: str = "<slate>",
+    allow_empty_predictions: bool = False,
+) -> list[str]:
     errors: list[str] = []
     try:
         _parse_iso8601(slate.get("updatedAtUtc", ""), f"{source_name}.updatedAtUtc")
@@ -211,8 +240,51 @@ def validate_slate_dict(slate: dict[str, Any], source_name: str = "<slate>") -> 
                     if opt_k in div_ctx and div_ctx[opt_k] is not None and not isinstance(div_ctx[opt_k], str):
                         errors.append(f"{gid}.divisionContext.{opt_k}: must be a string")
 
+        tier = game.get("tier")
+        if tier is not None and tier not in VALID_GAME_TIERS:
+            errors.append(f"{gid}.tier: must be one of {sorted(VALID_GAME_TIERS)}, got {tier!r}")
+
+        for opt_ctx_k in ("playoffStakes", "efficiencyEdge", "lineMovement"):
+            ctx_val = game.get(opt_ctx_k)
+            if ctx_val is not None:
+                if isinstance(ctx_val, str):
+                    if not ctx_val.strip():
+                        errors.append(f"{gid}.{opt_ctx_k}: string must be non-empty")
+                elif not isinstance(ctx_val, dict):
+                    errors.append(f"{gid}.{opt_ctx_k}: must be a non-empty string or object")
+
+        consensus = game.get("consensus")
+        if consensus is not None:
+            if not isinstance(consensus, dict):
+                errors.append(f"{gid}.consensus: must be an object")
+            else:
+                if not isinstance(consensus.get("winnerAbbr"), str) or not consensus["winnerAbbr"].strip():
+                    errors.append(f"{gid}.consensus.winnerAbbr: must be non-empty string")
+                if not isinstance(consensus.get("agreement"), str) or not consensus["agreement"].strip():
+                    errors.append(f"{gid}.consensus.agreement: must be non-empty string")
+                if not isinstance(consensus.get("isSplit"), bool):
+                    errors.append(f"{gid}.consensus.isSplit: must be a boolean")
+                avg_s = consensus.get("avgScore")
+                if (
+                    not isinstance(avg_s, dict)
+                    or isinstance(avg_s.get("away"), bool)
+                    or isinstance(avg_s.get("home"), bool)
+                    or not isinstance(avg_s.get("away"), (int, float))
+                    or not isinstance(avg_s.get("home"), (int, float))
+                    or avg_s["away"] < 0
+                    or avg_s["home"] < 0
+                ):
+                    errors.append(f"{gid}.consensus.avgScore: expected non-negative numeric 'away' and 'home'")
+                if consensus.get("confidenceTier") not in VALID_CONFIDENCE_TIERS:
+                    errors.append(
+                        f"{gid}.consensus.confidenceTier: must be one of {sorted(VALID_CONFIDENCE_TIERS)}, got {consensus.get('confidenceTier')!r}"
+                    )
+                top_sc = consensus.get("topSurpriseCall")
+                if top_sc is not None and not isinstance(top_sc, (str, dict)):
+                    errors.append(f"{gid}.consensus.topSurpriseCall: must be a string, object, or null")
+
         preds = game.get("predictions", [])
-        if not preds:
+        if not preds and not allow_empty_predictions:
             errors.append(f"{gid}: expected at least 1 prediction entry")
         for pred in preds:
             status = pred.get("status")
@@ -416,6 +488,168 @@ def build_multi_model_prompt(slate_id: str, data_dir: Path = DOCS_DATA_DIR) -> s
     return "\n".join(lines)
 
 
+def _find_placeholder_echoes(obj: Any, path: str = "$") -> list[str]:
+    """Return paths and excerpts where model output echoed a prompt placeholder verbatim."""
+    hits: list[str] = []
+    if isinstance(obj, str):
+        for pat in PLACEHOLDER_PATTERNS:
+            if pat.search(obj):
+                hits.append(f"{path} matched placeholder {pat.pattern!r}: {obj[:80]!r}")
+                break
+    elif isinstance(obj, dict):
+        for key, val in obj.items():
+            hits.extend(_find_placeholder_echoes(val, f"{path}.{key}"))
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            hits.extend(_find_placeholder_echoes(item, f"{path}[{idx}]"))
+    return hits
+
+
+def _check_score_winner_consistency(
+    winner: str,
+    proj: dict[str, Any],
+    away_abbr: str,
+    home_abbr: str,
+) -> str | None:
+    """Return an error message if winnerAbbr conflicts with projectedScore (ties are allowed)."""
+    away_score = proj["away"]
+    home_score = proj["home"]
+    if away_score > home_score and winner != away_abbr:
+        return (
+            f"winnerAbbr {winner!r} contradicts projectedScore {away_abbr} {away_score}-{home_score} {home_abbr} "
+            f"(expected {away_abbr!r})"
+        )
+    if home_score > away_score and winner != home_abbr:
+        return (
+            f"winnerAbbr {winner!r} contradicts projectedScore {away_abbr} {away_score}-{home_score} {home_abbr} "
+            f"(expected {home_abbr!r})"
+        )
+    if away_score == home_score and winner not in {away_abbr, home_abbr, "TIE"}:
+        return f"winnerAbbr {winner!r} invalid for tie {away_score}-{home_score}; expected {away_abbr!r}, {home_abbr!r}, or 'TIE'"
+    return None
+
+
+def _validate_prediction_payload(
+    pred_obj: dict[str, Any],
+    away_abbr: str,
+    home_abbr: str,
+    exact_model: str,
+) -> tuple[str, dict[str, int], dict[str, Any]]:
+    """Validate schema, anti-placeholder hygiene, and score/winner consistency for a model prediction."""
+    if not isinstance(pred_obj, dict):
+        raise ValueError(f"{exact_model} returned non-object payload: {type(pred_obj).__name__}")
+
+    placeholder_hits = _find_placeholder_echoes(pred_obj)
+    if placeholder_hits:
+        raise ValueError(f"{exact_model} echoed prompt placeholder(s): {'; '.join(placeholder_hits[:4])}")
+
+    proj = pred_obj.get("projectedScore")
+    if not isinstance(proj, dict) or not _is_nonneg_int(proj.get("away")) or not _is_nonneg_int(proj.get("home")):
+        raise ValueError(f"{exact_model} returned invalid projectedScore: {proj!r}")
+
+    sc = pred_obj.get("surpriseCall")
+    if not isinstance(sc, dict) or not str(sc.get("title") or "").strip() or not str(sc.get("detail") or "").strip():
+        raise ValueError(f"{exact_model} returned invalid surpriseCall: {sc!r}")
+
+    for req_k in REQUIRED_PRED_TEXT_KEYS:
+        val = pred_obj.get(req_k)
+        if not isinstance(val, str) or not val.strip():
+            raise ValueError(f"{exact_model} returned missing/empty {req_k!r}")
+
+    away_upper = away_abbr.upper()
+    home_upper = home_abbr.upper()
+    team_abbrs = {away_upper, home_upper}
+    winner = str(pred_obj.get("winnerAbbr", "")).strip().upper()
+    allowed_winners = team_abbrs | ({"TIE"} if proj["away"] == proj["home"] else set())
+    if winner not in allowed_winners:
+        raise ValueError(f"{exact_model} returned winnerAbbr {winner!r}; expected one of {sorted(allowed_winners)}")
+
+    consistency_err = _check_score_winner_consistency(winner, proj, away_upper, home_upper)
+    if consistency_err:
+        raise ValueError(f"{exact_model} returned inconsistent pick: {consistency_err}")
+
+    return winner, {"away": int(proj["away"]), "home": int(proj["home"])}, sc
+
+
+def compute_game_consensus(game: dict[str, Any]) -> dict[str, Any] | None:
+    """Synthesize multi-model consensus from eligible locked/graded predictions on a game."""
+    preds = game.get("predictions") or []
+    eligible: list[dict[str, Any]] = []
+    for pred in preds:
+        if pred.get("status") not in {"locked", "graded"}:
+            continue
+        meta = pred.get("modelMeta")
+        if isinstance(meta, dict) and meta.get("excludeFromStandings") is True:
+            continue
+        winner = str(pred.get("winnerAbbr") or "").strip().upper()
+        proj = pred.get("projectedScore")
+        if (
+            not winner
+            or not isinstance(proj, dict)
+            or not _is_nonneg_int(proj.get("away"))
+            or not _is_nonneg_int(proj.get("home"))
+        ):
+            continue
+        eligible.append(pred)
+
+    if not eligible:
+        return None
+
+    total = len(eligible)
+    away_abbr = str(game.get("away", {}).get("abbr") or "").upper()
+    home_abbr = str(game.get("home", {}).get("abbr") or "").upper()
+
+    avg_away = round(sum(p["projectedScore"]["away"] for p in eligible) / total, 1)
+    avg_home = round(sum(p["projectedScore"]["home"] for p in eligible) / total, 1)
+
+    vote_counts: dict[str, int] = {}
+    for pred in eligible:
+        w = str(pred["winnerAbbr"]).strip().upper()
+        vote_counts[w] = vote_counts.get(w, 0) + 1
+
+    def _winner_tiebreak(abbr: str) -> tuple[int, float, int]:
+        votes = vote_counts[abbr]
+        if abbr == away_abbr:
+            margin_for = avg_away - avg_home
+            pref = 2
+        elif abbr == home_abbr:
+            margin_for = avg_home - avg_away
+            pref = 1
+        else:
+            margin_for = 0.0
+            pref = 0
+        return (votes, margin_for, pref)
+
+    top_winner = max(vote_counts.keys(), key=_winner_tiebreak)
+    top_votes = vote_counts[top_winner]
+    is_split = top_votes < total
+    avg_margin = abs(avg_away - avg_home)
+
+    if total >= 2 and top_votes == total and avg_margin >= 3.0:
+        confidence_tier = "LOCK"
+    elif top_votes > total / 2:
+        confidence_tier = "LEAN"
+    else:
+        confidence_tier = "TOSS-UP"
+
+    top_surprise: str | None = None
+    backing_preds = [p for p in eligible if str(p["winnerAbbr"]).strip().upper() == top_winner]
+    for pred in backing_preds + [p for p in eligible if p not in backing_preds]:
+        sc = pred.get("surpriseCall")
+        if isinstance(sc, dict) and str(sc.get("title") or "").strip():
+            top_surprise = str(sc["title"]).strip()
+            break
+
+    return {
+        "winnerAbbr": top_winner,
+        "agreement": f"{top_votes}/{total}",
+        "isSplit": is_split,
+        "avgScore": {"away": avg_away, "home": avg_home},
+        "confidenceTier": confidence_tier,
+        "topSurpriseCall": top_surprise,
+    }
+
+
 def ingest_predictions(slate_id: str, input_file: Path, game_id: str | None, data_dir: Path = DOCS_DATA_DIR) -> int:
     slate_path = _resolve_slate_path(slate_id, data_dir)
     if not slate_path.is_file():
@@ -448,13 +682,22 @@ def ingest_predictions(slate_id: str, input_file: Path, game_id: str | None, dat
             raise ValueError(f"Invalid projectedScore {proj!r}; expected non-negative integer 'away' and 'home'")
 
         game = games_by_id[target_gid]
+        away_abbr = str(game["away"]["abbr"]).upper()
+        home_abbr = str(game["home"]["abbr"]).upper()
+        placeholder_hits = _find_placeholder_echoes(item)
+        if placeholder_hits:
+            raise ValueError(f"Ingested prediction for {target_gid}/{model_id} echoes placeholder(s): {'; '.join(placeholder_hits[:4])}")
+        winner = str(item["winnerAbbr"]).strip().upper()
+        consistency_err = _check_score_winner_consistency(winner, proj, away_abbr, home_abbr)
+        if consistency_err:
+            raise ValueError(f"Ingested prediction for {target_gid}/{model_id} invalid: {consistency_err}")
         entry = {
             "modelId": model_id,
             "modelLabel": item.get("modelLabel", model_id.title()),
             "status": item.get("status", "locked"),
             "publishedAtUtc": item.get("publishedAtUtc") or now_utc,
             "receiptUrl": receipt_url,
-            "winnerAbbr": item["winnerAbbr"],
+            "winnerAbbr": winner,
             "projectedScore": proj,
             "spreadLean": item["spreadLean"],
             "totalLean": item["totalLean"],
@@ -477,6 +720,9 @@ def ingest_predictions(slate_id: str, input_file: Path, game_id: str | None, dat
                 break
         if not replaced:
             preds.append(entry)
+        consensus = compute_game_consensus(game)
+        if consensus is not None:
+            game["consensus"] = consensus
         updated += 1
 
     slate["updatedAtUtc"] = now_utc
@@ -575,18 +821,18 @@ def _slugify_model_id(exact_model_id: str) -> str:
 
 
 def _format_model_label(provider: str, exact_model_id: str) -> str:
-    tokens = re.split(r"[-_]+", exact_model_id.strip())
+    cleaned = re.sub(r"^models/", "", exact_model_id.strip())
+    tokens = re.split(r"[-_]+", cleaned)
     out: list[str] = []
     idx = 0
     while idx < len(tokens):
         tok = tokens[idx]
+        if not tok:
+            idx += 1
+            continue
         if tok.isdigit() and idx + 1 < len(tokens) and tokens[idx + 1].isdigit():
-            # Keep dotted version pairs like 3.1 / 3.6 together when slugged from 3-1
-            if out and out[-1].lower() == "gemini":
-                out.append(f"{tok}.{tokens[idx + 1]}")
-                idx += 2
-                continue
-            if out and out[-1].lower() in {"sonnet", "opus", "haiku", "claude", "gpt"}:
+            # Keep dotted version pairs like 3.1 / 5.5 together when slugged from 3-1 / 5-5
+            if out and out[-1].lower() in {"gemini", "sonnet", "opus", "haiku", "claude", "gpt"}:
                 out.append(f"{tok}.{tokens[idx + 1]}")
                 idx += 2
                 continue
@@ -660,7 +906,7 @@ def _prediction_schema_hint(game: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_game_prediction_prompt(slate: dict[str, Any], game: dict[str, Any]) -> str:
-    snapshot = {
+    snapshot: dict[str, Any] = {
         "slateId": slate.get("slateId"),
         "week": slate.get("week"),
         "gameId": game["id"],
@@ -679,14 +925,26 @@ def build_game_prediction_prompt(slate: dict[str, Any], game: dict[str, Any]) ->
         "sentiment30d": game["sentiment30d"],
         "orgChart": game["orgChart"],
     }
+    for opt_key in ("tier", "playoffStakes", "efficiencyEdge", "lineMovement"):
+        if game.get(opt_key) is not None:
+            snapshot[opt_key] = game[opt_key]
     schema_hint = _prediction_schema_hint(game)
     return (
         "You are an independent NFL Game Scout analyst competing in the 100-point Multi-Model Arena.\n"
         "All current-season rosters, starting QBs, depth-chart updates, injuries, weather, odds, referee tendencies, "
         "30-day sentiment, and 4-tier coaching org charts are already verified in the JSON snapshot below. "
-        "Do NOT call any tools or read any files.\n\n"
-        "Analyze the verified matchup independently and make your own sharpest football prediction (score, winner, "
-        "spread/total lean, key mismatch, referee impact, and grounded Crazy Surprise Call using 3+ real ingredients).\n\n"
+        "Do NOT call any tools or read any files unless explicitly grounded by the API harness.\n\n"
+        "Calibration instructions — weigh ALL of the following factors before locking your projection:\n"
+        "1. December playoff stakes, division tiebreakers, clinching/elimination urgency, and rest advantages.\n"
+        "2. Efficiency/EPA edges (passing vs. rushing offense/defense, explosive-play rate, red-zone conversion, pressure rate).\n"
+        "3. Sharp line movement and key-number crossings (3, 7, 10) vs. public ticket sentiment.\n"
+        "4. Weather, wind direction/gusts, playing surface, elevation, and each kicker's realistic range ceiling.\n"
+        "5. Official injury reports, inactive starters, QB health/mobility, and backup drop-off.\n"
+        "6. Assigned officiating crew flag splits (holding, DPI, roughing, false starts, O/U tendency).\n"
+        "7. 30-day locker-room & fanbase sentiment (-5 to +5) for momentum or contrarian fade spots.\n"
+        "8. Tier 3/4 position-coach and assistant-coach mismatches (cross-staff scheme familiarity, trench coaching duels).\n\n"
+        "Make your own sharpest independent call (winnerAbbr MUST strictly match projectedScore unless tied), "
+        "spread/total lean, decisive primaryKey, referee impact, and a grounded Crazy Surprise Call using 3+ verified ingredients.\n\n"
         "VERIFIED MATCHUP SNAPSHOT:\n"
         f"{json.dumps(snapshot, indent=2)}\n\n"
         "Return STRICTLY one raw JSON object (no markdown prose outside JSON) matching this exact structure:\n"
@@ -754,45 +1012,118 @@ def _primary_model_usage(model_usage: Any) -> tuple[str | None, dict[str, Any]]:
     return max(entries, key=_output_tokens)
 
 
-def _call_gemini_generate_content(model: str, prompt: str, timeout_sec: int) -> tuple[dict[str, Any], str, dict[str, Any]]:
+def _parse_gemini_generate_content_response(
+    body: dict[str, Any],
+    model: str,
+    label: str = "Gemini API",
+) -> tuple[dict[str, Any], str, dict[str, Any]]:
+    """Decode a generateContent response from Gemini API or Vertex AI, skipping thought parts."""
+    candidates = body.get("candidates") or []
+    if not candidates:
+        raise RuntimeError(f"{label} returned no candidates for {model}: {body}")
+    cand0 = candidates[0]
+    parts = cand0.get("content", {}).get("parts", [])
+    text_chunks = [p["text"] for p in parts if isinstance(p, dict) and not p.get("thought") and "text" in p]
+    if not text_chunks:
+        raise RuntimeError(f"{label} returned empty non-thought text parts for {model}")
+
+    parsed = _extract_json_object("\n".join(text_chunks))
+    exact_model = str(body.get("modelVersion") or model)
+    um = body.get("usageMetadata") or {}
+    usage: dict[str, Any] = {
+        k: v
+        for k, v in (
+            ("inputTokens", um.get("promptTokenCount")),
+            ("outputTokens", um.get("candidatesTokenCount")),
+            ("thoughtTokens", um.get("thoughtsTokenCount")),
+            ("totalTokens", um.get("totalTokenCount")),
+        )
+        if isinstance(v, int)
+    }
+    gm = cand0.get("groundingMetadata")
+    if isinstance(gm, dict):
+        queries = gm.get("webSearchQueries")
+        if isinstance(queries, list) and queries:
+            usage["searchQueries"] = [str(q) for q in queries[:10]]
+    return parsed, exact_model, usage
+
+
+def _build_gemini_payload(
+    prompt: str,
+    google_search: bool = False,
+    thinking_level: str | None = None,
+) -> dict[str, Any]:
+    gen_cfg: dict[str, Any] = {
+        "temperature": 0.35,
+        "responseMimeType": "application/json",
+    }
+    if thinking_level is not None:
+        tl = thinking_level.strip().lower()
+        if tl not in VALID_THINKING_LEVELS:
+            raise ValueError(f"Invalid thinking_level {thinking_level!r}; expected one of {VALID_THINKING_LEVELS}")
+        gen_cfg["thinkingConfig"] = {"thinkingLevel": tl}
+    payload: dict[str, Any] = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": gen_cfg,
+    }
+    if google_search:
+        payload["tools"] = [{"google_search": {}}]
+    return payload
+
+
+def _call_gemini_generate_content(
+    model: str,
+    prompt: str,
+    timeout_sec: int,
+    google_search: bool = False,
+    thinking_level: str | None = None,
+) -> tuple[dict[str, Any], str, dict[str, Any]]:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY environment variable is required for gemini:<model>")
 
     quoted = urllib.parse.quote(model, safe="")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{quoted}:generateContent"
-    payload = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.35,
-            "responseMimeType": "application/json",
-        },
-    }
-    body = _post_json_with_retry(url, payload, {"x-goog-api-key": api_key}, timeout_sec, "Gemini API", model)
+    payload = _build_gemini_payload(prompt, google_search=google_search, thinking_level=thinking_level)
+    try:
+        body = _post_json_with_retry(url, payload, {"x-goog-api-key": api_key}, timeout_sec, "Gemini API", model)
+    except RuntimeError as exc:
+        if "limit: 0" in str(exc):
+            raise RuntimeError(
+                f"{exc}\nHint: Free-tier GEMINI_API_KEY has limit: 0 for {model}; "
+                f"use vertex:{model} with VERTEX_ACCESS_TOKEN and VERTEX_PROJECT."
+            ) from None
+        raise
+    return _parse_gemini_generate_content_response(body, model, label="Gemini API")
 
-    candidates = body.get("candidates") or []
-    if not candidates:
-        raise RuntimeError(f"Gemini API returned no candidates for {model}: {body}")
-    parts = candidates[0].get("content", {}).get("parts", [])
-    text_chunks = [p["text"] for p in parts if isinstance(p, dict) and not p.get("thought") and "text" in p]
-    if not text_chunks:
-        text_chunks = [p["text"] for p in parts if isinstance(p, dict) and "text" in p]
-    if not text_chunks:
-        raise RuntimeError(f"Gemini API returned empty text parts for {model}")
 
-    parsed = _extract_json_object("\n".join(text_chunks))
-    exact_model = str(body.get("modelVersion") or model)
-    um = body.get("usageMetadata") or {}
-    usage = {
-        k: v
-        for k, v in (
-            ("inputTokens", um.get("promptTokenCount")),
-            ("outputTokens", um.get("candidatesTokenCount")),
-            ("totalTokens", um.get("totalTokenCount")),
-        )
-        if isinstance(v, int)
-    }
-    return parsed, exact_model, usage
+def _call_vertex_generate_content(
+    model: str,
+    prompt: str,
+    timeout_sec: int,
+    google_search: bool = False,
+    thinking_level: str | None = None,
+) -> tuple[dict[str, Any], str, dict[str, Any]]:
+    token = os.environ.get("VERTEX_ACCESS_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError("VERTEX_ACCESS_TOKEN environment variable is required for vertex:<model>")
+    project = os.environ.get("VERTEX_PROJECT", "").strip()
+    if not project:
+        raise RuntimeError("VERTEX_PROJECT environment variable is required for vertex:<model>")
+    location = os.environ.get("VERTEX_LOCATION", "global").strip() or "global"
+    host = "aiplatform.googleapis.com" if location == "global" else f"{location}-aiplatform.googleapis.com"
+    quoted = urllib.parse.quote(model, safe="")
+    url = f"https://{host}/v1/projects/{project}/locations/{location}/publishers/google/models/{quoted}:generateContent"
+    payload = _build_gemini_payload(prompt, google_search=google_search, thinking_level=thinking_level)
+    body = _post_json_with_retry(
+        url,
+        payload,
+        {"Authorization": f"Bearer {token}"},
+        timeout_sec,
+        "Vertex AI",
+        model,
+    )
+    return _parse_gemini_generate_content_response(body, model, label="Vertex AI")
 
 
 def _call_claude_cli(model: str, prompt: str, timeout_sec: int) -> tuple[dict[str, Any], str, dict[str, Any]]:
@@ -911,10 +1242,24 @@ def _call_openai_api(model: str, prompt: str, timeout_sec: int) -> tuple[dict[st
     return parsed, exact_model, usage
 
 
-def _invoke_provider(provider: str, model: str, prompt: str, timeout_sec: int) -> tuple[dict[str, Any], str, dict[str, Any], str]:
+def _invoke_provider(
+    provider: str,
+    model: str,
+    prompt: str,
+    timeout_sec: int,
+    google_search: bool = False,
+    thinking_level: str | None = None,
+) -> tuple[dict[str, Any], str, dict[str, Any], str]:
     if provider == "gemini":
-        parsed, exact, usage = _call_gemini_generate_content(model, prompt, timeout_sec)
+        parsed, exact, usage = _call_gemini_generate_content(
+            model, prompt, timeout_sec, google_search=google_search, thinking_level=thinking_level
+        )
         return parsed, exact, usage, "arena-cli-gemini-api"
+    if provider == "vertex":
+        parsed, exact, usage = _call_vertex_generate_content(
+            model, prompt, timeout_sec, google_search=google_search, thinking_level=thinking_level
+        )
+        return parsed, exact, usage, "arena-cli-vertex-ai"
     if provider == "claude-cli":
         parsed, exact, usage = _call_claude_cli(model, prompt, timeout_sec)
         return parsed, exact, usage, "arena-cli-claude-cli"
@@ -935,18 +1280,31 @@ def run_models_for_slate(
     dry_run: bool = False,
     data_dir: Path = DOCS_DATA_DIR,
     allow_late: bool = False,
+    google_search: bool = False,
+    workers: int = 1,
+    thinking_level: str | None = None,
 ) -> list[dict[str, Any]]:
     """Run each model spec against each target game and record the picks that came back.
 
-    A model that fails is reported in the returned list (an item with an "error" key) and
-    does not discard the other models' picks. A game whose kickoff has passed is refused
-    unless allow_late is set, and then its picks are marked modelMeta.afterKickoff.
+    Saves atomically after each game completes so long slates never lose progress on transient errors.
+    A model that echoes placeholders or contradicts its projectedScore with winnerAbbr is retried
+    up to MAX_VALIDATION_RETRIES times with a corrective nudge. A model that fails is reported in the
+    returned list (an item with an "error" key) and does not discard the other models' picks. A game
+    whose kickoff has passed is refused unless allow_late is set, and then its picks are marked
+    modelMeta.afterKickoff.
     """
     slate_path = _resolve_slate_path(slate_id, data_dir)
     if not slate_path.is_file():
         raise FileNotFoundError(f"Slate file not found: {slate_path}")
     if not model_specs:
         raise ValueError("At least one --models spec (<provider>:<model>) is required")
+    if workers < 1:
+        raise ValueError(f"--workers must be >= 1, got {workers}")
+    norm_thinking: str | None = None
+    if thinking_level is not None:
+        norm_thinking = thinking_level.strip().lower()
+        if norm_thinking not in VALID_THINKING_LEVELS:
+            raise ValueError(f"--thinking-level must be one of {VALID_THINKING_LEVELS}, got {thinking_level!r}")
 
     parsed_specs = [_parse_model_spec(s) for s in model_specs]
     slate = json.loads(slate_path.read_text(encoding="utf-8"))
@@ -969,13 +1327,13 @@ def run_models_for_slate(
                         "requestedModel": model_name,
                         "modelId": _slugify_model_id(model_name),
                         "promptSha256": sha,
+                        "googleSearch": bool(google_search and provider in {"gemini", "vertex"}),
                         "dryRun": True,
                     }
                 )
         return summaries
 
     now_dt = datetime.now(timezone.utc)
-    now_utc = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     started_ids = {g["id"] for g in target_games if _iso_to_datetime(g["kickoffUtc"]) <= now_dt}
     if started_ids and not allow_late:
         raise ValueError(
@@ -983,43 +1341,69 @@ def run_models_for_slate(
             "Use --game for a game still ahead, or --allow-late to record it marked afterKickoff."
         )
 
-    failures: list[dict[str, Any]] = []
-    wrote_any = False
-    for game in target_games:
+    checkpoint_lock = threading.Lock()
+    game_order = {g["id"]: idx for idx, g in enumerate(target_games)}
+    results_by_game: dict[str, tuple[list[dict[str, Any]], list[dict[str, Any]]]] = {}
+
+    def _run_game(game: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         prompt = build_game_prediction_prompt(slate, game)
         prompt_sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
-        team_abbrs = {game["away"]["abbr"], game["home"]["abbr"]}
+        away_abbr = str(game["away"]["abbr"]).upper()
+        home_abbr = str(game["home"]["abbr"]).upper()
         after_kickoff = game["id"] in started_ids
 
         def _run_one(spec: tuple[str, str]) -> dict[str, Any]:
             provider, req_model = spec
+            use_search = bool(google_search and provider in {"gemini", "vertex"})
+            current_prompt = prompt
+            last_validation_err: ValueError | None = None
             t0 = time.monotonic()
-            pred_obj, exact_model, usage, harness = _invoke_provider(provider, req_model, prompt, timeout_sec)
+
+            for attempt in range(MAX_VALIDATION_RETRIES + 1):
+                invoke_kwargs: dict[str, Any] = {}
+                if use_search:
+                    invoke_kwargs["google_search"] = True
+                if norm_thinking is not None and provider in {"gemini", "vertex"}:
+                    invoke_kwargs["thinking_level"] = norm_thinking
+                pred_obj, exact_model, usage, harness = _invoke_provider(
+                    provider, req_model, current_prompt, timeout_sec, **invoke_kwargs
+                )
+                try:
+                    winner, proj_clean, sc = _validate_prediction_payload(pred_obj, away_abbr, home_abbr, exact_model)
+                    break
+                except ValueError as exc:
+                    last_validation_err = exc
+                    if attempt >= MAX_VALIDATION_RETRIES:
+                        raise
+                    current_prompt = (
+                        f"{prompt}\n\n"
+                        f"CORRECTION REQUIRED (attempt {attempt + 2} of {MAX_VALIDATION_RETRIES + 1}): "
+                        f"Your previous JSON was rejected: {exc}\n"
+                        "Replace every placeholder with your own real prediction and ensure winnerAbbr strictly matches "
+                        f"projectedScore ({away_abbr} vs {home_abbr}, or TIE if equal). Return ONLY one raw JSON object."
+                    )
+            else:
+                assert last_validation_err is not None
+                raise last_validation_err
+
             latency = round(time.monotonic() - t0, 2)
             run_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             model_id = _slugify_model_id(exact_model)
             model_label = _format_model_label(provider, exact_model)
-            proj = pred_obj.get("projectedScore")
-            if not isinstance(proj, dict) or not _is_nonneg_int(proj.get("away")) or not _is_nonneg_int(proj.get("home")):
-                raise ValueError(f"{exact_model} returned invalid projectedScore: {proj!r}")
-            sc = pred_obj.get("surpriseCall")
-            if not isinstance(sc, dict) or not sc.get("title") or not sc.get("detail"):
-                raise ValueError(f"{exact_model} returned invalid surpriseCall: {sc!r}")
-            winner = str(pred_obj.get("winnerAbbr", "")).strip().upper()
-            if winner not in team_abbrs:
-                raise ValueError(f"{exact_model} returned winnerAbbr {winner!r}; expected one of {sorted(team_abbrs)}")
 
             meta: dict[str, Any] = {
                 "provider": "anthropic" if provider == "claude-cli" else provider,
                 "requestedModel": req_model,
                 "exactModelId": exact_model,
                 "harness": harness,
-                "webSearchEnabled": False,
+                "webSearchEnabled": use_search,
                 "promptSha256": prompt_sha,
                 "runAtUtc": run_utc,
                 "latencySec": latency,
                 "usage": usage,
             }
+            if norm_thinking is not None and provider in {"gemini", "vertex"}:
+                meta["thinkingLevel"] = norm_thinking
             if after_kickoff:
                 meta["afterKickoff"] = True
 
@@ -1031,7 +1415,7 @@ def run_models_for_slate(
                 "publishedAtUtc": run_utc,
                 "receiptUrl": f"https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/{slate_id}.json",
                 "winnerAbbr": winner,
-                "projectedScore": {"away": int(proj["away"]), "home": int(proj["home"])},
+                "projectedScore": proj_clean,
                 "spreadLean": str(pred_obj["spreadLean"]),
                 "totalLean": str(pred_obj["totalLean"]),
                 "primaryKey": str(pred_obj["primaryKey"]),
@@ -1043,14 +1427,15 @@ def run_models_for_slate(
                 "grade": None,
             }
 
-        results_by_order: list[dict[str, Any]] = []
+        entries: list[dict[str, Any]] = []
+        game_failures: list[dict[str, Any]] = []
         with ThreadPoolExecutor(max_workers=min(4, len(parsed_specs))) as pool:
             futs = [(spec, pool.submit(_run_one, spec)) for spec in parsed_specs]
             for (provider, req_model), fut in futs:
                 try:
-                    results_by_order.append(fut.result())
+                    entries.append(fut.result())
                 except Exception as exc:  # noqa: BLE001 - one model failing must not discard the others' picks
-                    failures.append(
+                    game_failures.append(
                         {
                             "gameId": game["id"],
                             "provider": provider,
@@ -1059,36 +1444,57 @@ def run_models_for_slate(
                         }
                     )
 
-        preds = game.setdefault("predictions", [])
-        for entry in results_by_order:
-            wrote_any = True
-            replaced = False
-            for idx, existing in enumerate(preds):
-                if existing.get("modelId") == entry["modelId"]:
-                    preds[idx] = entry
-                    replaced = True
-                    break
-            if not replaced:
-                preds.append(entry)
-            summaries.append(
-                {
-                    "gameId": game["id"],
-                    "modelId": entry["modelId"],
-                    "modelLabel": entry["modelLabel"],
-                    "exactModelId": entry["modelMeta"]["exactModelId"],
-                    "winnerAbbr": entry["winnerAbbr"],
-                    "projectedScore": entry["projectedScore"],
-                    "latencySec": entry["modelMeta"]["latencySec"],
-                    "promptSha256": prompt_sha,
-                }
-            )
+        game_summaries: list[dict[str, Any]] = []
+        if entries:
+            with checkpoint_lock:
+                preds = game.setdefault("predictions", [])
+                for entry in entries:
+                    replaced = False
+                    for idx, existing in enumerate(preds):
+                        if existing.get("modelId") == entry["modelId"]:
+                            preds[idx] = entry
+                            replaced = True
+                            break
+                    if not replaced:
+                        preds.append(entry)
+                    game_summaries.append(
+                        {
+                            "gameId": game["id"],
+                            "modelId": entry["modelId"],
+                            "modelLabel": entry["modelLabel"],
+                            "exactModelId": entry["modelMeta"]["exactModelId"],
+                            "winnerAbbr": entry["winnerAbbr"],
+                            "projectedScore": entry["projectedScore"],
+                            "latencySec": entry["modelMeta"]["latencySec"],
+                            "promptSha256": prompt_sha,
+                        }
+                    )
+                consensus = compute_game_consensus(game)
+                if consensus is not None:
+                    game["consensus"] = consensus
+                slate["updatedAtUtc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                errors = validate_slate_dict(slate, slate_path.name, allow_empty_predictions=True)
+                if errors:
+                    raise ValueError("Validation failed prior to checkpoint write:\n" + "\n".join(errors))
+                _atomic_write_json(slate_path, slate)
+        return game_summaries, game_failures
 
-    if wrote_any:
-        slate["updatedAtUtc"] = now_utc
-        errors = validate_slate_dict(slate, slate_path.name)
-        if errors:
-            raise ValueError("Validation failed prior to write:\n" + "\n".join(errors))
-        _atomic_write_json(slate_path, slate)
+    if workers == 1 or len(target_games) == 1:
+        for game in target_games:
+            results_by_game[game["id"]] = _run_game(game)
+    else:
+        with ThreadPoolExecutor(max_workers=min(workers, len(target_games))) as game_pool:
+            future_map = {game_pool.submit(_run_game, g): g["id"] for g in target_games}
+            for fut in as_completed(future_map):
+                gid = future_map[fut]
+                results_by_game[gid] = fut.result()
+
+    ordered_ids = sorted(results_by_game.keys(), key=lambda gid: game_order[gid])
+    failures: list[dict[str, Any]] = []
+    for gid in ordered_ids:
+        g_sums, g_fails = results_by_game[gid]
+        summaries.extend(g_sums)
+        failures.extend(g_fails)
     return summaries + failures
 
 
@@ -1106,10 +1512,22 @@ def main() -> int:
     p_run.add_argument(
         "--models",
         required=True,
-        help="Comma-separated <provider>:<model> specs (e.g. gemini:gemini-3.1-pro-preview,gemini:gemini-3.6-flash,claude-cli:sonnet)",
+        help="Comma-separated <provider>:<model> specs (e.g. gemini:gemini-helium,vertex:gemini-4-neon,vertex:gemini-4-carbon,claude-cli:opus)",
     )
     p_run.add_argument("--game", default=None, help="Optional single gameId to run")
     p_run.add_argument("--timeout", type=int, default=180, help="Per-model request timeout in seconds")
+    p_run.add_argument("--workers", type=int, default=1, help="Number of games to evaluate in parallel (checkpointed atomically)")
+    p_run.add_argument(
+        "--thinking-level",
+        choices=VALID_THINKING_LEVELS,
+        default=None,
+        help="Optional Gemini 4 / Gemini Helium thinking level (minimal|low|medium|high|xhigh)",
+    )
+    p_run.add_argument(
+        "--google-search",
+        action="store_true",
+        help="Enable Google Search grounding tool (tools: [{\"google_search\": {}}]) for gemini:/vertex: providers",
+    )
     p_run.add_argument("--dry-run", action="store_true", help="Print resolved specs and promptSha256 without calling APIs")
     p_run.add_argument(
         "--allow-late",
@@ -1160,6 +1578,9 @@ def main() -> int:
             timeout_sec=args.timeout,
             dry_run=args.dry_run,
             allow_late=args.allow_late,
+            google_search=args.google_search,
+            workers=args.workers,
+            thinking_level=args.thinking_level,
         )
         print(json.dumps(summaries, indent=2))
         failed = [s for s in summaries if "error" in s]
