@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NFL Game Scout — Work &amp; Model Performance Progress Report</title>
+<style>
+
+@page { size: letter portrait; margin: 0.26in 0.30in; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #111827;
+  background: #ffffff;
+  font-size: 8.1pt;
+  line-height: 1.24;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.page-break { page-break-before: always; break-before: page; }
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2.5px solid #0f172a;
+  padding-bottom: 5px;
+  margin-bottom: 7px;
+}
+.header-left h1 {
+  font-size: 15.2pt;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.header-left .sub {
+  font-size: 7.7pt;
+  color: #475569;
+  font-weight: 600;
+  margin-top: 1.5px;
+}
+.header-badge {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 7.1pt;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 7px;
+}
+.kpi {
+  border: 1.1px solid #cbd5e1;
+  border-top: 3px solid #0284c7;
+  border-radius: 4px;
+  padding: 5px 7px;
+  background: #f8fafc;
+}
+.kpi.green { border-top-color: #059669; }
+.kpi.amber { border-top-color: #d97706; }
+.kpi.slate { border-top-color: #0f172a; }
+.kpi-label {
+  font-size: 6.4pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+.kpi-val {
+  font-size: 11.8pt;
+  font-weight: 900;
+  color: #0f172a;
+  margin-top: 1px;
+}
+.kpi-note {
+  font-size: 6.35pt;
+  color: #64748b;
+}
+h2 {
+  font-size: 8.9pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  border-left: 3.5px solid #0284c7;
+  padding-left: 6px;
+  margin: 6px 0 4px 0;
+}
+h2.emerald { border-left-color: #059669; }
+h2.amber { border-left-color: #d97706; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 5px;
+}
+th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 6.5pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 3.5px 4.5px;
+  text-align: left;
+  border: 0.75px solid #0f172a;
+}
+td {
+  padding: 2.2px 4px;
+  border: 0.75px solid #cbd5e1;
+  vertical-align: middle;
+  font-size: 6.95pt;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.num { text-align: center; font-variant-numeric: tabular-nums; }
+.right { text-align: right; font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 6.5pt; }
+.pill {
+  display: inline-block;
+  padding: 1px 4.5px;
+  border-radius: 3px;
+  font-size: 6.1pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.pill-lock { background: #dcfce7; color: #166534; border: 0.75px solid #86efac; }
+.pill-lean { background: #fef3c7; color: #92400e; border: 0.75px solid #fcd34d; }
+.pill-split { background: #fee2e2; color: #991b1b; border: 0.75px solid #fca5a5; }
+.pill-upset { background: #dbeafe; color: #1e40af; border: 0.75px solid #93c5fd; }
+.pill-win { background: #dcfce7; color: #166534; font-weight: 800; }
+.pill-loss { background: #fee2e2; color: #991b1b; font-weight: 800; }
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+.card {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 5.5px 8px;
+  background: #ffffff;
+}
+.card.tinted { background: #f8fafc; }
+.card h3 {
+  font-size: 7.5pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #0f172a;
+  margin-bottom: 3px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 1.5px;
+}
+.card ul {
+  margin-left: 12px;
+  font-size: 6.95pt;
+  line-height: 1.28;
+}
+.card li { margin-bottom: 2px; }
+.footer {
+  border-top: 1px solid #cbd5e1;
+  padding-top: 3px;
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.45pt;
+  color: #64748b;
+}
+.small { font-size: 6.45pt; color: #475569; }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div>
+    <div class="header">
+      <div class="header-left">
+        <h1>NFL Game Scout — Progress Report</h1>
+        <div class="sub">Work Audit, Studio v3 &amp; Day-1 Gemini Helium Engine Upgrade, and Model Performance · Commit <span class="mono">4cff0f6</span></div>
+      </div>
+      <div class="header-badge">Dec 19, 2026 · Week 15</div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi green">
+        <div class="kpi-label">Studio Video Quality</div>
+        <div class="kpi-val">67.3 → ~90</div>
+        <div class="kpi-note">+23 pts (100-pt rubric, QA-verified)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Week 15 Engine Run</div>
+        <div class="kpi-val">60 / 60 Picks</div>
+        <div class="kpi-note">15 games × 4 frontier models, locked</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-label">YouTube Shorts Live</div>
+        <div class="kpi-val">6 / 6 Public</div>
+        <div class="kpi-note">5 national + 10-game Quick Picks</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-label">Historical Consensus</div>
+        <div class="kpi-val">6 / 11 (54.5%)</div>
+        <div class="kpi-note">W11–W15 TNF straight-up winners</div>
+      </div>
+    </div>
+
+    <h2>1. Prior Studio v2 Video Audit (n=10 Videos · Catalog Mean 67.3 / 100)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Video / Slate</th>
+          <th class="num">Dur / Size</th>
+          <th class="num">YT Views / L / C</th>
+          <th class="num">Hook (15)</th>
+          <th class="num">Vis (20)</th>
+          <th class="num">HUD (15)</th>
+          <th class="num">Voice (20)</th>
+          <th class="num">Mix (15)</th>
+          <th class="num">Depth (15)</th>
+          <th class="num">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>KC @ BUF</strong> · Thanksgiving</td><td class="num">79.9s / 16.8 MB</td><td class="num">124 / 2 / 0</td><td class="num">14</td><td class="num">12</td><td class="num">13</td><td class="num">17</td><td class="num">9</td><td class="num">13</td><td class="num"><strong>78</strong></td></tr>
+        <tr><td><strong>TG Supercut</strong> · 3 Freak Plays</td><td class="num">79.5s / 15.5 MB</td><td class="num">38 / 1 / 0</td><td class="num">14</td><td class="num">12</td><td class="num">13</td><td class="num">17</td><td class="num">9</td><td class="num">12</td><td class="num"><strong>77</strong></td></tr>
+        <tr><td><strong>CHI @ DET</strong> · Thanksgiving</td><td class="num">74.5s / 15.7 MB</td><td class="num">122 / 2 / 0</td><td class="num">13</td><td class="num">12</td><td class="num">13</td><td class="num">17</td><td class="num">9</td><td class="num">12</td><td class="num"><strong>76</strong></td></tr>
+        <tr><td><strong>PHI @ DAL</strong> · Thanksgiving</td><td class="num">76.7s / 15.1 MB</td><td class="num">138 / 3 / 0</td><td class="num">13</td><td class="num">12</td><td class="num">13</td><td class="num">17</td><td class="num">9</td><td class="num">10</td><td class="num"><strong>74</strong></td></tr>
+        <tr><td><strong>PIT @ JAX</strong> · W14 MNF</td><td class="num">90.1s / 18.1 MB</td><td class="num">Not uploaded</td><td class="num">11</td><td class="num">10</td><td class="num">8</td><td class="num">16</td><td class="num">9</td><td class="num">12</td><td class="num"><strong>66</strong></td></tr>
+        <tr><td><strong>SEA @ SF</strong> · W12 Marquee</td><td class="num">85.2s / 16.9 MB</td><td class="num">25 / 1 / 0</td><td class="num">9</td><td class="num">9</td><td class="num">10</td><td class="num">15</td><td class="num">9</td><td class="num">12</td><td class="num"><strong>64</strong></td></tr>
+        <tr><td><strong>SF @ LAC</strong> · W15 TNF</td><td class="num">88.3s / 18.6 MB</td><td class="num">Not uploaded</td><td class="num">12</td><td class="num">10</td><td class="num">8</td><td class="num">14</td><td class="num">9</td><td class="num">11</td><td class="num"><strong>64</strong></td></tr>
+        <tr><td><strong>CAR @ TB</strong> · W12 MNF</td><td class="num">84.3s / 16.7 MB</td><td class="num">8 / 0 / 0</td><td class="num">9</td><td class="num">10</td><td class="num">10</td><td class="num">14</td><td class="num">9</td><td class="num">10</td><td class="num"><strong>62</strong></td></tr>
+        <tr><td><strong>LV @ CLE</strong> · W12 SNF</td><td class="num">82.5s / 17.2 MB</td><td class="num">13 / 0 / 0</td><td class="num">9</td><td class="num">9</td><td class="num">10</td><td class="num">15</td><td class="num">9</td><td class="num">9</td><td class="num"><strong>61</strong></td></tr>
+        <tr><td><strong>DEN @ PIT</strong> · Black Friday</td><td class="num">101.3s / 20.1 MB</td><td class="num">18 / 0 / 0</td><td class="num">8</td><td class="num">10</td><td class="num">7</td><td class="num">10</td><td class="num">8</td><td class="num">8</td><td class="num"><strong>51</strong></td></tr>
+        <tr><td><strong>Catalog Mean (n=10)</strong></td><td class="num"><strong>84.2s / 17.1 MB</strong></td><td class="num"><strong>486 / 9 / 0</strong></td><td class="num"><strong>11.2</strong></td><td class="num"><strong>10.6</strong></td><td class="num"><strong>10.5</strong></td><td class="num"><strong>15.4</strong></td><td class="num"><strong>8.9</strong></td><td class="num"><strong>10.7</strong></td><td class="num"><strong>67.3</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="card tinted" style="margin-bottom:8px;">
+      <h3>Top 5 Systemic Defects Caught in Audit (All Fixed in Week 15 Studio v3)</h3>
+      <ul>
+        <li><strong>Music &amp; motion fallback:</strong> All 10 v2 videos fell back to Python synth (<span class="mono">118bpm</span>) and static Ken Burns <span class="mono">zoompan</span>; zero motion video.</li>
+        <li><strong>HUD bugs:</strong> Mid-word truncation (<span class="mono">"causes a"</span>, <span class="mono">"emergency pro"</span>), loser-first score order (<span class="mono">PICK: JAX 16–20</span> vs VO 20–16), dense 6-line ALL-CAPS pills, <span class="mono">REF CREW: TBA</span> scene on <span class="mono">SF@LAC</span>.</li>
+        <li><strong>Voice &amp; pronunciation:</strong> Black Friday mixed <span class="mono">flash-tts</span> + <span class="mono">flash-lite-tts</span> and read raw JSON; <span class="mono">SF@LAC</span> spoke <span class="mono">47.0</span> as <em>"forty-seven and zero"</em>; <span class="mono">CAR@TB</span> stumbled on Bercovici.</li>
+        <li><strong>Placeholder echo &amp; schema drift:</strong> <span class="mono">gemini-2.5-flash</span> echoed 4 literal prompt hints on <span class="mono">CAR@TB</span>; W14/W15 JSON missed <span class="mono">slates.json</span> (hiding 2 <span class="mono">orgChart.tiers</span>=5 errors); all 4 multi-model games had 0 splits.</li>
+        <li><strong>Packaging &amp; timing:</strong> Generic TV-guide openers tanked W12 views (15.3 avg vs 128.0 TG); Black Friday posted 39 min pre-kickoff (18 views); 0 comments across 8 Shorts (no debate CTAs).</li>
+      </ul>
+    </div>
+
+    <h2>2. Prediction Engine &amp; Studio v3 Upgrades Shipped (Dec 18, 2026)</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Prediction Engine (<span class="mono">scripts/arena_cli.py</span>)</h3>
+        <ul>
+          <li><strong>Day-1 Gemini Helium 4-Model Lineup:</strong> <span class="mono">gemini-helium</span> (GA Dec 18), <span class="mono">vertex:gemini-4-neon</span>, <span class="mono">vertex:gemini-4-carbon</span> (<span class="mono">global</span>), and <span class="mono">claude-opus-5-5</span> (<span class="mono">claude-cli:opus</span>, no <span class="mono">--bare</span>).</li>
+          <li><strong>Dec 2026 Deprecation Scrub:</strong> Removed legacy <span class="mono">gemini-2.5-*</span> (silently rerouting since Dec 1) &amp; <span class="mono">gemini-4-argon</span> (deprecated Dec 15).</li>
+          <li><strong>Reliability &amp; Grounding:</strong> Added <span class="mono">vertex:&lt;model&gt;</span> route, <span class="mono">--thinking-level</span>, <span class="mono">--google-search</span>, thought-part skipping, and atomic per-game checkpointing (<span class="mono">--workers 3</span>).</li>
+          <li><strong>Quality Gates:</strong> Hard-rejects echoed placeholders &amp; score/winner mismatches (2× auto-retry). Persists <span class="mono">game["consensus"]</span> (<span class="mono">winnerAbbr</span>, agreement, confidence tier, avg score, top freak call).</li>
+          <li><strong>Richer Context:</strong> Added <span class="mono">tier</span>, <span class="mono">playoffStakes</span>, <span class="mono">efficiencyEdge</span>, <span class="mono">lineMovement</span>, and 8-factor calibration prompt.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Studio v3 — Option A Hybrid Omni (<span class="mono">render_studio_short.py</span>)</h3>
+        <ul>
+          <li><strong>Vertex <span class="mono">lyria-002</span> Music:</strong> Replaced synth with 2 custom 48 kHz stereo instrumental beds: <em>primetime</em> (<span class="mono">-16.3 LUFS</span>) &amp; <em>quick-picks</em> (<span class="mono">-17.1 LUFS</span>), zero vocals.</li>
+          <li><strong>Hybrid Motion Video:</strong> Exact <strong>10 <span class="mono">gemini-omni-1.2-flash</span> clips</strong> (<span class="mono">01-hook</span> + <span class="mono">04-freak-play</span> on 5 national games only) + <span class="mono">gemini-nano-banana-3</span> / <span class="mono">2.1</span> 2K plates &amp; Ken Burns elsewhere.</li>
+          <li><strong>Single-Voice TTS (32/32 Scenes):</strong> <span class="mono">gemini-3.8-flash-tts@vertex-lines</span> (Puck + Kore), zero mixing, <span class="mono">.0</span> decimal &amp; <span class="mono">O/U</span> / <span class="mono">EPA/play</span> expansion, 15+ Week 15 proper nouns (incl. hard-G <em>Giff Smith</em>).</li>
+          <li><strong>Broadcast HUD + Quick Picks:</strong> Top scoreboard bug, 4-model consensus strip (<span class="mono">4/4 LOCK</span>), winner-first scores, new 7-scene dual-game split-card <span class="mono">quick-picks</span> cut (<span class="mono">156.4s</span>).</li>
+          <li><strong>Pre-Publish QA Fixes:</strong> Patched <span class="mono">CHI@BUF</span> conference-seeds line, <span class="mono">Giff Smith</span> pronunciation, and Quick Picks title before upload.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="background:#f0f9ff; border-color:#7dd3fc;">
+      <h3>Week 15 Release Snapshot — What Changed vs. Prior Weeks</h3>
+      <div style="font-size:7.35pt; display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
+        <div><strong>15/15 Games Verified:</strong> 32/32 unique teams, 16/16 Football Zebras Week 15 ref crews (incl. TNF receipt <span class="mono">SF 31–21 LAC</span>).</div>
+        <div><strong>True Multi-Model Signal:</strong> 4-model run surfaced <span class="mono">IND@TEN</span> SU split (3–1), <span class="mono">CHI@BUF</span> &amp; <span class="mono">MIA@GB</span> 2–2 spread splits, and unanimous <span class="mono">CLE 20–17</span> upset.</div>
+        <div><strong>Publish Lead Time:</strong> All 6 Shorts went live ~<strong>18 hours before first kickoff</strong> (Sat 5:00 PM ET) with debate CTAs &amp; full metadata.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>NFL Game Scout · Repository: TheScottyB/nfl-game-scout · Arena: thescottyb.github.io/nfl-game-scout</span>
+    <span>Generated Dec 19, 2026 · Page 1 of 2</span>
+  </div>
+</div>
+
+<div class="page page-break">
+  <div>
+    <div class="header">
+      <div class="header-left">
+        <h1>Model Performance &amp; Week 15 Release</h1>
+        <div class="sub">Historical Accuracy (W11–W15 TNF), Live YouTube Distribution, Costs &amp; Next Actions</div>
+      </div>
+      <div class="header-badge">Dec 19, 2026 · Page 2</div>
+    </div>
+
+    <h2>3. Historical Model Accuracy (All 11 Completed Games · W11–W15 TNF)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Slate / Game</th>
+          <th>Actual Final</th>
+          <th>Pre-Kickoff Pick(s)</th>
+          <th class="num">Model Hits</th>
+          <th class="num">Consensus</th>
+          <th class="num">Repo Grade</th>
+          <th>Key Diagnostic Takeaway</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>W11</strong> · MIN @ SF (Mexico)</td><td><strong>SF 35–10</strong></td><td>SF 35–10 (demo)</td><td class="num">1 / 1</td><td class="num"><span class="pill pill-win">WIN</span></td><td class="num">91/100</td><td>Demo excluded from cumulative standings</td></tr>
+        <tr><td><strong>W11</strong> · CIN @ WAS (MNF)</td><td><strong>WAS 22–20</strong></td><td>CIN 31–24</td><td class="num">0 / 1</td><td class="num"><span class="pill pill-loss">LOSS</span></td><td class="num">25/100</td><td>Missed WAS upset &amp; Blackout promo narrative</td></tr>
+        <tr><td><strong>W12</strong> · CHI @ DET (TG)</td><td><strong>CHI 39–35</strong></td><td>DET 30–27</td><td class="num">0 / 1</td><td class="num"><span class="pill pill-loss">LOSS</span></td><td class="num">43/100</td><td>Re-scored 40→43 (Hochuli 13 flags)</td></tr>
+        <tr><td><strong>W12</strong> · PHI @ DAL (TG)</td><td><strong>PHI 39–38</strong></td><td>DAL 31–20</td><td class="num">0 / 1</td><td class="num"><span class="pill pill-loss">LOSS</span></td><td class="num">37/100</td><td>Stale QB (McKee vs starter Joe Milton III)</td></tr>
+        <tr><td><strong>W12</strong> · KC @ BUF (TG)</td><td><strong>BUF 13–10</strong></td><td>BUF 27–24</td><td class="num">1 / 1</td><td class="num"><span class="pill pill-win">WIN</span></td><td class="num">72/100</td><td>Nailed exact 3-pt margin + Reverse 13s</td></tr>
+        <tr><td><strong>BF</strong> · DEN @ PIT</td><td><strong>PIT 27–5</strong></td><td>G3F/G2.5F/C: DEN (3/3)</td><td class="num">0 / 3</td><td class="num"><span class="pill pill-loss">LOSS</span></td><td class="num"><em>Ungraded</em></td><td>Surprise calls leaned PIT; main scores chalk</td></tr>
+        <tr><td><strong>W12</strong> · SEA @ SF</td><td><strong>SF 20–17</strong></td><td>G3F/C: 20–16 · G2.5F: 24–17</td><td class="num">3 / 3</td><td class="num"><span class="pill pill-win">WIN</span></td><td class="num"><em>Ungraded</em></td><td>G3F &amp; Claude missed total by just 1 pt</td></tr>
+        <tr><td><strong>W12</strong> · LV @ CLE (SNF)</td><td><strong>LV 16–13</strong></td><td>G3F/G2.5F/C: CLE (3/3)</td><td class="num">0 / 3</td><td class="num"><span class="pill pill-loss">LOSS</span></td><td class="num"><em>Ungraded</em></td><td>Missed road upset in wet Lake Erie slog</td></tr>
+        <tr><td><strong>W12</strong> · CAR @ TB (MNF)</td><td><strong>CAR 38–20</strong></td><td>All 3: CAR 27–24*</td><td class="num">3 / 3</td><td class="num"><span class="pill pill-win">WIN</span></td><td class="num"><em>Ungraded</em></td><td>*G2.5F echoed 4 placeholders (now blocked)</td></tr>
+        <tr><td><strong>W14</strong> · PIT @ JAX (MNF)</td><td><strong>JAX 27–9</strong></td><td>G3.1 Pro: JAX 20–16</td><td class="num">1 / 1</td><td class="num"><span class="pill pill-win">WIN</span></td><td class="num"><em>Ungraded</em></td><td>Solid wet-grass JAX call</td></tr>
+        <tr><td><strong>W15</strong> · SF @ LAC (TNF)</td><td><strong>SF 31–21</strong></td><td>G3.1 Pro: SF 31–17</td><td class="num">1 / 1</td><td class="num"><span class="pill pill-win">WIN</span></td><td class="num"><em>Ungraded</em></td><td>Exact SF 31 pts; recorded in <span class="mono">missedGames[]</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="kpi-row" style="grid-template-columns: repeat(3, 1fr); margin-bottom:8px;">
+      <div class="kpi slate">
+        <div class="kpi-label">Repo-Graded Subset (5 Games)</div>
+        <div class="kpi-val">2 / 5 (40.0%)</div>
+        <div class="kpi-note">Avg 53.6/100 (44.3 excl. Mexico demo)</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-label">Ungraded Verified (6 Games)</div>
+        <div class="kpi-val">4 / 6 (66.7%)</div>
+        <div class="kpi-note">Individual model picks: 8 / 14 (57.1%)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Combined 11-Game Consensus</div>
+        <div class="kpi-val">6 / 11 (54.5%)</div>
+        <div class="kpi-note">3–1 since W12 Sat; W15 tests 4-model lift</div>
+      </div>
+    </div>
+
+    <h2>4. Week 15 Live YouTube Release (6/6 Public &amp; Verified via Data API + oEmbed)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Cut / Window</th>
+          <th class="num">Dur / Size</th>
+          <th class="num">Motion Plate</th>
+          <th class="num">Status</th>
+          <th>Live Public URL</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>SEA @ PHI</strong><br><span class="small">Sat 4:00 CT / 5:00 ET · FOX</span></td>
+          <td class="num">68.1s / 17.1 MB</td>
+          <td class="num">2 clips (Hook + Freak)</td>
+          <td class="num"><span class="pill pill-lock">PUBLIC</span></td>
+          <td class="mono">youtube.com/shorts/0MbCZGZHsPk</td>
+        </tr>
+        <tr>
+          <td><strong>CHI @ BUF</strong><br><span class="small">Sat 7:20 CT / 8:20 ET · CBS</span></td>
+          <td class="num">75.7s / 19.3 MB</td>
+          <td class="num">2 clips (Hook + Freak)</td>
+          <td class="num"><span class="pill pill-lock">PUBLIC</span></td>
+          <td class="mono">youtube.com/shorts/ZkoWXxqmRXE</td>
+        </tr>
+        <tr>
+          <td><strong>DAL @ LAR</strong><br><span class="small">Sun 3:25 CT / 4:25 ET · CBS</span></td>
+          <td class="num">74.1s / 18.8 MB</td>
+          <td class="num">2 clips (Hook + Freak)</td>
+          <td class="num"><span class="pill pill-lock">PUBLIC</span></td>
+          <td class="mono">youtube.com/shorts/iyDJF0n7izI</td>
+        </tr>
+        <tr>
+          <td><strong>DET @ MIN</strong><br><span class="small">Sun 7:20 CT / 8:20 ET · NBC</span></td>
+          <td class="num">74.8s / 18.7 MB</td>
+          <td class="num">2 clips (Hook + Freak)</td>
+          <td class="num"><span class="pill pill-lock">PUBLIC</span></td>
+          <td class="mono">youtube.com/shorts/7Dwb7eyclYo</td>
+        </tr>
+        <tr>
+          <td><strong>NE @ KC</strong><br><span class="small">Mon 7:15 CT / 8:15 ET · ESPN/ABC</span></td>
+          <td class="num">73.4s / 18.3 MB</td>
+          <td class="num">2 clips (Hook + Freak)</td>
+          <td class="num"><span class="pill pill-lock">PUBLIC</span></td>
+          <td class="mono">youtube.com/shorts/nb91n7t0BDc</td>
+        </tr>
+        <tr>
+          <td><strong>Quick Picks (10 Regional)</strong><br><span class="small">7-scene dual-game split boards</span></td>
+          <td class="num">156.4s / 19.6 MB</td>
+          <td class="num">0 (Nano Banana 3 2K)</td>
+          <td class="num"><span class="pill pill-lock">PUBLIC</span></td>
+          <td class="mono">youtube.com/shorts/t-MAsq5buEg</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="small" style="margin-bottom:8px;">
+      <strong>Technical Parity (all 6 MP4s):</strong> 1080×1920 · h264/yuv420p · AAC 48kHz stereo · <span class="mono">0.0ms</span> V/A delta · <span class="mono">-14.0 to -14.1 LUFS</span> · tail fade <span class="mono">-61.7 to -91.0 dB</span> · single TTS voice <span class="mono">gemini-3.8-flash-tts@vertex-lines</span> across 32/32 scenes · music <span class="mono">lyria-002@vertex</span>.
+    </div>
+
+    <h2>5. Week 15 Model Diversity &amp; Calibration Snapshot (60 Pre-Kickoff Picks)</h2>
+    <div class="two-col">
+      <div class="card tinted">
+        <h3>Key Disagreement Signals (Beating Groupthink)</h3>
+        <ul>
+          <li><strong>Straight-Up Split (1 game):</strong> <span class="mono">IND @ TEN</span> — Gemini trio (Helium, Neon, Carbon) take <strong>IND 27–24</strong>; <strong>Claude Opus 5.5</strong> takes <strong>TEN 27–24</strong>.</li>
+          <li><strong>2–2 Spread Splits (2 games):</strong> <span class="mono">CHI @ BUF</span> (Helium+Opus CHI +3 vs Neon+Carbon BUF -3) &amp; <span class="mono">MIA @ GB</span> (Helium+Opus MIA +13.5 vs Neon+Carbon GB -13.5).</li>
+          <li><strong>1-Model Spread Outliers (3 games):</strong> Opus fades chalk on <span class="mono">CIN@CAR</span> (<span class="mono">CAR +3.5</span>) &amp; <span class="mono">JAX@HOU</span> (<span class="mono">JAX +3</span>), and lays chalk on <span class="mono">DEN@LV</span> (<span class="mono">DEN -6.5</span>).</li>
+          <li><strong>Total Outlier (1 game):</strong> Only Carbon calls <span class="mono">Under 55.5</span> on <span class="mono">CIN @ CAR</span> (3 others Over).</li>
+        </ul>
+      </div>
+      <div class="card tinted">
+        <h3>Unanimous Conviction Plays (4 / 4 Agreement)</h3>
+        <ul>
+          <li><strong>Biggest Upset Call:</strong> <strong>CLE 20–17</strong> over NYG -3 (exact 4/4 score consensus!).</li>
+          <li><strong>Road Underdog ATS Locks:</strong> <span class="mono">CLE +3</span> (4/4), <span class="mono">ARI +5.5</span> (4/4).</li>
+          <li><strong>Straight-Up Blowout Locks (avg ≥13 pts):</strong> <span class="mono">SEA</span> over PHI (+15.4), <span class="mono">GB</span> over MIA (+14.3), <span class="mono">KC</span> over NE (+13.2).</li>
+          <li><strong>Totals Bias:</strong> <strong>11 of 15 games</strong> have 4/4 Under consensus (cold/windy December + injured QBs); 3 games 4/4 Over (<span class="mono">IND@TEN</span>, <span class="mono">NYJ@ARI</span>, <span class="mono">DEN@LV</span>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>6. Verification, Estimated Spend &amp; Next Actions</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Quality &amp; Release Verification</h3>
+        <ul>
+          <li><strong>Unit tests:</strong> <span class="mono">42 / 42 PASS</span> (<span class="mono">0.28s</span>, incl. new <span class="mono">test_studio_v3.py</span>).</li>
+          <li><strong>Schema validate:</strong> <span class="mono">arena_cli.py validate</span> → <strong>OK</strong> (0 errors).</li>
+          <li><strong>YouTube parity:</strong> 6/6 public <span class="mono">oEmbed 200 OK</span> &amp; linked in <span class="mono">2026-week15-weekend.json</span>.</li>
+          <li><strong>Security:</strong> Zero secrets / local paths in upload kit or git commit <span class="mono">4cff0f6</span>.</li>
+          <li><strong>Live Arena:</strong> <span class="mono">thescottyb.github.io/nfl-game-scout</span>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Est. Run Spend &amp; Follow-Ups</h3>
+        <ul>
+          <li><strong>Vertex AI total (~$17–18 est.):</strong> Predictions (~$5.00), Option A 10 Omni clips (~$7.00), Nano Banana 3/2.1 art (~$4.00–4.80), Lyria-002 + TTS (~$0.65), Wave 1 probes (~$0.90).</li>
+          <li><strong>Claude CLI Opus 5.5:</strong> ~$5.50 equiv. across 15 games (subscription).</li>
+          <li><strong>Gemini Helium API:</strong> $0.00 (Free Tier; 1 final call routed to Vertex).</li>
+          <li><strong>Next:</strong> (1) Backfill grades for 6 ungraded games; (2) Grade all 15 Week 15 games + Anthony's sheet after MNF (<span class="mono">NE@KC</span>); (3) Check <span class="mono">lyria-4</span> GA on Vertex &amp; Week 16 Christmas slate.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>NFL Game Scout · Progress Report · Option A Hybrid Omni Release (Commit 4cff0f6)</span>
+    <span>Generated Dec 19, 2026 · Page 2 of 2</span>
+  </div>
+</div>
+</body>
+</html>

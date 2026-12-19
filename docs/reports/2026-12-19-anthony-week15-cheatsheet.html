@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Anthony's Week 15 NFL Picks Cheatsheet</title>
+<style>
+
+@page { size: letter portrait; margin: 0.26in 0.30in; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #111827;
+  background: #ffffff;
+  font-size: 8.1pt;
+  line-height: 1.24;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.page-break { page-break-before: always; break-before: page; }
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2.5px solid #0f172a;
+  padding-bottom: 5px;
+  margin-bottom: 7px;
+}
+.header-left h1 {
+  font-size: 15.2pt;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.header-left .sub {
+  font-size: 7.7pt;
+  color: #475569;
+  font-weight: 600;
+  margin-top: 1.5px;
+}
+.header-badge {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 7.1pt;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 7px;
+}
+.kpi {
+  border: 1.1px solid #cbd5e1;
+  border-top: 3px solid #0284c7;
+  border-radius: 4px;
+  padding: 5px 7px;
+  background: #f8fafc;
+}
+.kpi.green { border-top-color: #059669; }
+.kpi.amber { border-top-color: #d97706; }
+.kpi.slate { border-top-color: #0f172a; }
+.kpi-label {
+  font-size: 6.4pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+.kpi-val {
+  font-size: 11.8pt;
+  font-weight: 900;
+  color: #0f172a;
+  margin-top: 1px;
+}
+.kpi-note {
+  font-size: 6.35pt;
+  color: #64748b;
+}
+h2 {
+  font-size: 8.9pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  border-left: 3.5px solid #0284c7;
+  padding-left: 6px;
+  margin: 6px 0 4px 0;
+}
+h2.emerald { border-left-color: #059669; }
+h2.amber { border-left-color: #d97706; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 5px;
+}
+th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 6.5pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 3.5px 4.5px;
+  text-align: left;
+  border: 0.75px solid #0f172a;
+}
+td {
+  padding: 2.2px 4px;
+  border: 0.75px solid #cbd5e1;
+  vertical-align: middle;
+  font-size: 6.95pt;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.num { text-align: center; font-variant-numeric: tabular-nums; }
+.right { text-align: right; font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 6.5pt; }
+.pill {
+  display: inline-block;
+  padding: 1px 4.5px;
+  border-radius: 3px;
+  font-size: 6.1pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.pill-lock { background: #dcfce7; color: #166534; border: 0.75px solid #86efac; }
+.pill-lean { background: #fef3c7; color: #92400e; border: 0.75px solid #fcd34d; }
+.pill-split { background: #fee2e2; color: #991b1b; border: 0.75px solid #fca5a5; }
+.pill-upset { background: #dbeafe; color: #1e40af; border: 0.75px solid #93c5fd; }
+.pill-win { background: #dcfce7; color: #166534; font-weight: 800; }
+.pill-loss { background: #fee2e2; color: #991b1b; font-weight: 800; }
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+.card {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 5.5px 8px;
+  background: #ffffff;
+}
+.card.tinted { background: #f8fafc; }
+.card h3 {
+  font-size: 7.5pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #0f172a;
+  margin-bottom: 3px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 1.5px;
+}
+.card ul {
+  margin-left: 12px;
+  font-size: 6.95pt;
+  line-height: 1.28;
+}
+.card li { margin-bottom: 2px; }
+.footer {
+  border-top: 1px solid #cbd5e1;
+  padding-top: 3px;
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.45pt;
+  color: #64748b;
+}
+.small { font-size: 6.45pt; color: #475569; }
+
+.cs-head {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 10px 13px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.cs-head h1 {
+  font-size: 16pt;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.cs-head .sub {
+  font-size: 7.9pt;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+.cs-meta {
+  text-align: right;
+  font-size: 7.1pt;
+  color: #e2e8f0;
+  line-height: 1.35;
+}
+.key-box {
+  border: 1.5px solid #0f172a;
+  border-radius: 5px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  margin-top: 8px;
+}
+.key-box h3 {
+  font-size: 8.5pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #0f172a;
+  margin-bottom: 5px;
+  border-bottom: 1.5px solid #0284c7;
+  padding-bottom: 2px;
+}
+.key-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+  font-size: 7.6pt;
+  line-height: 1.36;
+}
+.tally th { text-align: center; font-size: 7pt; padding: 4px; }
+.tally td { text-align: center; height: 18px; font-size: 7.1pt; background: #ffffff !important; border: 1px solid #334155; padding: 2px 4px; }
+.tally td.lbl { text-align: left; font-weight: 800; background: #f1f5f9 !important; padding-left: 7px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div>
+    <div class="cs-head">
+      <div>
+        <h1>Anthony's Week 15 NFL Cheatsheet</h1>
+        <div class="sub">Head-to-Head vs. 4-Model AI Arena: <strong>Gemini Helium (H) · Neon (N) · Carbon (C) · Claude Opus 5.5 (O)</strong></div>
+      </div>
+      <div class="cs-meta">
+        <strong>FRONT: 5 NATIONAL TV GAMES</strong><br>
+        Sat Dec 19 – Mon Dec 21, 2026<br>
+        All kickoff times CT / ET
+      </div>
+    </div>
+
+    <div style="font-size:7.3pt;color:#334155;margin-bottom:6px;display:flex;justify-content:space-between;">
+      <span><strong>How to use:</strong> Write your pick, score &amp; spread side before kickoff. Check <strong>W/L</strong> after final. Compare vs. 4-model consensus &amp; individual AIs on the back!</span>
+      <span><strong>Thu TNF Final:</strong> SF 31, LAC 21</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19%;">Matchup / Window / Ref</th>
+          <th class="num" style="width:9.5%;">Line / O/U</th>
+          <th class="num" style="width:18.5%;">AI Consensus &amp; Avg</th>
+          <th class="num" style="width:11%;">ATS / Total</th>
+          <th style="width:23.5%;">Scout Key Edge &amp; Freak Watch</th>
+          <th class="num" style="width:13.5%;">Anthony's Pick</th>
+          <th class="num" style="width:5%;">W/L</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr style="height:74px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:8.1pt;color:#0f172a;">SEA (8-5) @ PHI (4-9)</div>
+            <div class="small" style="font-size:6.3pt;">Sat 4:00 CT / 5:00 ET · FOX · Ref: Brad Allen</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.5pt;">SEA -11.5</strong><br>
+            <span class="small" style="font-size:6.3pt;">O/U 39.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:8.1pt;">SEA 25–10</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.9pt;margin-top:1px;">H: SEA 24–10 · N: SEA 24–10 · C: SEA 27–9 · O: SEA 26–10</div>
+          </td>
+          <td class="num" style="font-size:6.7pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> 4/4 SEA -11.5</div>
+            <div><strong>Tot:</strong> 4/4 U 39.5</div>
+          </td>
+          <td style="font-size:6.8pt;line-height:1.2;padding:2px 3.5px;">SEA #3 Def EPA vs backup Joe Milton III (Hurts IR); Lucas OUT, 40°F calm.<br><span style="color:#0369a1;font-weight:700;">Freak watch:</span> Mid-game McKee hook + dual 55+ yd FGs (~12%)</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:33px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:74px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:8.1pt;color:#0f172a;">CHI (11-2) @ BUF (11-2)</div>
+            <div class="small" style="font-size:6.3pt;">Sat 7:20 CT / 8:20 ET · CBS · Ref: Carl Cheffers</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.5pt;">BUF -3</strong><br>
+            <span class="small" style="font-size:6.3pt;">O/U 55.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:8.1pt;">BUF 26–23</strong> <span class="pill pill-lean">4/4 LEAN</span>
+            <div class="small" style="font-size:5.9pt;margin-top:1px;">H: BUF 24–23 · N: BUF 27–23 · C: BUF 27–23 · O: BUF 26–24</div>
+          </td>
+          <td class="num" style="font-size:6.7pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> <span class="pill pill-split">2 BUF -3 / 2 CHI +3</span></div>
+            <div><strong>Tot:</strong> 4/4 U 55.5</div>
+          </td>
+          <td style="font-size:6.8pt;line-height:1.2;padding:2px 3.5px;">11–2 vs 11–2, #1 seeds; CHI secondary banged up; new Highmark heated grass 28°F.<br><span style="color:#0369a1;font-weight:700;">Freak watch:</span> Cheffers flag swings sub-freezing Bass FG (~8%)</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:33px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:74px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:8.1pt;color:#0f172a;">DAL (5-8) @ LAR (7-6)</div>
+            <div class="small" style="font-size:6.3pt;">Sun 3:25 CT / 4:25 ET · CBS · Ref: Land Clark</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.5pt;">LAR -3.5</strong><br>
+            <span class="small" style="font-size:6.3pt;">O/U 51.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:8.1pt;">LAR 27–21</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.9pt;margin-top:1px;">N: LAR 27–20 · C: LAR 27–20 · O: LAR 27–21 · H: LAR 27–23</div>
+          </td>
+          <td class="num" style="font-size:6.7pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> 4/4 LAR -3.5</div>
+            <div><strong>Tot:</strong> 4/4 U 51.5</div>
+          </td>
+          <td style="font-size:6.8pt;line-height:1.2;padding:2px 3.5px;">LAR #5 Def EPA (Garrett + Donald) vs DAL #32 Def EPA; Nacua/Adams IR; SoFi 68°F.<br><span style="color:#0369a1;font-weight:700;">Freak watch:</span> Aubrey 66-yd SoFi record bomb (~13%)</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:33px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:74px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:8.1pt;color:#0f172a;">DET (10-3) @ MIN (10-3)</div>
+            <div class="small" style="font-size:6.3pt;">Sun 7:20 CT / 8:20 ET · NBC · Ref: Alex Kemp</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.5pt;">MIN -4.5</strong><br>
+            <span class="small" style="font-size:6.3pt;">O/U 44.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:8.1pt;">MIN 23–16</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.9pt;margin-top:1px;">H: MIN 23–16 · N: MIN 23–17 · C: MIN 23–16 · O: MIN 23–17</div>
+          </td>
+          <td class="num" style="font-size:6.7pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> 4/4 MIN -4.5</div>
+            <div><strong>Tot:</strong> 4/4 U 44.5</div>
+          </td>
+          <td style="font-size:6.8pt;line-height:1.2;padding:2px 3.5px;">Cousins reunion; MIN #1 Def EPA vs DET #2 Off EPA; Sewell IR (MCL); dome 72°F.<br><span style="color:#0369a1;font-weight:700;">Freak watch:</span> Halftime fair-catch free kick attempt (~5%)</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:33px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:74px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:8.1pt;color:#0f172a;">NE (7-6) @ KC (9-4)</div>
+            <div class="small" style="font-size:6.3pt;">Mon 7:15 CT / 8:15 ET · ESPN/ABC · Ref: Shawn Smith</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.5pt;">KC -10.5</strong><br>
+            <span class="small" style="font-size:6.3pt;">O/U 38.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:8.1pt;">KC 23–10</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.9pt;margin-top:1px;">H: KC 23–10 · N: KC 23–10 · C: KC 23–9 · O: KC 23–10</div>
+          </td>
+          <td class="num" style="font-size:6.7pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> 4/4 KC -10.5</div>
+            <div><strong>Tot:</strong> 4/4 U 38.5</div>
+          </td>
+          <td style="font-size:6.8pt;line-height:1.2;padding:2px 3.5px;">KC #4 Def EPA vs DeVito (Maye OUT); KC carries Tucker + Butker; 30–35 mph gusts.<br><span style="color:#0369a1;font-weight:700;">Freak watch:</span> Double-kicker wind &amp; flag carousel (~6%)</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:33px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="key-box">
+      <h3>Weekend Contrarian Watch &amp; Fade Alerts (Full 15-Game Scan)</h3>
+      <div class="key-grid">
+        <div>
+          <strong>🔥 #1 Unanimous AI Upset (Back Side):</strong> <strong>CLE 20–17</strong> over NYG -3 — ALL 4 models locked the exact same 20–17 score! Browns #9 Def EPA (Jared Verse) + Harbaugh benched K Zvada.<br>
+          <strong>⚡ #1 Straight-Up Split (Fade Alert):</strong> <strong>IND @ TEN</strong> — Gemini trio (H/N/C) all take <strong>IND 27–24</strong>, while <strong>Claude Opus 5.5</strong> goes rogue on <strong>TEN 27–24</strong> (Cam Ward 160+ att INT-free).
+        </div>
+        <div>
+          <strong>↔ 2–2 Spread Splits (Classic Coin-Flips):</strong> <strong>CHI @ BUF</strong> (H+O: CHI +3 vs N+C: BUF -3) &amp; <strong>MIA @ GB</strong> (H+O: MIA +13.5 vs N+C: GB -13.5).<br>
+          <strong>🐶 Strongest Road Underdog ATS Leans:</strong> <strong>CLE +3</strong> (4/4), <strong>ARI +5.5</strong> (4/4), <strong>LV +6.5</strong> (3/4 — only Opus takes DEN -6.5).<br>
+          <strong>📉 December Totals Lean:</strong> 11 of 15 games have <strong>4/4 Under</strong> consensus; only 3 games are 4/4 Over (IND@TEN, NYJ@ARI, DEN@LV).
+        </div>
+      </div>
+    </div>
+
+    <div class="card tinted" style="margin-top:9px; padding:8px 10px;">
+      <h3>Anthony's Pre-Kickoff Confidence Picks (Write-In)</h3>
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; font-size:7.6pt; margin-top:4px;">
+        <div><strong>Lock of the Week:</strong> ___________________<br><span class="small">Reason: _________________________</span></div>
+        <div><strong>Best Underdog / Upset:</strong> _______________<br><span class="small">Spread: _________________________</span></div>
+        <div><strong>Boldest Score / Freak Call:</strong> ___________<br><span class="small">Game: ___________________________</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:8px; padding:7px 10px;">
+      <h3>Quick Video Companion Links (Watch Before Kickoff)</h3>
+      <div style="font-size:6.9pt; color:#334155; display:grid; grid-template-columns: repeat(3, 1fr); gap:4px 10px;">
+        <div><strong>SEA@PHI:</strong> <span class="mono">youtube.com/shorts/0MbCZGZHsPk</span></div>
+        <div><strong>CHI@BUF:</strong> <span class="mono">youtube.com/shorts/ZkoWXxqmRXE</span></div>
+        <div><strong>DAL@LAR:</strong> <span class="mono">youtube.com/shorts/iyDJF0n7izI</span></div>
+        <div><strong>DET@MIN:</strong> <span class="mono">youtube.com/shorts/7Dwb7eyclYo</span></div>
+        <div><strong>NE@KC:</strong> <span class="mono">youtube.com/shorts/nb91n7t0BDc</span></div>
+        <div><strong>10 Quick Picks:</strong> <span class="mono">youtube.com/shorts/t-MAsq5buEg</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>AI Record Entering Wk 15: 6/11 (54.5%) · Live Arena: thescottyb.github.io/nfl-game-scout · Flip over for 10 Sunday Regional Games →</span>
+    <span>Generated Dec 19, 2026 · Page 1 of 2</span>
+  </div>
+</div>
+
+<div class="page page-break">
+  <div>
+    <div class="cs-head" style="padding:7px 12px; margin-bottom:7px;">
+      <div>
+        <h1 style="font-size:13.8pt;">10 Sunday Regional Games — Quick Picks Sheet</h1>
+        <div class="sub">Every regional game ran through the full 7-module scouting + 4-model engine (Dec 20, 2026 · CT kickoff times)</div>
+      </div>
+      <div class="cs-meta">
+        <strong>BACK: 10 REGIONAL GAMES</strong><br>
+        Legend: H=Helium · N=Neon · C=Carbon · O=Opus
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:19.5%;">Matchup / Time / Ref</th>
+          <th class="num" style="width:9%;">Line / O/U</th>
+          <th class="num" style="width:18.5%;">AI Consensus &amp; Avg</th>
+          <th class="num" style="width:11%;">ATS / Total</th>
+          <th style="width:23.5%;">Scout Edge</th>
+          <th class="num" style="width:13.5%;">Anthony's Pick</th>
+          <th class="num" style="width:5%;">W/L</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr style="height:36px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:7.35pt;color:#0f172a;">CIN (9-4) @ CAR (7-6)</div>
+            <div class="small" style="font-size:5.9pt;">Sun 12:00 CT · FOX · Ref: John Hussey</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:6.9pt;">CIN -3.5</strong><br>
+            <span class="small" style="font-size:5.9pt;">O/U 55.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.3pt;">CIN 32–26</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.6pt;margin-top:1px;">H: CIN 34–27 · N: CIN 34–27 · C: CIN 31–23 · O: CIN 30–27</div>
+          </td>
+          <td class="num" style="font-size:6.15pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> <span class="pill pill-split">3 CIN -3.5 / 1 CAR +3.5</span></div>
+            <div><strong>Tot:</strong> <span class="pill pill-lean">3 O 55.5 / 1 U 55.5</span></div>
+          </td>
+          <td style="font-size:6.2pt;line-height:1.2;padding:2px 3.5px;">Burrow cleared on dry turf; CAR can clinch NFCS w/ win + TB loss; O/U 55.5.</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:14px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:36px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:7.35pt;color:#0f172a;">CLE (8-5) @ NYG (7-5-1) <span class="pill pill-upset">UPSET</span></div>
+            <div class="small" style="font-size:5.9pt;">Sun 12:00 CT · CBS · Ref: Clete Blakeman</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:6.9pt;">NYG -3</strong><br>
+            <span class="small" style="font-size:5.9pt;">O/U 41.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.3pt;">CLE 20–17</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.6pt;margin-top:1px;">H: CLE 20–17 · N: CLE 20–17 · C: CLE 20–17 · O: CLE 20–17</div>
+          </td>
+          <td class="num" style="font-size:6.15pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> 4/4 CLE +3</div>
+            <div><strong>Tot:</strong> 4/4 U 41.5</div>
+          </td>
+          <td style="font-size:6.2pt;line-height:1.2;padding:2px 3.5px;">UPSET: CLE #9 Def EPA (Verse) vs NYG; Harbaugh benched K Zvada; Blakeman 15.9 fl/gm.</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:14px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:36px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:7.35pt;color:#0f172a;">IND (4-9) @ TEN (2-11) <span class="pill pill-split">3–1 SPLIT</span></div>
+            <div class="small" style="font-size:5.9pt;">Sun 12:00 CT · CBS · Ref: Alan Eck</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:6.9pt;">IND -1.5</strong><br>
+            <span class="small" style="font-size:5.9pt;">O/U 47.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.3pt;">IND 26–25</strong> <span class="pill pill-split">3/4 LEAN</span>
+            <div class="small" style="font-size:5.6pt;margin-top:1px;">H: IND 27–24 · N: IND 27–24 · C: IND 27–24 · O: TEN 27–24</div>
+          </td>
+          <td class="num" style="font-size:6.15pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> <span class="pill pill-split">3 IND -1.5 / 1 TEN +1.5</span></div>
+            <div><strong>Tot:</strong> 4/4 O 47.5</div>
+          </td>
+          <td style="font-size:6.2pt;line-height:1.2;padding:2px 3.5px;">SPLIT: Opus fades Gemini trio; Cam Ward 160+ att INT-free vs IND #1 D pressure.</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:14px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:36px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:7.35pt;color:#0f172a;">MIA (1-12) @ GB (7-6)</div>
+            <div class="small" style="font-size:5.9pt;">Sun 12:00 CT · FOX · Ref: Ron Torbert</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:6.9pt;">GB -13.5</strong><br>
+            <span class="small" style="font-size:5.9pt;">O/U 42.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.3pt;">GB 27–12</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.6pt;margin-top:1px;">H: GB 27–14 · N: GB 27–13 · C: GB 27–10 · O: GB 26–13</div>
+          </td>
+          <td class="num" style="font-size:6.15pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> <span class="pill pill-split">2 GB -13.5 / 2 MIA +13.5</span></div>
+            <div><strong>Tot:</strong> 4/4 U 42.5</div>
+          </td>
+          <td style="font-size:6.2pt;line-height:1.2;padding:2px 3.5px;">Lambeau reunion (Hafley/Barry ex-GB); McCord vs Love; 38°F, gusts 20 mph.</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:14px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:36px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:7.35pt;color:#0f172a;">ATL (3-10) @ WAS (6-6-1)</div>
+            <div class="small" style="font-size:5.9pt;">Sun 12:00 CT · FOX · Ref: Craig Wrolstad</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:6.9pt;">WAS -5.5</strong><br>
+            <span class="small" style="font-size:5.9pt;">O/U 41.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.3pt;">WAS 24–13</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.6pt;margin-top:1px;">H: WAS 23–13 · N: WAS 23–13 · C: WAS 24–13 · O: WAS 24–13</div>
+          </td>
+          <td class="num" style="font-size:6.15pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> 4/4 WAS -5.5</div>
+            <div><strong>Tot:</strong> 4/4 U 41.5</div>
+          </td>
+          <td style="font-size:6.2pt;line-height:1.2;padding:2px 3.5px;">Jayden Daniels vs Andy Dalton (Penix IR); ref Wrolstad NFL-high 17.0 fl/gm.</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:14px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:36px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:7.35pt;color:#0f172a;">JAX (9-4) @ HOU (5-8)</div>
+            <div class="small" style="font-size:5.9pt;">Sun 12:00 CT · CBS · Ref: Clay Martin</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:6.9pt;">HOU -3</strong><br>
+            <span class="small" style="font-size:5.9pt;">O/U 41.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.3pt;">HOU 20–16</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.6pt;margin-top:1px;">H: HOU 20–16 · N: HOU 20–16 · C: HOU 23–16 · O: HOU 19–17</div>
+          </td>
+          <td class="num" style="font-size:6.15pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> <span class="pill pill-split">3 HOU -3 / 1 JAX +3</span></div>
+            <div><strong>Tot:</strong> 4/4 U 41.5</div>
+          </td>
+          <td style="font-size:6.2pt;line-height:1.2;padding:2px 3.5px;">Quinn Ewers 1st JAX start (Lawrence OUT); HOU flipped -3; Cam Little 68-yd dome.</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:14px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:36px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:7.35pt;color:#0f172a;">BAL (4-9) @ PIT (8-5)</div>
+            <div class="small" style="font-size:5.9pt;">Sun 12:00 CT · CBS · Ref: Alex Moore</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:6.9pt;">PIT -2.5</strong><br>
+            <span class="small" style="font-size:5.9pt;">O/U 39.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.3pt;">PIT 20–16</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.6pt;margin-top:1px;">H: PIT 20–17 · N: PIT 20–16 · C: PIT 20–14 · O: PIT 20–16</div>
+          </td>
+          <td class="num" style="font-size:6.15pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> 4/4 PIT -2.5</div>
+            <div><strong>Tot:</strong> 4/4 U 39.5</div>
+          </td>
+          <td style="font-size:6.2pt;line-height:1.2;padding:2px 3.5px;">Brissett (Lamar IR, 8-gm skid) vs Rudolph; BOTH kickers Q; 38°F, Moore 15.3 fl/gm.</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:14px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:36px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:7.35pt;color:#0f172a;">NO (3-10) @ TB (5-8)</div>
+            <div class="small" style="font-size:5.9pt;">Sun 12:00 CT · FOX · Ref: Shawn Hochuli</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:6.9pt;">TB -6.5</strong><br>
+            <span class="small" style="font-size:5.9pt;">O/U 42.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.3pt;">TB 24–14</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.6pt;margin-top:1px;">H: TB 24–14 · N: TB 24–14 · C: TB 23–13 · O: TB 24–16</div>
+          </td>
+          <td class="num" style="font-size:6.15pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> 4/4 TB -6.5</div>
+            <div><strong>Tot:</strong> 4/4 U 42.5</div>
+          </td>
+          <td style="font-size:6.2pt;line-height:1.2;padding:2px 3.5px;">TB #1 rush off vs Rattler; TB all-pewter debut; Winfield/Irving OUT; 64°F clear.</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:14px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:36px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:7.35pt;color:#0f172a;">NYJ (4-9) @ ARI (4-9)</div>
+            <div class="small" style="font-size:5.9pt;">Sun 3:05 CT · FOX · Ref: Scott Novak</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:6.9pt;">NYJ -5.5</strong><br>
+            <span class="small" style="font-size:5.9pt;">O/U 43.5</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.3pt;">NYJ 24–22</strong> <span class="pill pill-lean">4/4 LEAN</span>
+            <div class="small" style="font-size:5.6pt;margin-top:1px;">H: NYJ 24–21 · N: NYJ 24–23 · C: NYJ 26–23 · O: NYJ 24–20</div>
+          </td>
+          <td class="num" style="font-size:6.15pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> 4/4 ARI +5.5</div>
+            <div><strong>Tot:</strong> 4/4 O 43.5</div>
+          </td>
+          <td style="font-size:6.2pt;line-height:1.2;padding:2px 3.5px;">Healthy NYJ (Geno) steamed to -5.5 vs Slovis (off bye); ex-NYJ OCs; dome 70°F.</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:14px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+        <tr style="height:36px;">
+          <td style="padding:2px 3.5px;line-height:1.18;">
+            <div style="font-weight:900;font-size:7.35pt;color:#0f172a;">DEN (10-3) @ LV (5-8)</div>
+            <div class="small" style="font-size:5.9pt;">Sun 3:25 CT · CBS · Ref: Bill Vinovich</div>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:6.9pt;">DEN -6.5</strong><br>
+            <span class="small" style="font-size:5.9pt;">O/U 45.0</span>
+          </td>
+          <td class="num" style="white-space:nowrap;padding:2px 3px;">
+            <strong style="font-size:7.3pt;">DEN 27–22</strong> <span class="pill pill-lock">4/4 LOCK</span>
+            <div class="small" style="font-size:5.6pt;margin-top:1px;">H: DEN 27–23 · N: DEN 27–21 · C: DEN 27–24 · O: DEN 27–20</div>
+          </td>
+          <td class="num" style="font-size:6.15pt;line-height:1.25;padding:2px 3px;">
+            <div><strong>ATS:</strong> <span class="pill pill-split">3 LV +6.5 / 1 DEN -6.5</span></div>
+            <div><strong>Tot:</strong> 4/4 O 45</div>
+          </td>
+          <td style="font-size:6.2pt;line-height:1.2;padding:2px 3.5px;">DEN clinches w/ win + NE loss; Bo Nix unbeaten in 1-score games; ex-DEN staff LV.</td>
+          <td style="background:#ffffff;border:1.3px solid #334155;padding:2px 4px;vertical-align:top;">
+            <div style="font-size:5.3pt;color:#94a3b8;text-transform:uppercase;font-weight:700;">Pick / Score / ATS</div>
+            <div style="border-bottom:0.75px dashed #cbd5e1;height:14px;"></div>
+          </td>
+          <td class="num" style="background:#ffffff;border:1.3px solid #334155;font-size:6.4pt;font-weight:700;color:#64748b;padding:2px;">
+            ☐ W<br>☐ L
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="emerald" style="margin-top:6px;">Final Head-to-Head Scorecard (Tally After Monday Night Football)</h2>
+    <table class="tally">
+      <thead>
+        <tr>
+          <th style="width:18%; text-align:left; padding-left:7px;">Competitor</th>
+          <th style="width:14%;">Straight-Up (SU)</th>
+          <th style="width:14%;">Against Spread (ATS)</th>
+          <th style="width:14%;">Over / Under (O/U)</th>
+          <th style="width:14%;">Upsets Hit</th>
+          <th style="width:26%;">Best Exact Score / Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="lbl">🏆 Anthony</td><td>____ / 15</td><td>____ / 15</td><td>____ / 15</td><td>____</td><td></td></tr>
+        <tr><td class="lbl">AI Consensus</td><td>____ / 15</td><td>____ / 15</td><td>____ / 15</td><td>____</td><td></td></tr>
+        <tr><td class="lbl">Gemini Helium (H)</td><td>____ / 15</td><td>____ / 15</td><td>____ / 15</td><td>____</td><td></td></tr>
+        <tr><td class="lbl">Gemini 4 Neon (N)</td><td>____ / 15</td><td>____ / 15</td><td>____ / 15</td><td>____</td><td></td></tr>
+        <tr><td class="lbl">Gemini 4 Carbon (C)</td><td>____ / 15</td><td>____ / 15</td><td>____ / 15</td><td>____</td><td></td></tr>
+        <tr><td class="lbl">Claude Opus 5.5 (O)</td><td>____ / 15</td><td>____ / 15</td><td>____ / 15</td><td>____</td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="card tinted" style="margin-top:6px; padding:6px 9px;">
+      <h3>Post-Weekend Notes &amp; Trash-Talk Receipts</h3>
+      <div style="border-bottom:0.75px dashed #cbd5e1; height:18px;"></div>
+      <div style="border-bottom:0.75px dashed #cbd5e1; height:18px;"></div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>NFL Game Scout · Anthony's Week 15 Head-to-Head Cheatsheet · Post-MNF grading at thescottyb.github.io/nfl-game-scout</span>
+    <span>Generated Dec 19, 2026 · Page 2 of 2</span>
+  </div>
+</div>
+</body>
+</html>

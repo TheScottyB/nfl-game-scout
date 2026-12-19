@@ -1,0 +1,388 @@
+{
+  "slateId": "2026-week14-mnf-week15-tnf",
+  "title": "Week 14 MNF & Week 15 TNF — Primetime Store Theater Slate",
+  "subtitle": "Steelers at Jaguars (Mon Dec 14, 8:15 PM ET, ESPN) and 49ers at Chargers (Thu Dec 17, 8:15 PM ET, Prime Video) — grounded rosters, coaching staffs, weather/indoor physics, officiating, and locked scout picks.",
+  "season": 2026,
+  "week": "Week 14 MNF / Week 15 TNF",
+  "updatedAtUtc": "2026-12-14T23:35:00Z",
+  "games": [
+    {
+      "id": "steelers-at-jaguars",
+      "label": "Monday · Dec 14 · 8:15 PM ET (ESPN)",
+      "away": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers",
+        "record": "8-4",
+        "color": "#FFB612",
+        "avgAge": 27.2,
+        "qb": "Mason Rudolph (starting QB under HC Mike McCarthy's system)",
+        "kicker": {
+          "name": "Chris Boswell",
+          "careerLong": 60,
+          "ceiling": "53-55 yds in heavy rain",
+          "note": "Steelers all-time leading scorer (26/31 FGs this season, 10 straight made, 60-yd long), though 80%+ heavy rain and wet grass trim extreme range."
+        }
+      },
+      "home": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars",
+        "record": "8-4",
+        "color": "#006778",
+        "avgAge": 26.1,
+        "qb": "Trevor Lawrence (leading HC Liam Coen's 8-4 Jaguars at home)",
+        "kicker": {
+          "name": "Cam Little",
+          "careerLong": 68,
+          "ceiling": "56-59 yds in heavy rain",
+          "note": "Owns the 68-yd NFL regular-season FG record — and hit his famous 70-yd preseason bomb against Pittsburgh — though wet EverBank turf cools maximum range."
+        }
+      },
+      "kickoffUtc": "2026-12-15T01:15:00Z",
+      "broadcast": "ESPN",
+      "venue": {
+        "stadium": "EverBank Stadium",
+        "city": "Jacksonville, FL",
+        "surface": "Outdoor Grass",
+        "elevationFt": 16,
+        "quirk": "Open-air riverfront grass field bracing for 80%+ heavy rain and 12 mph winds — slick footing magnifies ball security, pass-rush leverage, and long-snap clean holds."
+      },
+      "odds": {
+        "spread": "Jaguars -6.0",
+        "moneyline": "PIT +225 / JAX -275",
+        "total": "38.0"
+      },
+      "divisionContext": {
+        "isDivisional": false,
+        "division": "AFC North vs AFC South",
+        "awayDivRecord": "8-4 overall (8-4 ATS)",
+        "homeDivRecord": "8-4 overall (7-5 ATS)",
+        "note": "Both clubs enter at 8-4 in tightly packed AFC playoff positioning. Pittsburgh brings a 13-1 SU historical mark under referee Ron Torbert, while Jacksonville is 1-5 SU (0-5 ATS) at home with Torbert's crew."
+      },
+      "weather": {
+        "summary": "68°F, 80-85%+ heavy rain showers, ~12 mph wind",
+        "tempF": 68,
+        "wind": "~12 mph",
+        "precipChance": "80-85%+ heavy rain",
+        "physicsNote": "Warm humid air helps ball flight slightly, but soaked outdoor grass and heavy rain turn a low 38.0 total into a trench slugfest and narrow deep-kick confidence."
+      },
+      "injuries": {
+        "away": [
+          "Brandin Echols and Jack Sawyer ruled out.",
+          "T.J. Watt and Cameron Heyward practiced full and are cleared to anchor the front."
+        ],
+        "home": [
+          "WR Parker Washington (shoulder) ruled OUT.",
+          "RB Bhayshul Tuten (ankle) questionable / expected to play; Jacksonville offensive line depth monitored."
+        ]
+      },
+      "referee": {
+        "headRef": "Ron Torbert",
+        "flagsPerGame": "~13.2 accepted penalties/gm (2026, above league average)",
+        "yardsPerGame": "Top-tier offensive holding scrutiny",
+        "tendencies": "Torbert's crew throws high volumes of offensive holding and contact flags (including 13 flags for 100 yds against Jacksonville earlier this season in London). Steelers are ~13-1 SU with Torbert vs Jaguars 1-5 SU / 0-5 ATS at EverBank.",
+        "tonightImpact": "Slick rain footing forces tackle-protecting grabs, raising offensive-holding danger against a thin Jaguars OL and extending drives for whichever offense protects clean."
+      },
+      "winScripts": {
+        "awayWin": "Steelers lean on James Campen's offensive line, control time of possession behind Mason Rudolph, let T.J. Watt and Cameron Heyward disrupt in the rain, and let Chris Boswell cash short-field points in a 19-16 road upset.",
+        "homeWin": "Liam Coen and OC Grant Udinski feed the ground game to shield Trevor Lawrence in the downpour, avoid Torbert's holding whistle, and use Cam Little's leg plus late red-zone efficiency to pull away 20-16."
+      },
+      "sentiment30d": {
+        "awayScore": 1.2,
+        "homeScore": 1.8,
+        "awayTrajectory": "Steady gritty underdog momentum (8-4 ATS)",
+        "homeTrajectory": "Confident home favorite (8-4, Parker Washington injury dampening margin buzz)",
+        "awayVibe": "Pittsburgh fans trust Mike McCarthy's discipline, a healthy T.J. Watt/Heyward front, and the 13-1 Ron Torbert stat.",
+        "homeVibe": "Duval expects 8-4 at home to hold up with Trevor Lawrence, though wet-weather total 38.0 keeps expectations grounded.",
+        "awayBeat": "Beat writers spotlight Steelers OL physicality and Chris Boswell's 10-straight streak in messy weather.",
+        "homeBeat": "Jacksonville beat notes OL depth and missing WR Parker Washington alongside Ron Torbert's 13-flag London memory.",
+        "marketSplit": "Jaguars -6.0 and low 38.0 total",
+        "contrarianTakeaway": "Rain + low 38.0 total + Steelers 8-4 ATS + Torbert home split point toward Jacksonville winning outright while Pittsburgh keeps it inside +6."
+      },
+      "orgChart": {
+        "tiers": [
+          {
+            "tier": "HC",
+            "away": "Mike McCarthy",
+            "home": "Liam Coen"
+          },
+          {
+            "tier": "OC",
+            "away": "Brian Angelichio",
+            "home": "Grant Udinski"
+          },
+          {
+            "tier": "DC",
+            "away": "Patrick Graham",
+            "home": "Anthony Campanile"
+          },
+          {
+            "tier": "GM",
+            "away": "Omar Khan",
+            "home": "James Gladstone"
+          },
+          {
+            "tier": "QB / OL / DL",
+            "away": "Tom Arth / James Campen / Domata Peko",
+            "home": "Spencer Whipple / Shaun Sarrett / Matt Edwards"
+          }
+        ],
+        "crossStaffTells": "Two young-vs-veteran contrasts: 27.2-year-old Steelers under veteran HC Mike McCarthy against 26.1-year-old Jaguars under Liam Coen; Cam Little's 70-yd preseason memory vs Chris Boswell's 60-yd precision.",
+        "hiddenMismatch": "Domata Peko & T.J. Watt/Heyward vs Shaun Sarrett's Jaguars OL (monitored depth) in pouring rain under Ron Torbert's holding-happy whistle."
+      },
+      "predictions": [
+        {
+          "modelId": "gemini-3-1-pro",
+          "modelLabel": "Gemini 3.1 Pro",
+          "modelMeta": {
+            "provider": "google",
+            "requestedModel": "gemini-3.1-pro",
+            "exactModelId": "gemini-3.1-pro",
+            "harness": "antigravity-scout",
+            "webSearchEnabled": true,
+            "runAtUtc": "2026-12-14T23:35:00Z"
+          },
+          "status": "locked",
+          "publishedAtUtc": "2026-12-14T23:35:00Z",
+          "winnerAbbr": "JAX",
+          "projectedScore": {
+            "away": 16,
+            "home": 20
+          },
+          "spreadLean": "PIT +6.0 — 80%+ rain and a 38.0 total compress scoring margin; Steelers stay within one score",
+          "totalLean": "Under 38.0 — heavy EverBank rain, wind, and thin WR depth without Parker Washington squeeze explosives",
+          "primaryKey": "Jacksonville's Trevor Lawrence protects the football better at home while wet grass slows perimeter speed, yielding a narrow 20-16 Jaguars win.",
+          "refCall": "Ron Torbert (~13.2 flags/gm, heavy holding focus; PIT ~13-1 SU vs JAX 1-5 SU / 0-5 ATS at EverBank).",
+          "sentimentEdge": "Jaguars -6.0 chalk vs Ron Torbert + heavy-rain equalizer.",
+          "hiddenMismatch": "PIT OL Coach James Campen & DL Coach Domata Peko vs JAX OL Coach Shaun Sarrett in slick mud footing.",
+          "surpriseCall": {
+            "title": "Rain Kickers Duet — 58+ Yard Bomb Attempt Off a Wet-Snap Scramble",
+            "detail": "In heavy fourth-quarter rain at EverBank, a soaked shotgun hold stalls a midfield drive — and Cam Little (who bombed 70 yards in preseason against Pittsburgh) or Chris Boswell lines up a desperation long kick that decides the cover.",
+            "ingredients": [
+              "80-85%+ heavy rain and ~12 mph wind soaking EverBank grass",
+              "Low 38.0 total turning every midfield fourth down into 3-point gold",
+              "Cam Little (68-yd record / 70 vs PIT preseason) vs Chris Boswell (60-yd long, 10 straight made)"
+            ],
+            "probability": "~16% — scout estimate"
+          },
+          "bonusSleeper": {
+            "title": "Torbert Holding Wipeout Inside the 15",
+            "detail": "Ron Torbert's crew erases a Jaguars red-zone touchdown with an offensive holding flag against JAX's patched OL, forcing a field goal that preserves Pittsburgh +6.",
+            "probability": "~18% — scout estimate"
+          },
+          "grade": null
+        }
+      ],
+      "studioNarration": {
+        "01-hook": {
+          "Alex": "Tonight on Monday Night Football, two eight-and-four teams collide in Jacksonville! The Steelers visit the Jaguars with a soaking downpour on the radar.",
+          "Maya": "Jacksonville is favored by six with a tiny thirty-eight-point total. Mason Rudolph and Trevor Lawrence are walking straight into a wet-grass trench fight."
+        },
+        "02-mismatch": {
+          "Alex": "Watch the kicking symmetry and the coaching trenches! Chris Boswell has hit ten straight for Pittsburgh, while Jacksonville's Cam Little kicked that famous seventy-yard preseason bomb against these exact Steelers.",
+          "Maya": "Up front, Pittsburgh's veteran line coach James Campen and defense face Shaun Sarrett's banged-up Jaguars front with receiver Parker Washington ruled out."
+        },
+        "03-refs": {
+          "Alex": "Here is a wild officiating split: referee Ron Torbert draws tonight's whistle, averaging over thirteen accepted flags a game.",
+          "Maya": "Pittsburgh is roughly thirteen and one straight up with Torbert, while Jacksonville is one and five at home — and his crew flagged the Jags thirteen times in London this year."
+        },
+        "04-freak-play": {
+          "Alex": "Our monsoon freak-play alert, about sixteen percent: wet-ball chaos forces a desperation long field goal!",
+          "Maya": "With slick footing and a thirty-eight total, watch a soaked midfield snap force Cam Little or Chris Boswell into a wind-cut bomb that swings the six-point spread."
+        },
+        "05-pick-arena": {
+          "Alex": "Our locked Monday Night pick: Jacksonville survives at home twenty to sixteen over Pittsburgh, staying Under thirty-eight!",
+          "Maya": "Jaguars get the win, but in heavy rain under Ron Torbert, we are backing the Steelers plus six to keep it inside one score."
+        }
+      }
+    },
+    {
+      "id": "49ers-at-chargers",
+      "label": "Thursday · Dec 17 · 8:15 PM ET (Prime Video)",
+      "away": {
+        "abbr": "SF",
+        "name": "San Francisco 49ers",
+        "record": "12-1",
+        "color": "#AA0000",
+        "avgAge": 28.4,
+        "qb": "Brock Purdy (steering the 12-1 NFC West Champion 49ers)",
+        "kicker": {
+          "name": "Eddy Piñeiro",
+          "careerLong": 59,
+          "ceiling": "59+ yds indoors",
+          "note": "Indoor controlled turf at SoFi maximizes clean trajectory and 55-plus range."
+        }
+      },
+      "home": {
+        "abbr": "LAC",
+        "name": "Los Angeles Chargers",
+        "record": "2-11",
+        "color": "#0080C6",
+        "avgAge": 26.5,
+        "qb": "Justin Herbert (fresh off 41-18 Week 14 blowout vs Las Vegas)",
+        "kicker": {
+          "name": "Cameron Dicker",
+          "careerLong": 59,
+          "ceiling": "59+ yds indoors",
+          "note": "Automatic indoor conditions on SoFi turf give Dicker full 59-yard range."
+        }
+      },
+      "kickoffUtc": "2026-12-18T01:15:00Z",
+      "broadcast": "Prime Video",
+      "venue": {
+        "stadium": "SoFi Stadium",
+        "city": "Inglewood, CA",
+        "surface": "Indoor Matrix Turf (Fixed Canopy)",
+        "elevationFt": 131,
+        "quirk": "Controlled indoor air and fast artificial turf eliminate weather drag on Brock Purdy, Justin Herbert, and two 59-yard kickers — putting full spotlight on scheme and short-week health."
+      },
+      "odds": {
+        "spread": "49ers -13.0",
+        "moneyline": "SF -800 / LAC +590",
+        "total": "47.0"
+      },
+      "divisionContext": {
+        "isDivisional": false,
+        "division": "NFC West Champs vs AFC West",
+        "awayDivRecord": "12-1 overall (NFC West clinched)",
+        "homeDivRecord": "2-11 overall (off 41-18 win vs LV)",
+        "note": "Narrative poetry: Jim Harbaugh coaches against the 49ers franchise he led to Super Bowl XLVII — now bringing a 2-11 Chargers squad playing under Interim OC Shane Day and DC Chris O'Leary against 12-1 San Francisco."
+      },
+      "weather": {
+        "summary": "Indoor / Fixed Canopy at SoFi Stadium — weather non-factor",
+        "tempF": 70,
+        "wind": "0 mph (Indoors)",
+        "precipChance": "0% (Indoors)",
+        "physicsNote": "Zero wind or rain variance inside SoFi means clean deep passing, fast surface cuts, and full 59-yard kicking geometry for both Eddy Piñeiro and Cameron Dicker."
+      },
+      "injuries": {
+        "away": [
+          "Early week: WR Mike Evans (Achilles) DNP, CB Deommodore Lenoir (knee/MCL) DNP.",
+          "Limited early week: Mac Jones, Deebo Samuel, Dominick Puni, and Dre Greenlaw."
+        ],
+        "home": [
+          "Early week: LB Daiyan Henley (knee) DNP, RB Kimani Vidal (knee) DNP.",
+          "Limited early week: S Derwin James, TE David Njoku, Tre Harris, and Travis Burke."
+        ]
+      },
+      "referee": {
+        "headRef": "TBA (Assigned Tuesday by NFL)",
+        "flagsPerGame": "Crew assignment released Tuesday",
+        "yardsPerGame": "Pending official Tuesday Football Zebras posting",
+        "tendencies": "Week 15 Thursday Night Football referee crew is formally published Tuesday — keep an eye on holding and defensive pass interference flags once posted, especially with SF's CB Deommodore Lenoir nursing a knee/MCL.",
+        "tonightImpact": "Without an announced crew yet, clean short-week pre-snap discipline favors the 12-1 Shanahan system over an interim-coordinator Chargers offense."
+      },
+      "winScripts": {
+        "awayWin": "Kyle Shanahan and OC Klay Kubiak attack an injury-thin Chargers defense early, Kris Kocurek's front squeezes Justin Herbert on a short Thursday week, and 12-1 San Francisco pulls clear 31-17.",
+        "homeWin": "Jim Harbaugh channels the Super Bowl mentor narrative, Interim OC Shane Day builds quick-rhythm throws to offset SF pressure, Justin Herbert rides Week 14's 41-point momentum, and Cameron Dicker keeps LA inside the 13-point number."
+      },
+      "sentiment30d": {
+        "awayScore": 2.6,
+        "homeScore": -0.8,
+        "awayTrajectory": "Rolling juggernaut (12-1, NFC West locked, Super Bowl contender)",
+        "homeTrajectory": "Rebounding spark (2-11 overall, buoyed by 41-18 Week 14 outburst vs LV)",
+        "awayVibe": "49ers faithful see an easy prime-time tune-up before final seeding push, watching Lenoir/Evans health closely.",
+        "homeVibe": "Chargers fans rally around Jim Harbaugh facing his old team and Shane Day's energized 41-point Week 14 debut.",
+        "awayBeat": "San Francisco beat tracks short-week rest for Deebo Samuel, Dominick Puni, and Dre Greenlaw.",
+        "homeBeat": "LA reporters watch Interim OC Shane Day and DC Chris O'Leary keeping Sunday's aggression alive on a 4-day turnaround.",
+        "marketSplit": "49ers -13.0 road chalk and 47.0 total indoors",
+        "contrarianTakeaway": "Massive 13-point road spread meets Harbaugh pride + Herbert confidence after scoring 41, though 12-1 talent depth usually pulls away in the second half."
+      },
+      "orgChart": {
+        "tiers": [
+          {
+            "tier": "HC",
+            "away": "Kyle Shanahan",
+            "home": "Jim Harbaugh"
+          },
+          {
+            "tier": "OC",
+            "away": "Klay Kubiak",
+            "home": "Shane Day (Interim OC / QBs)"
+          },
+          {
+            "tier": "DC",
+            "away": "Raheem Morris",
+            "home": "Chris O'Leary"
+          },
+          {
+            "tier": "GM",
+            "away": "John Lynch",
+            "home": "Joe Hortiz"
+          },
+          {
+            "tier": "QB / OL / DL",
+            "away": "Mick Lombardi / Chris Foerster / Kris Kocurek",
+            "home": "Shane Day / Butch Barry / Mike Elston"
+          }
+        ],
+        "crossStaffTells": "Reunion storyline: Jim Harbaugh faces the 49ers franchise he coached to Super Bowl XLVII, now up against NFL's oldest roster (~28.4 avg age) and DC Raheem Morris.",
+        "hiddenMismatch": "49ers DL Coach Kris Kocurek & DC Raheem Morris vs Chargers Interim OC Shane Day & OL Coach Butch Barry on a 4-day Thursday installation window."
+      },
+      "predictions": [
+        {
+          "modelId": "gemini-3-1-pro",
+          "modelLabel": "Gemini 3.1 Pro",
+          "modelMeta": {
+            "provider": "google",
+            "requestedModel": "gemini-3.1-pro",
+            "exactModelId": "gemini-3.1-pro",
+            "harness": "antigravity-scout",
+            "webSearchEnabled": true,
+            "runAtUtc": "2026-12-14T23:35:00Z"
+          },
+          "status": "locked",
+          "publishedAtUtc": "2026-12-14T23:35:00Z",
+          "winnerAbbr": "SF",
+          "projectedScore": {
+            "away": 31,
+            "home": 17
+          },
+          "spreadLean": "SF -13.0 — 12-1 San Francisco depth and Raheem Morris' disguise win late against a short-week Chargers offense",
+          "totalLean": "Over 47.0 — fast SoFi indoor track fuels Purdy efficiency plus enough Herbert garbage/early points to edge past 47",
+          "primaryKey": "San Francisco's experienced 28.4-year-old roster handles the Thursday turnaround cleanly while Kris Kocurek's pass rush disrupts Interim OC Shane Day's new play-calling rhythm.",
+          "refCall": "Week 15 Thursday Night Football referee crew TBA Tuesday — watch SF's secondary (Lenoir DNP knee) vs DPI scrutiny.",
+          "sentimentEdge": "Harbaugh revenge + 41-point LV high vs 12-1 NFL titan.",
+          "hiddenMismatch": "Kris Kocurek & Raheem Morris vs Interim OC Shane Day & OL Coach Butch Barry on short rest.",
+          "surpriseCall": {
+            "title": "Short-Week Slide Protection Mix-Up Triggers Red-Zone Strip Sack",
+            "detail": "Running Interim OC Shane Day's brand-new Thursday script on four days' rest, a missed slide-protection call between Justin Herbert and Butch Barry's front lets Kris Kocurek's defensive line force a second-half strip-sack inside LA's thirty.",
+            "ingredients": [
+              "4-day Thursday turnaround under brand-new Interim OC Shane Day",
+              "Kris Kocurek's front hunting third-down mismatches inside quiet SoFi noise",
+              "Chargers 2-11 margin pressure chasing a 13-point favorite"
+            ],
+            "probability": "~14% — scout estimate"
+          },
+          "bonusSleeper": {
+            "title": "Piñeiro & Dicker 55+ Indoor Shootout",
+            "detail": "Controlled SoFi dome air allows both 59-yard kickers to cash a 53-to-58-yard field goal before halftime.",
+            "probability": "~22% — scout estimate"
+          },
+          "grade": null
+        }
+      ],
+      "studioNarration": {
+        "01-hook": {
+          "Alex": "Thursday Night Football on Prime Video brings blockbuster nostalgia: Jim Harbaugh and the Chargers host his former team, the twelve-and-one 49ers!",
+          "Maya": "San Francisco is a thirteen-point road favorite indoors at SoFi Stadium, with the total at forty-seven and zero weather to slow down Brock Purdy or Justin Herbert."
+        },
+        "02-mismatch": {
+          "Alex": "Here is the coaching mismatch: Chargers interim offensive coordinator Shane Day just dropped forty-one on Vegas, but now faces Raheem Morris and Kris Kocurek on four days' rest.",
+          "Maya": "Watch injuries closely too: San Francisco's Mike Evans and Deommodore Lenoir started the week DNP, while LA's Daiyan Henley and Kimani Vidal missed early work."
+        },
+        "03-refs": {
+          "Alex": "Quick officiating note for Thursday: the Week fifteen Thursday Night referee crew isn't announced until Tuesday.",
+          "Maya": "Once that crew posts, check defensive pass interference rates right away — because if Lenoir sits, Herbert will test San Francisco's corners deep on fast indoor turf."
+        },
+        "04-freak-play": {
+          "Alex": "Our Thursday freak-play call, about fourteen percent: short-week protection bust inside SoFi!",
+          "Maya": "On a four-day installation under an interim coordinator, watch Kris Kocurek's pass rush catch a late slide call on Justin Herbert for a game-breaking red-zone strip sack."
+        },
+        "05-pick-arena": {
+          "Alex": "Our locked Thursday Night pick: the forty-niners roll past the Chargers thirty-one to seventeen!",
+          "Maya": "San Francisco covers minus thirteen and pushes the total Over forty-seven indoors, pulling away after halftime behind veteran poise."
+        }
+      }
+    }
+  ]
+}

@@ -11,8 +11,10 @@
 - Never introduce `innerHTML`, `DOMParser`, or `.style.` assignments in `docs/app.js`; build DOM nodes with `document.createElement` / `textContent` and CSS classes.
 
 ## Studio Shorts, Pronunciation & Publishing QA
-- **Spoken vs. displayed spelling:** Add non-phonetic names (e.g., `Hochuli` → `Hock-yoo-lee`) to `scripts/tts_pronunciations.json`. Apply `apply_tts_pronunciations()` strictly to TTS input — keep official spelling on screen.
-- **Visual frame QA:** Before uploading a rendered Short, inspect key frames (especially Scene 5 multi-model pills and dense title cards) to verify no text clipping or overlap.
+- **Plain-English narration & spoken-only lexicon:** Prefer hand-written `game.studioNarration` (`{scene_slug: {Alex, Maya}}`) in `docs/data/<slate>.json` over raw stat dumps; keep non-phonetic proper nouns in `scripts/tts_pronunciations.json` and shorthand expansion in `scripts/tts_pronunciation.py` (strictly for TTS input — never alter on-screen spelling).
+- **Single-voice consistency:** Never mix `macos-say` or `lite` fallback voices into a Gemini Studio Short. Run with `--tts-workers 1` without `--allow-say-fallback`; use `VERTEX_ACCESS_TOKEN` (`gemini-3.8-flash-tts@vertex-lines`) or `GEMINI_PAID_API_KEY` when Free Tier 10 RPD is exhausted.
+- **Audio + storyboard QA before upload:** Before uploading any Short, listen to the extracted `.mp3` audio track and inspect a full-video contact-sheet storyboard (e.g., via `video-watcher`) to verify consistent voices, natural pronunciation, winner-first score reads, readable HUD accent contrast against dark cards, and zero text clipping.
+- **Live YouTube parity before commit:** When replacing published Shorts, delete old IDs with `scripts/upload_youtube_short.py --delete <videoId>`, upload replacements with `--file`, and verify both deletions and live public metadata via the YouTube Data API before committing updated `studioShortUrl` entries.
 - **Manifest expiry metadata:** Keep `shorts/output/studio_manifest.json` merged across slates with `kickoff_utc` and `expires_at_utc` (`--expire-hours-after-kickoff`, default `4.0` h) so downstream displays auto-retire finished games.
 - **Upload kit hygiene:** Never write local machine paths (`~/...`) or OAuth/API secrets into `shorts/YOUTUBE_*UPLOAD_KIT.md`, logs, or commits.
 - **Skill packaging sync:** After editing anything under `skills/nfl-game-scout/`, run `./scripts/pack-claude-skill.sh` to keep `dist/nfl-game-scout.zip` in sync.
@@ -21,3 +23,4 @@
 - Multi-model run: `python3 scripts/arena_cli.py run --slate <id> --models <provider:model,...>`
 - Studio Short render: `python3 scripts/render_studio_short.py --slate docs/data/<id>.json --cut all`
 - YouTube Short upload: `python3 scripts/upload_youtube_short.py --file shorts/output/<file>.mp4 --title "..." --description-file ...`
+- YouTube Short takedown: `python3 scripts/upload_youtube_short.py --delete <videoId>`
