@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NFL Week 15 — 10-Game Grading &amp; Full-Access Model Retrospective</title>
+<style>
+@page {
+  size: letter portrait;
+  margin: 0.22in 0.25in;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+  background: #ffffff;
+  font-size: 6.7pt;
+  line-height: 1.21;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  width: 100%;
+  height: 10.52in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.page-break { page-break-before: always; break-before: page; }
+.content { flex: 1 1 auto; display: flex; flex-direction: column; gap: 5px; }
+
+/* Mastheads */
+.masthead {
+  background: linear-gradient(135deg, #0b1220 0%, #0f172a 60%, #1e293b 100%);
+  color: #f8fafc;
+  padding: 7px 12px;
+  border-radius: 5px;
+  border-bottom: 3px solid #059669;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.masthead.p2 { border-bottom-color: #ea580c; padding: 6px 12px; }
+.masthead.p3 { border-bottom-color: #d97706; padding: 6px 12px; }
+.mh-kicker {
+  font-size: 5.7pt;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #34d399;
+  margin-bottom: 1.5px;
+}
+.mh-kicker.orange { color: #fdba74; }
+.mh-kicker.amber  { color: #fcd34d; }
+.masthead h1 {
+  font-size: 13.4pt;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.04;
+  color: #ffffff;
+}
+.masthead.sm h1 { font-size: 12.0pt; }
+.mh-sub { font-size: 6.2pt; color: #cbd5e1; margin-top: 1.5px; }
+.mh-right {
+  text-align: right;
+  font-size: 5.95pt;
+  color: #e2e8f0;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.mh-badge {
+  display: inline-block;
+  background: #059669;
+  color: #ffffff;
+  font-size: 5.75pt;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-bottom: 2px;
+}
+.mh-badge.orange { background: #ea580c; }
+.mh-badge.amber  { background: #d97706; }
+
+/* KPI Row */
+.kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.kpi {
+  border: 0.9px solid #cbd5e1;
+  border-top: 3px solid #0284c7;
+  border-radius: 4px;
+  padding: 3.8px 6px;
+  background: #f8fafc;
+}
+.kpi.green  { border-top-color: #059669; }
+.kpi.orange { border-top-color: #ea580c; }
+.kpi.red    { border-top-color: #dc2626; }
+.kpi.amber  { border-top-color: #d97706; }
+.kpi.violet { border-top-color: #7c3aed; }
+.kpi-lbl { font-size: 5.4pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; }
+.kpi-val { font-size: 10.6pt; font-weight: 900; color: #0f172a; line-height: 1.1; margin-top: 0.5px; font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 5.45pt; color: #64748b; margin-top: 0.5px; line-height: 1.15; }
+
+/* Headings */
+h2 {
+  font-size: 7.7pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #0f172a;
+  border-left: 3.5px solid #059669;
+  padding: 0.5px 0 0.5px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+h2.orange { border-left-color: #ea580c; }
+h2.amber  { border-left-color: #d97706; }
+h2.blue   { border-left-color: #0284c7; }
+h2 .h2-tag { font-size: 5.35pt; font-weight: 700; color: #475569; text-transform: none; letter-spacing: 0.015em; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; }
+th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 5.5pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  padding: 2.5px 3.5px;
+  text-align: left;
+  border: 0.7px solid #0f172a;
+}
+td {
+  padding: 2.2px 3.5px;
+  border: 0.7px solid #cbd5e1;
+  vertical-align: middle;
+  font-size: 5.75pt;
+  line-height: 1.18;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.c { text-align: center; font-variant-numeric: tabular-nums; }
+.b { font-weight: 800; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 5.35pt; }
+.nw { white-space: nowrap; }
+.muted { color: #64748b; }
+
+.hi-win { background: #dcfce7 !important; color: #166534; font-weight: 900; }
+.hi-bad { background: #fee2e2 !important; color: #991b1b; font-weight: 800; }
+
+.pill {
+  display: inline-block;
+  padding: 0.8px 3.8px;
+  border-radius: 2.5px;
+  font-size: 5.1pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  border: 0.65px solid transparent;
+}
+.p-win  { background: #dcfce7; color: #166534; border-color: #86efac; }
+.p-loss { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.p-tie  { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+.p-live { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.p-gold { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+.p-amb  { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+/* Page 2 Self-Audit Cards */
+.audit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.acard {
+  border: 0.95px solid #cbd5e1;
+  border-top: 3.5px solid #0284c7;
+  border-radius: 4.5px;
+  padding: 5px 7px;
+  background: #ffffff;
+  font-size: 5.65pt;
+  line-height: 1.19;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+.acard.h { border-top-color: #0369a1; }
+.acard.n { border-top-color: #059669; }
+.acard.cb { border-top-color: #7c3aed; }
+.acard.o { border-top-color: #ea580c; }
+.acard-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 0.85px solid #e2e8f0;
+  padding-bottom: 2px;
+}
+.aname { font-size: 7.9pt; font-weight: 900; color: #0f172a; }
+.astat { font-size: 5.45pt; font-weight: 800; color: #475569; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.asec-lbl {
+  font-size: 5.15pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 1px;
+}
+.asec-lbl.g { color: #065f46; }
+.asec-lbl.r { color: #991b1b; }
+.asec-lbl.b { color: #1e40af; }
+.asec-lbl.a { color: #92400e; }
+.acard ul { margin-left: 9.5px; }
+.acard li { margin-bottom: 1.3px; }
+.afix {
+  background: #f8fafc;
+  border: 0.7px solid #cbd5e1;
+  border-left: 2.5px solid #0f172a;
+  border-radius: 2.5px;
+  padding: 2.3px 5px;
+  font-size: 5.45pt;
+  margin-top: 1px;
+}
+
+/* Page 3 Storyline Cards */
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6.5px; }
+.scard {
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+.scard.atl { border-color: #dc2626; }
+.scard.car { border-color: #0284c7; }
+.scard-hd {
+  padding: 4.5px 8px;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.scard-hd.atl { background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 100%); }
+.scard-hd.car { background: linear-gradient(90deg, #003c5f 0%, #0284c7 100%); }
+.scard-body {
+  padding: 5.5px 7.5px;
+  font-size: 6.0pt;
+  line-height: 1.26;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.stitle { font-size: 8.2pt; font-weight: 900; color: #0f172a; line-height: 1.13; }
+.scalled {
+  background: #f1f5f9;
+  border-top: 0.75px solid #cbd5e1;
+  padding: 3px 7.5px;
+  font-size: 5.55pt;
+  color: #334155;
+}
+
+/* Callouts & Footers */
+.callout {
+  background: #f0f9ff;
+  border: 0.9px solid #7dd3fc;
+  border-left: 3.5px solid #0284c7;
+  border-radius: 3.5px;
+  padding: 4px 7.5px;
+  font-size: 5.85pt;
+  line-height: 1.23;
+}
+.callout.amber { background: #fffbeb; border-color: #fcd34d; border-left-color: #d97706; }
+.callout.green { background: #ecfdf5; border-color: #6ee7b7; border-left-color: #059669; }
+.callout.dark  { background: #0f172a; border-color: #0f172a; border-left-color: #38bdf8; color: #e2e8f0; }
+
+.live-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5.5px; }
+.lcard {
+  border: 0.9px solid #93c5fd;
+  border-top: 3px solid #2563eb;
+  border-radius: 4px;
+  padding: 3.8px 6px;
+  background: #eff6ff;
+  font-size: 5.65pt;
+  line-height: 1.2;
+}
+
+.footer {
+  flex: 0 0 auto;
+  border-top: 0.9px solid #cbd5e1;
+  padding-top: 2px;
+  margin-top: 2px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 5.35pt;
+  color: #64748b;
+  white-space: nowrap;
+  gap: 8px;
+}
+.footer strong { color: #334155; }
+</style>
+</head>
+<body>
+
+<!-- ===================================================================== -->
+<!-- PAGE 1 — 10-GAME GRADED STANDINGS, RECEIPTS & LIVE LATE WINDOW        -->
+<!-- ===================================================================== -->
+<div class="page">
+  <div class="content">
+    <div class="masthead">
+      <div>
+        <div class="mh-kicker">NFL Game Scout · Week 15 Official 10-Game Grading &amp; Receipts</div>
+        <h1>Week 15 Graded Standings &amp; Model Retrospective</h1>
+        <div class="mh-sub">All 10 Finished Games (2 Sat + 8 Sun 1:00 PM ET) · 40 Pre-Kickoff Picks Scored on the 100-Pt Arena Rubric · Live Late Window Included</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge">40 / 40 Graded &amp; Published</div><br />
+        Captured: <strong>Sun, Dec 20, 2026 · 3:41 PM CT</strong><br />
+        Arena: <span class="mono" style="color:#e2e8f0;">thescottyb.github.io/nfl-game-scout</span>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi orange">
+        <div class="kpi-lbl">#1 Overall (100-Pt Avg)</div>
+        <div class="kpi-val">Opus 41.1 / 100</div>
+        <div class="kpi-sub">411/1000 · +34 pts over Neon (#2)</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-lbl">Best SU · ATS Record</div>
+        <div class="kpi-val">4–5–1 · 3–7</div>
+        <div class="kpi-sub">Opus solo TEN winner (+45 pt swing!)</div>
+      </div>
+      <div class="kpi red">
+        <div class="kpi-lbl">Chaos Sunday Favorites</div>
+        <div class="kpi-val">3–7 ATS (1 Tie)</div>
+        <div class="kpi-sub">5 dogs won outright + BAL/PIT 13–13 tie</div>
+      </div>
+      <div class="kpi violet">
+        <div class="kpi-lbl">Top Single Game Score</div>
+        <div class="kpi-val">76 / 100 (Carbon)</div>
+        <div class="kpi-sub">MIA @ GB (27–10 vs 28–7) · Neon 72</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Late Window Live (Q1)</div>
+        <div class="kpi-val">NYJ 7–0 · DEN 3–0</div>
+        <div class="kpi-sub">DAL 0–0 LAR (Corum 49 yds already!)</div>
+      </div>
+    </div>
+
+    <h2>
+      <span>1. Official 4-Model Week 15 Leaderboard (10 Finished Games · 100-Point Rubric)</span>
+      <span class="h2-tag">Caps: Winner (20) · Score/Margin (20) · Spread/Total (15) · Script/Ref (15) · Org/Sent (15) · Freak Bonus (15)</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%;">Rank · Model</th>
+          <th class="c" style="width:8%;">SU (W-L-T)</th>
+          <th class="c" style="width:7%;">ATS</th>
+          <th class="c" style="width:7%;">O/U</th>
+          <th class="c" style="width:10%;">Avg / Total</th>
+          <th class="c" style="width:6%;">Win</th>
+          <th class="c" style="width:6%;">Sc/M</th>
+          <th class="c" style="width:6%;">Sp/Tot</th>
+          <th class="c" style="width:6%;">Scr/Ref</th>
+          <th class="c" style="width:6%;">Org/S</th>
+          <th class="c" style="width:6%;">Freak</th>
+          <th class="c" style="width:8%;">mErr / tErr</th>
+          <th class="c" style="width:8%;">Best / Worst</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="b" style="color:#c2410c;">1. Claude Opus 5.5 ★</td>
+          <td class="c b nw">4–5–1</td><td class="c b nw" style="color:#065f46;">3–7</td><td class="c nw">5–5</td>
+          <td class="c hi-win nw">41.1 (411)</td>
+          <td class="c b">8.0</td><td class="c b">9.8</td><td class="c b">6.2</td><td class="c b">8.4</td><td class="c b">8.0</td><td class="c">0.7</td>
+          <td class="c mono nw">10.6 / 8.8</td><td class="c mono nw">62 / 12</td>
+        </tr>
+        <tr>
+          <td class="b" style="color:#047857;">2. Gemini 4 Neon</td>
+          <td class="c nw">3–6–1</td><td class="c nw">2–8</td><td class="c nw">5–5</td>
+          <td class="c b nw">37.7 (377)</td>
+          <td class="c">6.0</td><td class="c">9.4</td><td class="c">5.5</td><td class="c">7.8</td><td class="c">7.7</td><td class="c">1.3</td>
+          <td class="c mono nw">11.4 / 9.0</td><td class="c mono nw">72 / 10</td>
+        </tr>
+        <tr>
+          <td class="b" style="color:#0369a1;">3. Gemini Helium</td>
+          <td class="c nw">3–6–1</td><td class="c hi-bad nw">0–10</td><td class="c nw">5–5</td>
+          <td class="c b nw">35.3 (353)</td>
+          <td class="c">6.0</td><td class="c">9.0</td><td class="c">4.0</td><td class="c">7.3</td><td class="c">7.5</td><td class="c b">1.5</td>
+          <td class="c mono nw">11.7 / 9.5</td><td class="c mono nw">60 / 10</td>
+        </tr>
+        <tr>
+          <td class="b" style="color:#6d28d9;">4. Gemini 4 Carbon</td>
+          <td class="c nw">3–6–1</td><td class="c nw">2–8</td><td class="c nw">4–6</td>
+          <td class="c b nw">35.1 (351)</td>
+          <td class="c">6.0</td><td class="c">8.7</td><td class="c">4.7</td><td class="c">7.4</td><td class="c">7.7</td><td class="c">0.6</td>
+          <td class="c mono nw">12.2 / 9.4</td><td class="c mono nw">76 / 10</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>
+      <span>2. All 10 Finished Games — Verified Final Box Scores &amp; 4-Model Grades</span>
+      <span class="h2-tag">Recorded in <span class="mono">docs/data/2026-week15-weekend.json</span> (validated clean · 42/42 tests pass)</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%;">Matchup (Win)</th>
+          <th class="c" style="width:11%;">Actual Final</th>
+          <th class="c" style="width:11%;">Fri Line / Result</th>
+          <th class="c" style="width:4.5%;">H</th>
+          <th class="c" style="width:4.5%;">N</th>
+          <th class="c" style="width:4.5%;">C</th>
+          <th class="c" style="width:4.5%;">O</th>
+          <th style="width:48%;">Verified Box-Score Truth &amp; Freak-Play Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="b">SEA @ PHI<br><span class="muted">Sat FOX</span></td>
+          <td class="c b nw">SEA 25–17<br><span class="mono muted">Tot 42</span></td>
+          <td class="c mono">SEA −11.5 / 39.5<br><span class="pill p-loss">PHI+11.5 · O</span></td>
+          <td class="c hi-win">60</td><td class="c">59</td><td class="c">49</td><td class="c">50</td>
+          <td>Darnold 21/28, 221/2 TD/0 INT (JSN 15th TD record); Myers 4/4 FG. Milton ankle exit Q4 → <strong>McKee relief INT</strong> (partial freak hit for H/N!). Brad Allen: 9 flags/50 yds.</td>
+        </tr>
+        <tr>
+          <td class="b">CHI @ BUF<br><span class="muted">Sat CBS</span></td>
+          <td class="c b nw">BUF 34–28<br><span class="mono muted">Tot 62</span></td>
+          <td class="c mono">BUF −3 / 55.5<br><span class="pill p-win">BUF−3 · O</span></td>
+          <td class="c">57</td><td class="c hi-win">70</td><td class="c">69</td><td class="c">59</td>
+          <td>BUF erased 14–0 hole to clinch AFC East (Allen 4 TD, 2 to DJ Moore; Cook 115). Caleb career-high 391 pass yds. <strong>Bass 45-yd GW FG (0:23) + Cheffers 11 flags</strong> (partial hit!).</td>
+        </tr>
+        <tr>
+          <td class="b">CIN @ CAR<br><span class="muted">Sun FOX</span></td>
+          <td class="c b nw" style="color:#991b1b;">CAR 45–20<br><span class="mono muted">Tot 65</span></td>
+          <td class="c mono">CIN −3.5 / 55.5<br><span class="pill p-loss">CAR+3.5 · O</span></td>
+          <td class="c">26</td><td class="c">26</td><td class="c hi-bad">12</td><td class="c hi-win">34</td>
+          <td><strong>CAR clinches 2nd straight NFC South!</strong> 510 yds, 0 TOs: Bryce Young 340/4 TD, McMillan 5/171/2 TD, Hubbard 100/2 TD. Burrow 257/2 TD/INT. Opus hit CAR +3.5; Carbon solo Under!</td>
+        </tr>
+        <tr>
+          <td class="b">CLE @ NYG<br><span class="muted">Sun CBS</span></td>
+          <td class="c b nw" style="color:#991b1b;">NYG 21–13<br><span class="mono muted">Tot 34</span></td>
+          <td class="c mono">NYG −3 / 41.5<br><span class="pill p-amb">NYG−3 · U</span></td>
+          <td class="c">33</td><td class="c">33</td><td class="c">33</td><td class="c">33</td>
+          <td>NYG erased 10–0 halftime hole (21 unanswered 2H pts): Skattebo 117 rush/TD, McCarthy 1 TD/0 INT, <strong>Abdul Carter FF + 10 tkl</strong>. CLE 3 TOs (Shedeur 2 INT); 4/4 hit Under.</td>
+        </tr>
+        <tr>
+          <td class="b">IND @ TEN<br><span class="muted">Sun CBS</span></td>
+          <td class="c b nw" style="color:#991b1b;">TEN 20–14<br><span class="mono muted">Tot 34</span></td>
+          <td class="c mono">IND −1.5 / 47.5<br><span class="pill p-gold">TEN+1.5 · U</span></td>
+          <td class="c hi-bad">16</td><td class="c hi-bad">16</td><td class="c hi-bad">16</td><td class="c hi-win">61</td>
+          <td><strong>SOLE 3–1 SU SPLIT: Opus solo TEN win (+45 pt swing)!</strong> TEN jumped 20–0 (400 vs 266 yds): Cam Ward 249/2 TD/0 INT, Pollard 143 rush yds. Richardson 145/0 pass TD + rush TD.</td>
+        </tr>
+        <tr>
+          <td class="b">MIA @ GB<br><span class="muted">Sun FOX</span></td>
+          <td class="c b nw" style="color:#065f46;">GB 28–7<br><span class="mono muted">Tot 35</span></td>
+          <td class="c mono">GB −13.5 / 42.5<br><span class="pill p-win">GB−13.5 · U</span></td>
+          <td class="c">60</td><td class="c">72</td><td class="c hi-win">76</td><td class="c">62</td>
+          <td><strong>Best single-game grade of Week 15: Carbon 76/100 (27–10)!</strong> GB 389–191 yds, 38:07 TOP despite 3 TOs (Love 3 total TDs, Jacobs 82/TD). Willis 38-yd TD, then MIA shut out.</td>
+        </tr>
+        <tr>
+          <td class="b">ATL @ WAS<br><span class="muted">Sun FOX</span></td>
+          <td class="c b nw" style="color:#991b1b;">ATL 22–21<br><span class="mono muted">Tot 43</span></td>
+          <td class="c mono">WAS −5.5 / 41.5<br><span class="pill p-loss">ATL+5.5 · O</span></td>
+          <td class="c">19</td><td class="c">19</td><td class="c">18</td><td class="c">18</td>
+          <td><strong>WALK-OFF STUNNER:</strong> Andy Dalton (309 yds, 3 TD) hit Z. Branch 29-yd 4th-down TD (<strong>0:25 left</strong>) + <strong>GW 2-pt conversion to Chris Blair!</strong> Jayden Daniels 2 INT (3 WAS TOs).</td>
+        </tr>
+        <tr>
+          <td class="b">JAX @ HOU<br><span class="muted">Sun CBS</span></td>
+          <td class="c b nw" style="color:#991b1b;">JAX 16–10<br><span class="mono muted">Tot 26</span></td>
+          <td class="c mono">HOU −3 / 41.5<br><span class="pill p-amb">JAX+3 · U</span></td>
+          <td class="c">32</td><td class="c">32</td><td class="c">28</td><td class="c hi-win">43</td>
+          <td><strong>JAX clinches 2nd straight AFC South without Lawrence!</strong> Q. Ewers just 11/23, 80 yds, 0 TD/INT, yet JAX dominated rush 161–29 (Tuten 70/TD). Stroud 2 INT, 1-13 3rd dn. Opus JAX+3!</td>
+        </tr>
+        <tr>
+          <td class="b">BAL @ PIT<br><span class="muted">Sun CBS</span></td>
+          <td class="c b nw" style="color:#5b21b6;">TIE 13–13<br><span class="mono muted">OT · Tot 26</span></td>
+          <td class="c mono">PIT −2.5 / 39.5<br><span class="pill p-tie">BAL+2.5 · U</span></td>
+          <td class="c hi-win">40</td><td class="c hi-win">40</td><td class="c hi-win">40</td><td class="c">39</td>
+          <td><strong>FINAL/OT TIE (Boswell out):</strong> 0 pass TDs in 80 combined attempts (Rudolph 209 + rush TD; Brissett 181/INT). Henry rush TD; BAL 0-for-9 on 3rd dn. 4/4 nailed Under 39.5!</td>
+        </tr>
+        <tr>
+          <td class="b">NO @ TB<br><span class="muted">Sun FOX</span></td>
+          <td class="c b nw" style="color:#991b1b;">NO 32–20<br><span class="mono muted">Tot 52</span></td>
+          <td class="c mono">TB −6.5 / 42.5<br><span class="pill p-loss">NO+6.5 · O</span></td>
+          <td class="c hi-bad">10</td><td class="c hi-bad">10</td><td class="c hi-bad">10</td><td class="c hi-win">12</td>
+          <td><strong>Worst game for all 4 models (10–12 pts):</strong> NO dropped 22 pts in Q3 (Estime 2 rush TDs, Olave 3/104/TD, Rattler 241/TD/INT). <strong>TB committed 5 turnovers</strong> (Mayfield 2 INTs)!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>
+      <span>3. Live Late-Window Board (In Progress — NOT Yet Graded)</span>
+      <span class="h2-tag">ESPN Live Capture · <strong>3:41 PM CT / 4:41 PM ET</strong> · Unfinished games left unlocked/ungraded in Arena JSON</span>
+    </h2>
+
+    <div class="live-strip">
+      <div class="lcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>NYJ @ ARI (FOX)</strong><span class="pill p-live">0:32 · Q1</span></div>
+        <div style="font-size:8.6pt;font-weight:900;color:#0f172a;margin:1px 0;">NYJ 7, ARI 0</div>
+        <div>NYJ 1st&amp;Goal @ ARI 5 · Geno 5/6, 41/TD/INT; B. Hall 41 rush; Slovis 0/2. <strong>Lock:</strong> 4/4 NYJ (24.5–21.8), ARI +5.5, O43.5.</div>
+      </div>
+      <div class="lcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>DEN @ LV (CBS)</strong><span class="pill p-live">4:59 · Q1</span></div>
+        <div style="font-size:8.6pt;font-weight:900;color:#0f172a;margin:1px 0;">DEN 3, LV 0</div>
+        <div>LV 1st&amp;10 @ DEN 47 · Nix 5/6, 62 yds, <strong>1 INT</strong>; Mendoza sacked once. <strong>Lock:</strong> 4/4 DEN (27–22), 3/4 LV +6.5, O45.0.</div>
+      </div>
+      <div class="lcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>DAL @ LAR (CBS Nat'l)</strong><span class="pill p-live">6:24 · Q1</span></div>
+        <div style="font-size:8.6pt;font-weight:900;color:#0f172a;margin:1px 0;">DAL 0, LAR 0</div>
+        <div>LAR 1st&amp;10 @ DAL 15 · Stafford 5/6, 33 yds; <strong>Blake Corum 49 rush yds</strong>! <strong>Lock:</strong> 4/4 LAR (27–21), −3.5, U51.5.</div>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <strong>Sunday Afternoon Headline — Turnover Chaos + Lone Contrarian Triumph:</strong> Across the 10 finished games, <strong>every single favorite that lost suffered a turnover or ground-game avalanche</strong> (TB 5 TOs, WAS 3, HOU 3, CLE 3, while CAR posted 0 TOs for 510 yds). In the 4-model Arena, <strong>Claude Opus 5.5</strong> seized #1 (<strong>41.1</strong> avg) almost single-handedly via its bold solo upset call on <strong>TEN 20–14 over IND</strong> (<strong>61</strong> pts vs <strong>16</strong> each for the Gemini trio) plus dog covers on <strong>CAR +3.5</strong> and <strong>JAX +3</strong>!
+    </div>
+  </div>
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · Week 15 Official 10-Game Graded Receipts · <span class="mono">docs/data/2026-week15-weekend.json</span> Updated &amp; Validated</span>
+    <span>Sun Dec 20, 2026 · 3:41 PM CT · Page 1 of 3</span>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- PAGE 2 — FULL-ACCESS MODEL SELF-AUDITS (HELIUM, NEON, CARBON, OPUS)   -->
+<!-- ===================================================================== -->
+<div class="page page-break">
+  <div class="content">
+    <div class="masthead p2 sm">
+      <div>
+        <div class="mh-kicker orange">Page 2 · Full-Access Post-Game Self-Audits (All 4 Models · Web Access Enabled)</div>
+        <h1>What Went Right, What Went Wrong &amp; Narrative Hits / Misses</h1>
+        <div class="mh-sub">Each model reviewed the full verified 10-game dossier, all 40 rubric scores, and box-score recaps with full web access</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge orange">4 / 4 Self-Audits OK</div><br />
+        Helium 38s · Opus 48s<br />
+        Neon 68s · Carbon 104s
+      </div>
+    </div>
+
+    <div class="audit-grid">
+      <!-- HELIUM -->
+      <div class="acard h">
+        <div class="acard-hd">
+          <span class="aname" style="color:#0369a1;">Gemini Helium (#3)</span>
+          <span class="astat">35.3 avg · 3–6–1 · 0–10 ATS</span>
+        </div>
+        <div class="asec-lbl g">✓ What Went Right</div>
+        <ul>
+          <li><strong>Arena-best 1.5 avg Freak Bonus</strong> (ahead of Neon 1.3, Opus 0.7, Carbon 0.6): hit McKee Q4 relief in SEA@PHI (7 pts, 60 total) + Cheffers/Bass 0:23 swing in CHI@BUF (8 pts, 57 total).</li>
+          <li><strong>5–5 O/U:</strong> cashed CLE@NYG Under (3 tErr), MIA@GB Under, JAX@HOU Under, BAL@PIT Under (3 mErr, Arena-best!), and CIN@CAR Over (4 tErr).</li>
+        </ul>
+        <div class="asec-lbl r">✗ What Went Wrong</div>
+        <ul>
+          <li><strong>"Embarrassing 0–10 ATS record"</strong> (worst in Arena; 4.0 spreadTotal avg vs Opus 6.2) dragged total to 353 — 58 pts behind Opus.</li>
+          <li>Double-burned fading blowout winners: <strong>CHI +3</strong> (lost by 6) &amp; <strong>MIA +13.5</strong> (lost by 21), plus missing TEN (16 vs 61) &amp; JAX +3.</li>
+          <li>Kicker/flag freak fixation flopped in 8/10 games while actual swings came from 5 TB TOs, 3 CLE/WAS/HOU TOs &amp; blowouts.</li>
+        </ul>
+        <div class="asec-lbl b">Narrative Hits vs. Misses</div>
+        <ul>
+          <li><strong>Hit:</strong> SEA zero-TO control + McKee relief; BAL/PIT mudfight (0-for-9 3rd dn); BUF AFC East clincher + Bass late FG.</li>
+          <li><strong>Miss:</strong> NO@TB (10 pts, 5 TB TOs + 22-pt Q3); CIN@CAR (32 mErr, Young 4 TD/0 TO); JAX win w/ Ewers 80 yds (161–29 rush).</li>
+        </ul>
+        <div class="afix"><strong>#1 Fix:</strong> Stop defaulting to 60+ yd FG props &amp; ref-flag scripts — model turnover-cliff Q3 avalanches directly into margins, and decouple ATS leans from SU narratives.</div>
+      </div>
+
+      <!-- NEON -->
+      <div class="acard n">
+        <div class="acard-hd">
+          <span class="aname" style="color:#047857;">Gemini 4 Neon (#2)</span>
+          <span class="astat">37.7 avg · 3–6–1 · 2–8 ATS</span>
+        </div>
+        <div class="asec-lbl g">✓ What Went Right</div>
+        <ul>
+          <li><strong>Top Gemini (#2 overall, 377 pts):</strong> nailed <strong>BUF −3</strong> (70 pts, mErr 2) &amp; <strong>GB −13.5</strong> (72 pts) while Helium &amp; Opus faded both chalk winners.</li>
+          <li><strong>5–5 O/U</strong> + <strong>1.3 avg Freak Bonus</strong> (6 pts on McKee Q4 relief in SEA@PHI; 7 pts on Cheffers 11 flags + Bass 45-yd GW FG).</li>
+          <li>Cleanly tracked Saturday margin accuracy &amp; BAL/PIT rock-fight Under (40 pts).</li>
+        </ul>
+        <div class="asec-lbl r">✗ What Went Wrong</div>
+        <ul>
+          <li><strong>"IND @ TEN single-handedly cost me 1st place"</strong>: backing IND −1.5 (16 pts) vs Opus's solo TEN +1.5 (61 pts) = a <strong>45-pt swing</strong> — bigger than the entire 34-pt gap to Opus!</li>
+          <li><strong>0 surprise bonus pts in all 8 Sunday games</strong> — obsessed with 55–65+ yd FG bombs while ignoring turnover avalanches (TB 5, CLE/WAS/HOU 3).</li>
+          <li>Herd blind spots: unanimous <strong>CLE 20–17</strong> (NYG 21 unanswered 2H pts) &amp; <strong>WAS by 10–11</strong> (Dalton 309/3 TD stunner).</li>
+        </ul>
+        <div class="asec-lbl b">Narrative Hits vs. Misses</div>
+        <ul>
+          <li><strong>Hit:</strong> Lambeau stranglehold (389–191 yds, 38:07 TOP); kickerless BAL/PIT tie; Allen/DJ Moore AFC East comeback.</li>
+          <li><strong>Miss:</strong> JAX folding w/o Lawrence (Ewers 80 yds, still clinched 16–10!); TB "controlling" Rattler (5 TOs!); Burrow shootout (CAR 45–20).</li>
+        </ul>
+        <div class="afix"><strong>#1 Fix:</strong> Ditch reflexive chalk-favorite bias &amp; exotic 60-yd kicker scripts; price turnover volatility &amp; underdog run-game edges — one contrarian upset beats five safe favorites.</div>
+      </div>
+
+      <!-- CARBON -->
+      <div class="acard cb">
+        <div class="acard-hd">
+          <span class="aname" style="color:#6d28d9;">Gemini 4 Carbon (#4)</span>
+          <span class="astat">35.1 avg · 3–6–1 · 2–8 ATS</span>
+        </div>
+        <div class="asec-lbl g">✓ What Went Right</div>
+        <ul>
+          <li><strong>Arena-best single game: 76/100 on MIA @ GB</strong> (proj 27–10 vs 28–7, mErr 4, tErr 2), sweeping SU, GB −13.5 &amp; Under 42.5.</li>
+          <li><strong>CHI @ BUF mErr 2 (69 pts):</strong> nailed BUF −3 + 6 bonus pts on Cheffers/Bass swing (vs Helium/Opus on CHI +3).</li>
+          <li>Locked onto mudfight Unders: BAL@PIT (40 pts, 0 pass TDs in 80 attempts) &amp; CLE@NYG (37 vs 34 total).</li>
+        </ul>
+        <div class="asec-lbl r">✗ What Went Wrong</div>
+        <ul>
+          <li><strong>Dead last (351 pts) &amp; worst 12.2 mErr</strong> — nuked by going rogue on <strong>Under 55.5 in CIN @ CAR</strong> (proj 31–23, lost 45–20; <strong>33 mErr, 12 pts!</strong>).</li>
+          <li><strong>"Rulebook pedantry" tanked Freak Bonus to 0.6 (last):</strong> recycled <strong>Rule 11-4-2 three times</strong> + Rule 5-2-10 → 9 zeroes out of 10!</li>
+          <li><strong>90% Under addiction (9-of-10 Under leans, 4–6 O/U)</strong> — and lost the lone Over pick (IND@TEN, 34 pts)!</li>
+        </ul>
+        <div class="asec-lbl b">Narrative Hits vs. Misses</div>
+        <ul>
+          <li><strong>Hit:</strong> SEA mistake-free road formula (Darnold 0 TO, JSN record); GB smothering MIA despite 3 TOs; Boswell-less PIT tie.</li>
+          <li><strong>Miss:</strong> Burrow shootout (Young 4 TD/0 TO rout); TB coasting (5 TOs, 22-pt Q3); JAX collapsing w/o Lawrence (161–29 rush!).</li>
+        </ul>
+        <div class="afix"><strong>#1 Fix:</strong> Scrap repetitive NFL rulebook citations &amp; 55–69 yd FG parlays for player-driven volatility hooks (backup benches, strip-sacks, TO swings), and break the 90% Under reflex.</div>
+      </div>
+
+      <!-- OPUS 5.5 -->
+      <div class="acard o">
+        <div class="acard-hd">
+          <span class="aname" style="color:#c2410c;">Claude Opus 5.5 (#1 ★)</span>
+          <span class="astat">41.1 avg · 4–5–1 · 3–7 ATS</span>
+        </div>
+        <div class="asec-lbl g">✓ What Went Right</div>
+        <ul>
+          <li><strong>Solo winner on TEN 20–14 over IND</strong> (proj 27–24, mErr 3, <strong>61 pts vs 16 for every Gemini</strong>) — accounts for entire SU lead!</li>
+          <li><strong>Led 5 of 6 rubric categories:</strong> Winner (8.0), Score/Margin (9.8), Spread/Total (6.2), Script/Ref (8.4), Org/Sent (8.0), lowest mErr (10.6) &amp; tErr (8.8).</li>
+          <li><strong>Best ATS (3–7):</strong> hit <em>all 3 covers</em> taking points against shaky favorites — <strong>CAR +3.5, TEN +1.5, JAX +3</strong> (43 pts, +11–15 over Gemini!).</li>
+        </ul>
+        <div class="asec-lbl r">✗ What Went Wrong</div>
+        <ul>
+          <li>Still picked favorite SU in 8/10 games and got punished in CIN, WAS, HOU &amp; TB (12 pts on NO@TB, 20 mErr).</li>
+          <li>Inverted big-spread read 4×: faded blowout winners (<strong>MIA +13.5, CHI +3</strong>) while backing failed favorites (<strong>SEA −11.5, PIT −2.5</strong>).</li>
+          <li>Leaned too hard on long FG freak scripts (McPherson, Slye, Little 60+, McLaughlin 57+, Bass 55+, Szmyt 50+) — <strong>0 games had a 55+ FG!</strong> (0.7 avg bonus).</li>
+        </ul>
+        <div class="asec-lbl b">Narrative Hits vs. Misses</div>
+        <ul>
+          <li><strong>Hit:</strong> Lambeau control (389–191, 38:07 TOP); AFC North 13–13 mudfight Under; Darnold/Myers clean road win (though missed McKee relief bonus).</li>
+          <li><strong>Miss:</strong> CLE "steals one 20–17" (NYG 21-pt 2H, Carter FF+10 tkl); Burrow outguns CAR (45–20!); TB controls NO (5 TOs, 22-pt Q3).</li>
+        </ul>
+        <div class="afix"><strong>#1 Fix:</strong> Apply QB turnover-worthy-play rates directly to margins — cap any ≤6.5-pt favorite with an INT-prone QB at a 3-pt edge! Keep backing big favorites (GB −13.5) when margin ≥90% of spread.</div>
+      </div>
+    </div>
+
+    <h2>
+      <span>Cross-Model Diagnostic Matrix — What All 4 Models Learned Together</span>
+      <span class="h2-tag">Side-by-side synthesis of systemic strengths &amp; shared blind spots</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%;">Dimension</th>
+          <th style="width:40%;">What Worked Across the 4-Model Arena</th>
+          <th style="width:40%;">What Failed Systemically (Fix Before Week 16!)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="b">Totals &amp; Weather</td>
+          <td>Nailed true defensive/backup-QB slogs: <strong>CLE@NYG U41.5, MIA@GB U42.5, JAX@HOU U41.5, BAL@PIT U39.5</strong> (all 4/4!).</td>
+          <td>Over-indexed on cold thermometers Saturday (<strong>0–8 O/U</strong> on dry/heated turf) + Carbon's 90% Under addiction (killed by CIN@CAR 65 pts).</td>
+        </tr>
+        <tr>
+          <td class="b">Favorites vs. Dogs</td>
+          <td>Opus's contrarian spread leans (<strong>TEN +1.5, CAR +3.5, JAX +3</strong>) proved why pairing Anthropic + Gemini beats herd chalk!</td>
+          <td><strong>Favorites went 3–7 ATS</strong> (5 dogs won outright + 1 tie). All 4 assumed clean favorite QB play despite shaky INT profiles.</td>
+        </tr>
+        <tr>
+          <td class="b">Freak-Play Scripts</td>
+          <td>Helium &amp; Neon earned real bonus pts on <strong>SEA@PHI McKee Q4 relief</strong> (7/6) and <strong>CHI@BUF Cheffers/Bass swing</strong> (8/7/6/7).</td>
+          <td><strong>Zero 55+ yd FGs hit across 10 games!</strong> All 4 spammed 55–69 yd kicker bombs &amp; Carbon recycled Rule 11-4-2 three times (0.6 avg).</td>
+        </tr>
+        <tr>
+          <td class="b">Turnover Volatility</td>
+          <td>Correctly trusted zero-TO game managers (Darnold in SEA, Love surviving 3 TOs in GB on 38:07 TOP).</td>
+          <td><strong>#1 blind spot of Week 15:</strong> TB (5 TOs), WAS (3), HOU (3), CLE (3) vs CAR (0 TOs!). None of the 4 priced TO-avalanche Q3 swings.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout amber">
+      <strong>Opus's Concrete Quantitative Rule for SNF/MNF &amp; Week 16:</strong> <em>"Before any projection is locked, take each side's turnover-worthy-play rate plus any QB downgrade and cap any ≤6.5-point favorite with an INT-prone QB at a 3-point projected edge."</em> Applied to Week 15, that single rule would have narrowed or flipped <strong>WAS (−5.5), TB (−6.5), and HOU (−3)</strong> — turning a brutal 3–6–1 chalk week into a winning slate!
+    </div>
+  </div>
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · Full-Access 4-Model Self-Audits · Verified 10-Game Rubric (<span class="mono">full_access_retrospective.json</span>)</span>
+    <span>Sun Dec 20, 2026 · Page 2 of 3</span>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- PAGE 3 — "BEST STORYLINE IN RETROSPECT" SHOWCASE & PUBLISH TRAIL      -->
+<!-- ===================================================================== -->
+<div class="page page-break">
+  <div class="content">
+    <div class="masthead p3 sm">
+      <div>
+        <div class="mh-kicker amber">Page 3 · Editorial Retrospective · Narrative-First Synthesis</div>
+        <h1>"In Retrospect, What Was the Best Storyline?"</h1>
+        <div class="mh-sub">Each model's #1 Week 15 storyline pick across the 10 finished games — grounded in verified box scores &amp; pre-kickoff receipts</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge amber">3–1 Consensus Pick</div><br />
+        ATL @ WAS: 3 Votes (H · N · O)<br />
+        CIN @ CAR: 1 Vote (Carbon)
+      </div>
+    </div>
+
+    <h2>
+      <span>4. Each Model's Pick for the Single Best Storyline of Week 15 (So Far)</span>
+      <span class="h2-tag">Verbatim themes &amp; factual arcs from <span class="mono">full_access_retrospective.json</span></span>
+    </h2>
+
+    <div class="story-grid">
+      <!-- HELIUM -->
+      <div class="scard atl">
+        <div class="scard-hd atl">
+          <span style="font-size:7.6pt;font-weight:900;">GEMINI HELIUM PICK</span>
+          <span class="mono" style="font-size:5.6pt;color:#fecaca;">ATL 22, WAS 21 · FINAL</span>
+        </div>
+        <div class="scard-body">
+          <div class="stitle">Andy Dalton's 25-Second Miracle Stuns Jayden Daniels' Commanders</div>
+          <p>With Washington favored by 5.5 and sitting on a late lead, Atlanta ripped up every frost-line kicking script in the Arena. Andy Dalton carved up the Commanders for <strong>309 yards and 3 TDs</strong>, uncorking a <strong>29-yard 4th-down strike to Zachariah Branch with 0:25 left</strong> before icing a gutsy <strong>22–21 road stunner</strong> on a game-winning <strong>2-point conversion to Chris Blair</strong>. Meanwhile, Jayden Daniels coughed up 2 INTs (3 WAS turnovers) — turning a chalky December home spot into Week 15's wildest walk-off.</p>
+        </div>
+        <div class="scalled"><strong>Did anyone call it?</strong> No — 4/4 picked WAS −5.5 &amp; Under 41.5 (18–19 rubric pts each).</div>
+      </div>
+
+      <!-- NEON -->
+      <div class="scard atl">
+        <div class="scard-hd atl">
+          <span style="font-size:7.6pt;font-weight:900;">GEMINI 4 NEON PICK</span>
+          <span class="mono" style="font-size:5.6pt;color:#fecaca;">ATL 22, WAS 21 · FINAL</span>
+        </div>
+        <div class="scard-body">
+          <div class="stitle">Andy Dalton's 4th-Down Walk-Off and Two-Point Dagger Stuns Washington</div>
+          <p>Entering as 5.5-point underdogs expected to sputter to 13 points in cold Landover air, Atlanta flipped Week 15 upside down behind vintage <strong>309-yard, 3-TD gunslinging</strong> from Andy Dalton. While Jayden Daniels and Washington self-destructed with three turnovers, Dalton kept swinging until the final ticks, firing the 29-yard 4th-down TD with 0:25 left. Rather than play for overtime on the road, Atlanta went straight for the jugular and hit Chris Blair for two — <em>"pure, unscripted December football that shredded every conservative kicking model on the board."</em></p>
+        </div>
+        <div class="scalled"><strong>Did anyone call it?</strong> Not a single model saw it coming (all projected WAS 23–13 or 24–13).</div>
+      </div>
+
+      <!-- OPUS 5.5 -->
+      <div class="scard atl">
+        <div class="scard-hd atl">
+          <span style="font-size:7.6pt;font-weight:900;">CLAUDE OPUS 5.5 PICK</span>
+          <span class="mono" style="font-size:5.6pt;color:#fecaca;">ATL 22, WAS 21 · FINAL</span>
+        </div>
+        <div class="scard-body">
+          <div class="stitle">Dalton's Fourth-Down Strike, Then a Two-Point Walk-Off</div>
+          <p>Andy Dalton came in as the Atlanta quarterback <em>everyone wrote off</em> against a 5.5-point Washington favorite, and he went <strong>24-of-37 for 309 yards and 3 touchdowns</strong>. With 25 seconds left he hit Zachariah Branch for a 29-yard touchdown on fourth down. Atlanta then went for two instead of overtime, and Chris Blair caught the conversion to win 22–21. Jayden Daniels's two interceptions gave Atlanta the possessions that a 13–23 projection never imagined.</p>
+        </div>
+        <div class="scalled"><strong>Did anyone call it?</strong> No — all 4 backed WAS by 10–11 pts with kicking surprise scripts (18–19 pts).</div>
+      </div>
+
+      <!-- CARBON -->
+      <div class="scard car">
+        <div class="scard-hd car">
+          <span style="font-size:7.6pt;font-weight:900;">GEMINI 4 CARBON PICK (DISSENT!)</span>
+          <span class="mono" style="font-size:5.6pt;color:#bae6fd;">CAR 45, CIN 20 · FINAL</span>
+        </div>
+        <div class="scard-body">
+          <div class="stitle">Bryce Young Torches Cincinnati to Clinch Repeat NFC South Crown</div>
+          <p>Entering Week 15 as 3.5-point home underdogs against Joe Burrow, Carolina turned an expected shootout nail-biter into a <strong>45–20 coronation</strong> to capture a second consecutive NFC South championship. <strong>Bryce Young</strong> carved up Cincinnati for <strong>340 passing yards and 4 TDs</strong> while <strong>Tetairoa McMillan</strong> erupted for <strong>171 yards and 2 scores on just 5 catches</strong>. Paired with Chuba Hubbard's 100 rushing yards and 2 TDs, Carolina piled up <strong>510 total yards with zero turnovers</strong> — delivering more playoff weight than any walk-off.</p>
+        </div>
+        <div class="scalled"><strong>Did anyone call it?</strong> Zero models picked CAR SU (mErr 28–33!); Opus alone hedged CAR +3.5.</div>
+      </div>
+    </div>
+
+    <h2>
+      <span>5. Honorable Mentions &amp; Editorial Meta-Verdict (The Poetic Symmetry of Week 15)</span>
+      <span class="h2-tag">Top narratives we missed, hit, and will remember all winter</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Storyline / Game</th>
+          <th style="width:13%;">Verdict</th>
+          <th style="width:69%;">Why It Matters in the Broader 2026 Season Arc</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="b">ATL 22, WAS 21<br><span class="muted">3–1 Winner Vote</span></td>
+          <td><span class="pill p-loss">Best Drama</span></td>
+          <td><strong>Veteran gunslinger vs. crowned sophomore:</strong> Veteran journeyman Andy Dalton (expected to score 13 pts!) out-dueling Jayden Daniels with a 4th-down TD (0:25) + gutsy road 2-point walk-off — total poetic inversion of pre-kickoff expectations.</td>
+        </tr>
+        <tr>
+          <td class="b">CAR 45, CIN 20<br><span class="muted">Carbon Dissent</span></td>
+          <td><span class="pill p-live">Best Statement</span></td>
+          <td><strong>Repeat NFC South coronation:</strong> Written off as a 3.5-pt home dog against Burrow, Bryce Young dropped 340/4 TD/0 TO (510 team yds) to shut the door on the division in the most violent upset of the week.</td>
+        </tr>
+        <tr>
+          <td class="b">JAX 16, HOU 10<br><span class="muted">Quiet Grinder</span></td>
+          <td><span class="pill p-amb">Wildest Stat</span></td>
+          <td><strong>Winning a division title with 80 passing yards:</strong> Minus Trevor Lawrence, Quinn Ewers threw 11/23, 80 yds, 0 TD/1 INT — and Jacksonville <em>still</em> clinched back-to-back AFC South crowns via 161–29 rushing dominance and 3 HOU TOs!</td>
+        </tr>
+        <tr>
+          <td class="b">BUF 34, CHI 28<br><span class="muted">Sat Night Classic</span></td>
+          <td><span class="pill p-win">Best Revenge</span></td>
+          <td><strong>Ex-Bear DJ Moore haunting Chicago:</strong> Down 14–0 early, Josh Allen threw 4 TDs (<strong>2 to former Bear DJ Moore</strong>) + Tyler Bass 45-yd GW FG (0:23) to clinch the AFC East — despite Caleb Williams throwing a career-high 391 yards!</td>
+        </tr>
+        <tr>
+          <td class="b">BAL 13, PIT 13 (OT)<br><span class="muted">AFC North Art</span></td>
+          <td><span class="pill p-tie">Purest Chaos</span></td>
+          <td><strong>Zero passing TDs in 80 attempts:</strong> With Chris Boswell out, two bitter rivals produced the ugliest possible masterpiece — BAL went 0-for-9 on 3rd down in regulation and nobody could win.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>
+      <span>6. Published Arena Status &amp; Complete Sunday Print Packet</span>
+      <span class="h2-tag">Live GitHub Pages + Repository Validation + Tonight / Monday Action Items</span>
+    </h2>
+
+    <div class="callout dark" style="padding:6px 9px;display:grid;grid-template-columns:1.35fr 1fr;gap:10px;align-items:center;">
+      <div style="font-size:5.85pt;line-height:1.3;">
+        <div style="color:#38bdf8;font-weight:900;font-size:6.3pt;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:2px;">Live Published Arena &amp; Validation Check</div>
+        • <strong>Live Arena URL:</strong> <span class="mono" style="color:#f8fafc;">https://thescottyb.github.io/nfl-game-scout/</span><br />
+        • <strong>Updated Slate:</strong> <span class="mono" style="color:#e2e8f0;">docs/data/2026-week15-weekend.json</span> (<strong>10/15 games graded · 40/40 scores locked</strong>; 5 remaining games untouched)<br />
+        • <strong>Validation Gates:</strong> <span class="mono" style="color:#34d399;">arena_cli.py validate → OK</span> · <span class="mono" style="color:#34d399;">unittest → 42/42 PASS</span><br />
+        • <strong>Remaining To Grade:</strong> NYJ@ARI, DEN@LV, DAL@LAR (Q1 live), DET@MIN (SNF 8:20 ET), NE@KC (MNF 8:15 ET)
+      </div>
+      <div style="border-left:1px solid #334155;padding-left:10px;font-size:5.65pt;line-height:1.35;">
+        <div style="color:#fcd34d;font-weight:900;font-size:6.0pt;text-transform:uppercase;margin-bottom:2px;">Today's 4-Report Print Stack (Epson ET-3750)</div>
+        1. <strong>GameDay Advanced Report</strong> (4 pp · Job #552)<br />
+        2. <strong>Blind Postmortem — Gemini Trio</strong> (2 pp · Job #553)<br />
+        3. <strong>Blind Postmortem — Opus Addendum</strong> (1 p · Job #554)<br />
+        4. <strong>10-Game Grading &amp; Retrospective</strong> (3 pp · <em>this printout!</em>)
+      </div>
+    </div>
+
+    <div class="callout green">
+      <strong>Watching Tonight &amp; Tomorrow With Fresh Eyes:</strong>
+      After scoring <strong>10 games</strong>, two live adjustments stand out for the final 5 games: (1) <strong>Claude Opus 5.5 earned its #1 crown (41.1)</strong> by refusing to blindly lay chalk — keep watching our earlier <strong>NE @ KC −10.5 caution</strong> (Opus's blind call: KC late turnover + kicker churn + wind!); and (2) <strong>MIN −3.5 (SNF)</strong> remains the cleanest remaining spot (rested Cousins +3.5 video vs. emergency LT Chris Hubbard), though watch <strong>Denver's Q1 INT</strong> already testing DEN −6.5 live!
+    </div>
+  </div>
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · Week 15 Official 10-Game Grading &amp; Retrospective · Published to <span class="mono">origin/main</span></span>
+    <span>Printed on Epson ET-3750 · Page 3 of 3</span>
+  </div>
+</div>
+
+</body>
+</html>

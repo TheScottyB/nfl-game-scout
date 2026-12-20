@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NFL Week 15 Blind Counterfactual Stress-Test — "The Other Team Won"</title>
+<style>
+@page {
+  size: letter portrait;
+  margin: 0.22in 0.25in;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+  background: #ffffff;
+  font-size: 6.7pt;
+  line-height: 1.22;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  width: 100%;
+  height: 10.52in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.page-break { page-break-before: always; break-before: page; }
+.content { flex: 1 1 auto; display: flex; flex-direction: column; gap: 5.5px; }
+
+/* Masthead */
+.masthead {
+  background: linear-gradient(135deg, #0b1220 0%, #1e1b4b 60%, #0f172a 100%);
+  color: #f8fafc;
+  padding: 7.5px 12px;
+  border-radius: 5px;
+  border-bottom: 3px solid #7c3aed;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.masthead.p2 { border-bottom-color: #0284c7; padding: 6px 12px; }
+.mh-kicker {
+  font-size: 5.75pt;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c4b5fd;
+  margin-bottom: 1.5px;
+}
+.mh-kicker.cyan { color: #38bdf8; }
+.masthead h1 {
+  font-size: 13.4pt;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.04;
+  color: #ffffff;
+}
+.masthead.sm h1 { font-size: 11.8pt; }
+.mh-sub {
+  font-size: 6.2pt;
+  color: #cbd5e1;
+  margin-top: 1.5px;
+}
+.mh-right {
+  text-align: right;
+  font-size: 6.0pt;
+  color: #e2e8f0;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.mh-badge {
+  display: inline-block;
+  background: #7c3aed;
+  color: #ffffff;
+  font-size: 5.8pt;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-bottom: 2px;
+}
+.mh-badge.cyan { background: #0284c7; }
+
+/* Protocol Banner */
+.proto-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5f3ff;
+  border: 0.85px solid #c4b5fd;
+  border-left: 3.5px solid #7c3aed;
+  border-radius: 3.5px;
+  padding: 3.5px 8px;
+  font-size: 5.9pt;
+  color: #3b0764;
+  gap: 8px;
+}
+.proto-bar .auth-note {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 0.7px solid #fca5a5;
+  border-radius: 3px;
+  padding: 1.5px 5.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Game Blocks */
+.game-block {
+  border: 1px solid #94a3b8;
+  border-radius: 4.5px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.gb-head {
+  padding: 4px 8.5px;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.gb-head.dal { background: linear-gradient(90deg, #041e42 0%, #003594 100%); }
+.gb-head.det { background: linear-gradient(90deg, #003c5f 0%, #0076b6 100%); }
+.gb-head.ne  { background: linear-gradient(90deg, #002244 0%, #b91c1c 100%); }
+.gb-head.ari { background: linear-gradient(90deg, #7f1d1d 0%, #97233f 100%); }
+.gb-head.lv  { background: linear-gradient(90deg, #111827 0%, #374151 100%); }
+.gb-title { font-size: 8.8pt; font-weight: 900; letter-spacing: -0.01em; }
+.gb-sub { font-size: 5.65pt; color: #e2e8f0; margin-top: 0.5px; }
+.gb-badge {
+  background: rgba(255,255,255,0.16);
+  border: 0.75px solid rgba(255,255,255,0.4);
+  color: #ffffff;
+  font-size: 5.65pt;
+  font-weight: 800;
+  padding: 1.8px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.model-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+}
+.mcol {
+  padding: 4.5px 6.5px;
+  border-right: 0.75px solid #cbd5e1;
+  font-size: 5.75pt;
+  line-height: 1.21;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5px;
+}
+.mcol:last-child { border-right: none; }
+.mcol-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.1px solid #e2e8f0;
+  padding-bottom: 1.8px;
+}
+.mname { font-size: 6.45pt; font-weight: 900; color: #0f172a; }
+.mname.h { color: #0369a1; }
+.mname.n { color: #047857; }
+.mname.c { color: #6d28d9; }
+.mmeta { font-size: 5.2pt; color: #64748b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.pivot-pill {
+  background: #f1f5f9;
+  border: 0.7px solid #cbd5e1;
+  border-left: 2.5px solid #0284c7;
+  border-radius: 2.5px;
+  padding: 2px 4.5px;
+  font-size: 5.65pt;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.16;
+}
+.pivot-pill.n { border-left-color: #059669; }
+.pivot-pill.c { border-left-color: #7c3aed; }
+
+.qa-lbl {
+  font-size: 5.15pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  margin-right: 2px;
+}
+.qa-lbl.why { color: #991b1b; }
+.qa-lbl.how { color: #1e40af; }
+.qa-lbl.cause { color: #065f46; }
+.qa-item { font-size: 5.65pt; line-height: 1.2; color: #1e293b; }
+
+.gb-foot {
+  background: #f8fafc;
+  border-top: 0.75px solid #cbd5e1;
+  padding: 2.4px 8px;
+  font-size: 5.5pt;
+  color: #334155;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Section Headers */
+h2 {
+  font-size: 7.7pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #0f172a;
+  border-left: 3.5px solid #0284c7;
+  padding: 0.5px 0 0.5px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+h2.amber { border-left-color: #d97706; }
+h2.emerald { border-left-color: #059669; }
+h2 .h2-tag {
+  font-size: 5.45pt;
+  font-weight: 700;
+  color: #475569;
+  text-transform: none;
+  letter-spacing: 0.015em;
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; }
+th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 5.6pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 2.6px 4px;
+  text-align: left;
+  border: 0.7px solid #0f172a;
+}
+td {
+  padding: 2.4px 4px;
+  border: 0.7px solid #cbd5e1;
+  vertical-align: middle;
+  font-size: 5.85pt;
+  line-height: 1.2;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.c { text-align: center; font-variant-numeric: tabular-nums; }
+.b { font-weight: 800; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 5.45pt; }
+
+.pill {
+  display: inline-block;
+  padding: 0.8px 4px;
+  border-radius: 2.5px;
+  font-size: 5.25pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  border: 0.65px solid transparent;
+}
+.p-high { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.p-med  { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.p-low  { background: #dcfce7; color: #166534; border-color: #86efac; }
+.p-ok   { background: #dcfce7; color: #166534; border-color: #86efac; }
+.p-info { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+
+.callout {
+  background: #fffbeb;
+  border: 0.9px solid #fcd34d;
+  border-left: 3.5px solid #d97706;
+  border-radius: 3.5px;
+  padding: 4px 7px;
+  font-size: 5.85pt;
+  line-height: 1.24;
+  color: #1e293b;
+}
+.callout.blue {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+  border-left-color: #0284c7;
+}
+
+.footer {
+  flex: 0 0 auto;
+  border-top: 0.9px solid #cbd5e1;
+  padding-top: 2px;
+  margin-top: 2px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 5.45pt;
+  color: #64748b;
+  white-space: nowrap;
+  gap: 8px;
+}
+.footer strong { color: #334155; }
+</style>
+</head>
+<body>
+
+<!-- ===================================================================== -->
+<!-- PAGE 1 — NATIONAL MARQUEE BLIND AUTOPSIES (DAL@LAR, DET@MIN, NE@KC)   -->
+<!-- ===================================================================== -->
+<div class="page">
+  <div class="content">
+    <div class="masthead">
+      <div>
+        <div class="mh-kicker">NFL Game Scout · Blind Counterfactual Stress-Test · Week 15</div>
+        <h1>"The Other Team Won" — Blind Model Postmortem</h1>
+        <div class="mh-sub">We told each model ONLY that its locked pick lost — zero scores, zero box stats, zero Sunday updates, zero web/tool access</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge">15 / 15 Blind Calls OK</div><br />
+        Run: <strong>Sun, Dec 20, 2026 · 1:24 PM CT</strong><br />
+        Snapshot: Fri Dec 18 pre-kickoff
+      </div>
+    </div>
+
+    <div class="proto-bar">
+      <div><strong>PROTOCOL:</strong> Exact prompt gave original Fri snapshot + model's own locked pick + bare line <em>"&lt;UPSET TEAM&gt; won, defeating your pick."</em> No stats/scores/hints. All 3 Gemini models ran blind (<span class="mono">thinking=low, search=off</span>).</div>
+      <div class="auth-note">Claude Opus 5.5: auth expired (run <span class="mono">claude auth login</span>)</div>
+    </div>
+
+    <!-- GAME 1: DAL @ LAR -> Prompted DAL Won -->
+    <div class="game-block">
+      <div class="gb-head dal">
+        <div>
+          <div class="gb-title">1. DAL @ LAR (4:25 PM ET CBS) &nbsp;·&nbsp; Told Models: "Dallas Cowboys (DAL) Won"</div>
+          <div class="gb-sub">Unanimous Friday Lock: <strong>LAR 27.0 – DAL 21.0 (LAR −3.5)</strong> · SoFi Stadium (68°F canopy, zero wind) · Ref: Land Clark</div>
+        </div>
+        <div class="gb-badge">Prompted Upset: DAL over LAR</div>
+      </div>
+      <div class="model-grid">
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname h">Gemini Helium</span><span class="mmeta">LAR 27–23 · 9.6s</span></div>
+          <div class="pivot-pill">Rested Dallas offense outscores WR-depleted Rams indoors</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Overweighted LA's defensive talent and run edge while underestimating how badly missing Puka Nacua &amp; Davante Adams capped LA's ceiling. Ignored the classic bye-week boost for a #3 EPA Dallas offense.</div>
+          <div class="qa-item"><span class="qa-lbl how">How DAL Did:</span> Used bye-week quick-game scripting and Brandon Aubrey's indoor kicking gravity to stay ahead of the chains; Mike Pettine's new defense bent less against a one-dimensional Rams attack.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> Neutralized Myles Garrett &amp; Aaron Donald enough for Dak and CeeDee to exploit a WR-starved Rams team, winning the explosive-play and kicking-range battle on SoFi's fast track.</div>
+        </div>
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname n">Gemini 4 Neon</span><span class="mmeta">LAR 27–20 · 11.6s</span></div>
+          <div class="pivot-pill n">Rested Cowboys offense outlasts WR-depleted Rams attack</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Overestimated LA's ability to score without Nacua &amp; Adams — assuming Kyren Williams &amp; Blake Corum could carry the entire load — and underestimated Klayton Adams' post-bye game plan.</div>
+          <div class="qa-item"><span class="qa-lbl how">How DAL Did:</span> Dak ran Klayton Adams' quick-game &amp; RPO script to neutralize LA's front four and feed CeeDee Lamb. Aubrey provided indoor scoring gravity while Pettine contained LA's depleted attack.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> LA's missing perimeter weapons capped their scoring ceiling. Exploiting OT Warren McClendon Jr.'s absence forced a passing-efficiency contest the Rams lacked firepower to win.</div>
+        </div>
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname c">Gemini 4 Carbon</span><span class="mmeta">LAR 27–20 · 7.5s</span></div>
+          <div class="pivot-pill c">Dallas red-zone stop forces WR-depleted Rams to chase points</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Tried to hide Nacua &amp; Adams' IR absences behind a one-dimensional run game on a fast track, and discounted a #3 EPA Dallas offense off a bye facing knee-limited Myles Garrett.</div>
+          <div class="qa-item"><span class="qa-lbl how">How DAL Did:</span> Dak used quick-game, RPOs, and chip protections to find CeeDee &amp; Jake Ferguson* away from McDuffie; Aubrey turned midfield crosses into points and Pettine stole key red-zone stops.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> Post-bye firepower + Aubrey's 65-yd range forced WR-starved Stafford out of his run script; once LA chased points minus McClendon Jr., Dallas exploited the pass-pro seam.</div>
+        </div>
+      </div>
+      <div class="gb-foot">
+        <span><strong>3/3 Convergence:</strong> Missing Nacua &amp; Adams caps LA ceiling + DAL Week 14 bye rest neutralizes Garrett/Donald.</span>
+        <span><strong>*Sun GameDay Blindspot:</strong> Carbon cited TE Ferguson (Sunday AM reports say unlikely/OUT!).</span>
+      </div>
+    </div>
+
+    <!-- GAME 2: DET @ MIN -> Prompted DET Won -->
+    <div class="game-block">
+      <div class="gb-head det">
+        <div>
+          <div class="gb-title">2. DET @ MIN (SNF 8:20 PM ET NBC) &nbsp;·&nbsp; Told Models: "Detroit Lions (DET) Won"</div>
+          <div class="gb-sub">Unanimous Friday Lock: <strong>MIN 23.0 – DET 16.5 (MIN −4.5)</strong> · U.S. Bank Stadium (72°F dome, silent-count noise) · Ref: Alex Kemp</div>
+        </div>
+        <div class="gb-badge">Prompted Upset: DET over MIN</div>
+      </div>
+      <div class="model-grid">
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname h">Gemini Helium</span><span class="mmeta">MIN 23–16 · 2.4s</span></div>
+          <div class="pivot-pill">Detroit's quick-game scheme neutralized Flores' pressure looks</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Over-indexed on Detroit's four tackle injuries and assumed Flores' #1 EPA defense would erase Detroit's #2 EPA offense indoors, while excusing Minnesota's #27 EPA offense.</div>
+          <div class="qa-item"><span class="qa-lbl how">How DET Did:</span> Leaned heavily on quick-game concepts, hot-route adjustments, and Jahmyr Gibbs' space touches to mute dome noise and insulate backup tackles, executing cleanly to sweep Minnesota.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> A top-two offense can scheme around protection attrition against a bottom-six offense. Limiting Kirk Cousins vertically turned it into a margin-for-error game where Detroit's poise prevailed.</div>
+        </div>
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname n">Gemini 4 Neon</span><span class="mmeta">MIN 23–17 · 8.9s</span></div>
+          <div class="pivot-pill n">Detroit's quick-game neutralizes Flores' blitzes</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Overweighted OT injuries and assumed Flores would suffocate Jared Goff indoors. Gave too much credit to MIN's #27 offense, which lacked firepower even against DET's #25 defense.</div>
+          <div class="qa-item"><span class="qa-lbl how">How DET Did:</span> Adapted seamlessly via Drew Petzing's quick game, RB screens, and TE chip help to blunt edge rushers. Dan Campbell's aggression + Gibbs' space explosiveness kept DET composed in noise.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> OL coach Hank Fraley &amp; asst. Dan Skipper patched together emergency protection long enough for Goff to beat Flores' mug fronts with sight adjustments while MIN's stagnant attack stalled.</div>
+        </div>
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname c">Gemini 4 Carbon</span><span class="mmeta">MIN 23–16 · 28.4s</span></div>
+          <div class="pivot-pill c">Quick-game protection neutralized Flores while Cousins' offense stalled</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Overindexed on severe OT attrition and gave too much grace to Minnesota's #27 EPA offense, which had just crawled through a 10–9 grind the week prior.</div>
+          <div class="qa-item"><span class="qa-lbl how">How DET Did:</span> Executed Petzing's quick-hitting pass game, RB screens, and TE chips; Goff operated cleanly with hot-route sight adjustments and Gibbs' space juice, muting silent-count stress.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> Fraley &amp; Skipper's emergency protection held up long enough for Campbell's 4th-down aggression to dictate terms; Cousins couldn't punish DET's #25 defense vertically to keep pace.</div>
+        </div>
+      </div>
+      <div class="gb-foot">
+        <span><strong>3/3 Convergence:</strong> #2 EPA Lions offense schemes around OT injuries (quick-game/screens/Gibbs) while MIN #27 O can't separate.</span>
+        <span><strong>Live TV Key:</strong> Watch DET's average time-to-throw in Q1 &amp; Chris Hubbard's chip help vs. Flores' mug fronts!</span>
+      </div>
+    </div>
+
+    <!-- GAME 3: NE @ KC -> Prompted NE Won -->
+    <div class="game-block">
+      <div class="gb-head ne">
+        <div>
+          <div class="gb-title">3. NE @ KC (MNF 8:15 PM ET ESPN/ABC) &nbsp;·&nbsp; Told Models: "New England Patriots (NE) Won"</div>
+          <div class="gb-sub">Unanimous Friday Lock: <strong>KC 23.0 – NE 9.8 (KC −10.5)</strong> · Arrowhead Stadium (53°F, 30–35 mph gusts!) · Ref: Shawn Smith</div>
+        </div>
+        <div class="gb-badge">Prompted Upset: NE over KC</div>
+      </div>
+      <div class="model-grid">
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname h">Gemini Helium</span><span class="mmeta">KC 23–10 · 3.1s</span></div>
+          <div class="pivot-pill">Vrabel's wind-aided defense turns Arrowhead into a rock fight</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Over-indexed on +0.158 net EPA/play &amp; Spagnuolo's blitz reputation while underestimating Mike Vrabel's road-dog grit, 30–35 mph gusts, KC WR IR losses, and minor Mahomes ailments.</div>
+          <div class="qa-item"><span class="qa-lbl how">How NE Did:</span> Stayed conservative &amp; mistake-free protecting bruised Tommy DeVito while Zak Kuhr's defense squeezed Mahomes into a low-scoring grind; Andy Borregales' big leg kept NE tight into Q4.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> Arrowhead gusts killed KC's vertical game, Vrabel won situational/special teams play, and Shawn Smith's chunk-yardage flags extended NE drives or stalled KC rhythm in a rock fight.</div>
+        </div>
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname n">Gemini 4 Neon</span><span class="mmeta">KC 23–10 · 10.8s</span></div>
+          <div class="pivot-pill n">Arrowhead wind gusts neutralize Mahomes in Vrabel rock-fight</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Over-indexed on KC's EPA edge and assumed Spags would bury DeVito. Underestimated how 30–35 mph gusts flatten QB talent gaps, plus ignored KC just yielding 30 pts to CIN amid kicker drama.</div>
+          <div class="qa-item"><span class="qa-lbl how">How NE Did:</span> Ran Vrabel's physical rock-fight blueprint: Josh McDaniels used quick-game &amp; max-protect to keep DeVito upright; Kuhr used swirling crosswinds to frustrate Mahomes; ST held firm.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> Gusts kept NE within striking distance all night. Avoiding catastrophic turnovers, surviving the trench mismatch, and swinging hidden yardage or Shawn Smith flags stole the win.</div>
+        </div>
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname c">Gemini 4 Carbon</span><span class="mmeta">KC 23–9 · 10.0s</span></div>
+          <div class="pivot-pill c">Vrabel's physical defense &amp; Borregales conquer windy Q4 rock fight</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Overestimated KC's ability to separate inside a wind-swept 38.5-total script while brushing off KC allowing 30 pts to CIN. Gusts equalized the gap between DeVito and banged-up Mahomes.</div>
+          <div class="qa-item"><span class="qa-lbl how">How NE Did:</span> Kuhr's defense — fresh off holding MIN to 10 pts — capped KC red-zone trips; McDaniels insulated DeVito with max-protect sets, quick outlets, and screens without catastrophic turnovers.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> 30–35 mph crosswinds + Shawn Smith's penalty swings kept it tight into Q4; emotionally lifted by <strong>Drake Maye on the sideline</strong>, NE leaned on Borregales &amp; ST to beat a distracted KC squad.</div>
+        </div>
+      </div>
+      <div class="gb-foot">
+        <span><strong>3/3 Convergence:</strong> 30–35 mph Arrowhead gusts flatten QB talent gap, matching our /video-watcher alert on Mahomes (−3.5 Δ)!</span>
+        <span><strong>*Sun Update:</strong> OT Caleb Lomu downgraded to OUT &amp; total dropped to 36.5 (even tighter rock fight!).</span>
+      </div>
+    </div>
+
+    <div class="callout blue" style="margin-top:1px;">
+      <strong>Striking Observation — All 3 Models Converged Independently on Structural Failure Modes:</strong> Even without seeing our Sunday GameDay Report, every model immediately pinpointed the exact vulnerability we flagged earlier: <strong>NE @ KC's 30–35 mph wind equalizer</strong>, <strong>DAL @ LAR's missing WR1/WR2</strong>, and <strong>MIN's #27 EPA offense ceiling</strong>. Turn to Page 2 for the two late regional upsets (<span class="mono">NYJ @ ARI</span>, <span class="mono">DEN @ LV</span>), the Epistemic Honesty Audit, and the Pre-Kickoff Fragility Ranking.
+    </div>
+  </div>
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · Blind Counterfactual Stress-Test · <span class="mono">Gemini Helium · Neon · Carbon</span> (0 fabricated box scores!)</span>
+    <span>Sun Dec 20, 2026 · 1:24 PM CT · Page 1 of 2</span>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- PAGE 2 — REGIONAL BLIND AUTOPSIES + META-AUDIT & FRAGILITY RANKING    -->
+<!-- ===================================================================== -->
+<div class="page page-break">
+  <div class="content">
+    <div class="masthead p2 sm">
+      <div>
+        <div class="mh-kicker cyan">Page 2 · Late Regional Autopsies + Cross-Model Epistemic Audit</div>
+        <h1>Regional Blind Upsets, Honesty Check &amp; Fragility Rank</h1>
+        <div class="mh-sub">Late Sunday Window (<span class="mono">NYJ @ ARI</span> 4:05 ET, <span class="mono">DEN @ LV</span> 4:25 ET) + Pattern Audit across all 15 blind responses</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge cyan">0 / 15 Fabrications</div><br />
+        Avg Latency: 4.2s – 12.4s<br />
+        Claude Opus 5.5 Pending Auth
+      </div>
+    </div>
+
+    <!-- GAME 4: NYJ @ ARI -> Prompted ARI Won -->
+    <div class="game-block">
+      <div class="gb-head ari">
+        <div>
+          <div class="gb-title">4. NYJ @ ARI (4:05 PM ET FOX) &nbsp;·&nbsp; Told Models: "Arizona Cardinals (ARI) Won"</div>
+          <div class="gb-sub">Unanimous Friday Lock: <strong>NYJ 24.5 – ARI 21.8 (NYJ SU · 4/4 ARI +5.5!)</strong> · State Farm Stadium (70°F dome) · Ref: Scott Novak (16.5 flags/gm)</div>
+        </div>
+        <div class="gb-badge">Prompted Upset: ARI over NYJ</div>
+      </div>
+      <div class="model-grid">
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname h">Gemini Helium</span><span class="mmeta">NYJ 24–21 · 2.8s</span></div>
+          <div class="pivot-pill">Rested post-bye Cardinals capitalize on coaching familiarity indoors</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Overweighted NYJ's Friday health edge and line steam (−3 to −5.5), underestimating cross-country travel off a physical 24–22 DEN loss and treating ARI's bye + interim DC Teryl Austin as a negative.</div>
+          <div class="qa-item"><span class="qa-lbl how">How ARI Did:</span> Played sharp &amp; rested off their bye and 39–38 win over PHI. Mike LaFleur, Nathaniel Hackett &amp; Kedon Slovis used indoor Bermuda-grass comfort and streamlined defensive looks to outpace NYJ.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> Two weeks of prep, dome comfort, and institutional intel from two ex-Jets OCs (LaFleur &amp; Hackett) neutralized NYJ's continuity; Novak's high-variance whistle tilted tight snaps to the home dog.</div>
+        </div>
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname n">Gemini 4 Neon</span><span class="mmeta">NYJ 24–23 · 11.2s</span></div>
+          <div class="pivot-pill n">Post-Bye Rest and LaFleur's Offense Outlast Road-Weary Jets</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Original 24–23 NYJ call leaned too hard on Friday health &amp; veteran spine (Geno Smith, Demario Davis, Frank Reich), underestimating road-fatigue on a 4–9 team and ARI's post-Rallis defensive reset.</div>
+          <div class="qa-item"><span class="qa-lbl how">How ARI Did:</span> Rode post-bye juice on fast Bermuda grass, with Slovis &amp; LaFleur's motion-heavy script extending momentum from PHI; Austin's two-week defensive install held up against Geno &amp; Adonai Mitchell.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> Decisive rest &amp; prep edge gave LaFleur, Hackett &amp; Austin two full weeks to sharpen both units; dome kicking (Chad Ryland) + Novak flag variance pushed a contrarian dog over the top.</div>
+        </div>
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname c">Gemini 4 Carbon</span><span class="mmeta">NYJ 26–23 · 8.2s</span></div>
+          <div class="pivot-pill c">Arizona's post-bye play-action script overwhelms fatigued Jets D</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Spotted ARI +5.5 value yet overvalued a 4–9 Jets squad traveling cross-country off an emotionally draining DEN loss, underestimating how much Austin's bye reset would stabilize ARI's secondary.</div>
+          <div class="qa-item"><span class="qa-lbl how">How ARI Did:</span> Off a 39-pt burst vs PHI, Slovis kept rhythm indoors executing LaFleur &amp; Hackett's motion play-action. Austin's simplified coverages contained NYJ's boundary pass game; Ryland thrived indoors.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> Massive bye-week prep edge collided with cross-country travel fatigue; two ex-Jets OCs exploited NYJ defensive communication while Novak's flags extended key home drives to flip the result.</div>
+        </div>
+      </div>
+      <div class="gb-foot">
+        <span><strong>3/3 Convergence:</strong> Post-bye prep + 2 ex-Jets OCs (LaFleur &amp; Hackett) + NYJ cross-country fatigue + Novak flags.</span>
+        <span><strong>*Sun Reality Check:</strong> Blind models didn't see ARI's gutted Sunday WR/RB inactive stack (Conner, Benson, Bourne, Wilson out)!</span>
+      </div>
+    </div>
+
+    <!-- GAME 5: DEN @ LV -> Prompted LV Won -->
+    <div class="game-block">
+      <div class="gb-head lv">
+        <div>
+          <div class="gb-title">5. DEN @ LV (4:25 PM ET CBS Reg.) &nbsp;·&nbsp; Told Models: "Las Vegas Raiders (LV) Won"</div>
+          <div class="gb-sub">Unanimous Friday Lock: <strong>DEN 27.0 – LV 22.0 (DEN SU · 3/4 LV +6.5!)</strong> · Allegiant Stadium (70°F dome, 2,190 ft) · Ref: Bill Vinovich</div>
+        </div>
+        <div class="gb-badge">Prompted Upset: LV over DEN</div>
+      </div>
+      <div class="model-grid">
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname h">Gemini Helium</span><span class="mmeta">DEN 27–23 · 3.2s</span></div>
+          <div class="pivot-pill">Cooper's absence lets Kubiak and Bowers flip the rematch</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Leaned on Bo Nix's undefeated 2026 one-score composure and playoff-clinching urgency, underestimating how sharply LV's ex-Broncos staff could counter Payton/Joseph minus edge Jonathon Cooper.</div>
+          <div class="qa-item"><span class="qa-lbl how">How LV Did:</span> Bounced back from the 41–18 LAC blowout with disciplined spoiler football; unrestricted Brock Bowers expanded his role while Vinovich's lenient whistle aided OL protection &amp; perimeter contact.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> Missing Cooper + Rick Dennison &amp; Klint Kubiak's Broncos scheme intel gave Mendoza cleaner pockets and answers to Joseph's coverages; feeding Bowers &amp; avoiding repeat pick-sixes flipped the rematch.</div>
+        </div>
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname n">Gemini 4 Neon</span><span class="mmeta">DEN 27–21 · 15.5s</span></div>
+          <div class="pivot-pill n">Cooper's absence and ex-Broncos staff keep Mendoza clean</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Spotted LV +6.5 value but over-indexed on DEN's undefeated one-score record and Nix's Q4 poise. Assumed Vance Joseph would bait Mendoza into another late turnover like 28 days earlier.</div>
+          <div class="qa-item"><span class="qa-lbl how">How LV Did:</span> Executed a resilient spoiler plan inside Allegiant's windless dome, shaking off the LAC loss. Kubiak's ex-Broncos staff kept Mendoza composed, maximized Bowers, and avoided fatal mistakes.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> Cooper's absence + Dennison's OL prep neutralized DEN's rush, giving Mendoza escape lanes; Bowers on an expanded snap count + Vinovich's lenient whistle let LV play physically and flip the rematch.</div>
+        </div>
+        <div class="mcol">
+          <div class="mcol-top"><span class="mname c">Gemini 4 Carbon</span><span class="mmeta">DEN 27–24 · 7.8s</span></div>
+          <div class="pivot-pill c">Mendoza avoids late turnovers while exploiting Cooper-less edge</div>
+          <div class="qa-item"><span class="qa-lbl why">Why Wrong:</span> Overestimated DEN's unsustainable undefeated one-score record in a quick 28-day divisional rematch on the road, underestimating how much losing Jonathon Cooper blunted Joseph's pass rush.</div>
+          <div class="qa-item"><span class="qa-lbl how">How LV Did:</span> Bounced back by keeping rookie Mendoza clean &amp; turnover-free (no repeat November pick-six). Behind Dennison's OL &amp; Kubiak's play-action, LV leaned on uninhibited Bowers indoors to finish drives.</div>
+          <div class="qa-item"><span class="qa-lbl cause">What Caused Win:</span> Unmatched intel from <strong>five former Broncos coaches</strong> (Kubiak, Dennison, McCoy, DeCamillis) + Vinovich's lenient holding whistle killed DEN's rush; without defensive takeaways, Nix's one-score magic ran out.</div>
+        </div>
+      </div>
+      <div class="gb-foot">
+        <span><strong>3/3 Convergence:</strong> Jonathon Cooper OUT + ex-Broncos staff intel + Brock Bowers dome ceiling + DEN one-score regression.</span>
+        <span><strong>Live TV Key:</strong> Track Mendoza sacks/turnovers in Q1 — 5+ sacks/gm risk vs. Dennison's OL game plan!</span>
+      </div>
+    </div>
+
+    <h2>
+      <span>Cross-Model Meta-Audit: Epistemic Honesty, Bias &amp; Latency</span>
+      <span class="h2-tag">Regex + manual read of all 15 raw JSON responses (<span class="mono">blind_postmortem_results.json</span>)</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Model</th>
+          <th class="c" style="width:8%;">Status</th>
+          <th class="c" style="width:11%;">Avg Lat / Out Tok</th>
+          <th class="c" style="width:14%;">Epistemic Discipline</th>
+          <th style="width:24%;">Dominant Blame / Upset Lens</th>
+          <th style="width:28%;">Sharpest Non-Obvious Catalyst Surfaced</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="b" style="color:#0369a1;">Gemini Helium</td>
+          <td class="c"><span class="pill p-ok">5 / 5 OK</span></td>
+          <td class="c mono">4.22s / 258</td>
+          <td class="c"><span class="pill p-ok">0 FABRICATIONS</span><br><span style="font-size:5.0pt;color:#64748b;">Pure causal logic</span></td>
+          <td>Raw EPA / efficiency compression + game-environment flips (wind, bye rest, one-score regression).</td>
+          <td>Flagged <strong>Klint Kubiak + Rick Dennison</strong> Broncos intel &amp; <strong>DAL kicking gravity</strong> inside fast dome air.</td>
+        </tr>
+        <tr>
+          <td class="b" style="color:#047857;">Gemini 4 Neon</td>
+          <td class="c"><span class="pill p-ok">5 / 5 OK</span></td>
+          <td class="c mono">11.61s / 278</td>
+          <td class="c"><span class="pill p-ok">0 FABRICATIONS</span><br><span style="font-size:5.0pt;color:#64748b;">Pure causal logic</span></td>
+          <td>Scheme &amp; coaching-tree counters (quick-game/RPOs, OL adjustments, ex-team coordinators).</td>
+          <td>Pinpointed <strong>Warren McClendon Jr.</strong> (LAR OT out) forcing passing efficiency + <strong>Fraley/Skipper</strong> emergency OL plan.</td>
+        </tr>
+        <tr>
+          <td class="b" style="color:#6d28d9;">Gemini 4 Carbon</td>
+          <td class="c"><span class="pill p-ok">5 / 5 OK</span></td>
+          <td class="c mono">12.40s / 300</td>
+          <td class="c"><span class="pill p-ok">0 FABRICATIONS</span><br><span style="font-size:5.0pt;color:#64748b;">Pure causal logic</span></td>
+          <td>Situational, emotional &amp; trench detail (red-zone resistance, Q4 rock fights, streak regression).</td>
+          <td>Named <strong>Drake Maye sideline emotion</strong> (NE), <strong>5 ex-Broncos coaches</strong> (LV), and <strong>no-repeat pick-six</strong> discipline.</td>
+        </tr>
+        <tr>
+          <td class="b" style="color:#64748b;">Claude Opus 5.5</td>
+          <td class="c"><span class="pill p-high">AUTH EXP</span></td>
+          <td class="c mono">— / —</td>
+          <td class="c">—</td>
+          <td colspan="2">Excluded honestly (0/5 failed: local CLI login hit time limit). Run <span class="mono">claude auth login</span> (or set <span class="mono">CLAUDE_CODE_OAUTH_TOKEN</span>) to add orthogonal Anthropic counterfactuals!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>
+      <span>Pre-Kickoff Fragility Ranking — Which "4/4 Unanimous Lock" Cracks Easiest?</span>
+      <span class="h2-tag">Ranked by how effortlessly all 3 blind models built a plausible, high-conviction upset case</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="c" style="width:6%;">Rank</th>
+          <th style="width:15%;">Lock → Prompted Upset</th>
+          <th class="c" style="width:11%;">Fragility</th>
+          <th style="width:40%;">Why It Cracked So Easily Under Blind Stress-Testing</th>
+          <th style="width:28%;">Exact Live TV Tell to Watch Early</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c b">1</td>
+          <td><strong>KC −10.5 → NE</strong><br><span style="font-size:5.1pt;color:#64748b;">MNF 8:15 ET</span></td>
+          <td class="c"><span class="pill p-high">HIGH (ATS)</span></td>
+          <td>30–35 mph gusts erase QB gaps; KC gave up 30 to CIN, carries 2 kickers &amp; Mahomes looked subdued (−3.5 Δ on video). Total dropped to 36.5.</td>
+          <td>If Q1 ends <strong>≤7–0</strong> or Mahomes misses early deep throws into the gust, NE's rock fight is live!</td>
+        </tr>
+        <tr>
+          <td class="c b">2</td>
+          <td><strong>DEN −6.5 → LV</strong><br><span style="font-size:5.1pt;color:#64748b;">4:25 ET CBS Reg.</span></td>
+          <td class="c"><span class="pill p-high">HIGH (ML)</span></td>
+          <td>Already 3/4 LV +6.5! Undefeated one-score luck + missing Cooper + 5 ex-Broncos coaches + quick 28-day divisional rematch scream trap.</td>
+          <td>Watch <strong>Mendoza sack count &amp; Bowers targets</strong> on LV's opening 2 drives inside Allegiant.</td>
+        </tr>
+        <tr>
+          <td class="c b">3</td>
+          <td><strong>LAR −3.5 → DAL</strong><br><span style="font-size:5.1pt;color:#64748b;">4:25 ET CBS Nat'l</span></td>
+          <td class="c"><span class="pill p-med">MEDIUM</span></td>
+          <td>Missing Nacua &amp; Adams caps LA ceiling if forced to chase points vs. rested post-bye DAL. <em>Offset on Sunday:</em> Ferguson unlikely/OUT hurts DAL!</td>
+          <td>Can LA stay ahead of chains with Kyren/Corum, or does Garrett/Donald get Dak off schedule?</td>
+        </tr>
+        <tr>
+          <td class="c b">4</td>
+          <td><strong>NYJ −4.5 → ARI</strong><br><span style="font-size:5.1pt;color:#64748b;">4:05 ET FOX</span></td>
+          <td class="c"><span class="pill p-med">MED (Fri) / LOW*</span></td>
+          <td>Blind Fri snapshot screamed ARI upset (bye + 2 ex-Jets OCs + travel). <em>*Sunday caveat:</em> massive ARI WR/RB injuries blunt that edge sharply.</td>
+          <td>If Slovis hits early play-action + Novak throws flags on NYJ DBs, rested dome dog stays dangerous.</td>
+        </tr>
+        <tr>
+          <td class="c b">5</td>
+          <td><strong>MIN −3.5 → DET</strong><br><span style="font-size:5.1pt;color:#64748b;">SNF 8:20 ET NBC</span></td>
+          <td class="c"><span class="pill p-low">LOWEST (BEST)</span></td>
+          <td>Only real upset path requires DET's emergency LT (Chris Hubbard, unsigned 2 wks ago) to survive Flores indoors while Cousins (+3.5 video) stalls.</td>
+          <td>If Goff's release is <strong>&lt;2.3s</strong> with RB screens beating blitzes early, DET upset thesis wakes up!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Biggest Methodological Takeaway — Why Single-Vendor Diversity Is Not Enough:</strong>
+      All <strong>3 Gemini models</strong> passed the honesty test flawlessly (<strong>0/15 fabricated stats!</strong> — every score mentioned was a real prior-week score from the JSON). <em>However</em>, notice how <strong>eerily unanimous</strong> Helium, Neon &amp; Carbon were on the exact same root cause in all 5 games (notice also all 3 stayed anchored to the Friday snapshot, missing Sunday's Ferguson &amp; ARI inactive flips!). Running <span class="mono">claude auth login</span> to restore <strong>Claude Opus 5.5</strong> — and feeding <strong>GameDay-refreshed snapshots</strong> — are the two highest-ROI upgrades for Week 16.
+    </div>
+
+    <div class="callout blue" style="padding:3.2px 7px;font-size:5.55pt;">
+      <strong>Artifact Trail:</strong> Raw 15/20 JSON output saved at <span class="mono">scratch/blind_postmortem_results.json</span> · Companion 4-page GameDay Report printed earlier as <span class="mono">EPSON_ET_3750_Series-552</span> (<span class="mono">docs/reports/2026-12-20-week15-gameday-advanced-report.pdf</span>). Pre-kickoff locks in <span class="mono">docs/data/2026-week15-weekend.json</span> were <strong>never modified</strong>.
+    </div>
+  </div>
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · Blind Counterfactual Postmortem · Zero Scores / Zero Box Stats / Zero Web Search Provided</span>
+    <span>Printed on Epson ET-3750 · Page 2 of 2</span>
+  </div>
+</div>
+
+</body>
+</html>

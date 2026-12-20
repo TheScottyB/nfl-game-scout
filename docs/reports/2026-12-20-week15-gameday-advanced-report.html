@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NFL Week 15 GameDay Advanced Report — Dec 20, 2026</title>
+<style>
+@page {
+  size: letter portrait;
+  margin: 0.20in 0.24in;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+  background: #ffffff;
+  font-size: 6.9pt;
+  line-height: 1.21;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  width: 100%;
+  height: 10.56in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+.page-break { page-break-before: always; break-before: page; }
+.content { flex: 1 1 auto; display: flex; flex-direction: column; gap: 4.5px; }
+
+/* Masthead */
+.masthead {
+  background: linear-gradient(135deg, #0b1220 0%, #0f172a 62%, #1e293b 100%);
+  color: #f8fafc;
+  padding: 6.5px 11px;
+  border-radius: 5px;
+  border-bottom: 3px solid #0284c7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.masthead.p2 { border-bottom-color: #059669; padding: 5.5px 11px; }
+.masthead.p3 { border-bottom-color: #7c3aed; padding: 5.5px 11px; }
+.masthead.p4 { border-bottom-color: #d97706; padding: 5.5px 11px; }
+.mh-kicker {
+  font-size: 5.8pt;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 1.5px;
+}
+.mh-kicker.emerald { color: #34d399; }
+.mh-kicker.violet { color: #c4b5fd; }
+.mh-kicker.amber { color: #fcd34d; }
+.masthead h1 {
+  font-size: 13.8pt;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.03;
+  color: #ffffff;
+}
+.masthead.sm h1 { font-size: 11.8pt; }
+.mh-sub {
+  font-size: 6.35pt;
+  color: #cbd5e1;
+  margin-top: 1.5px;
+  font-weight: 500;
+}
+.mh-right {
+  text-align: right;
+  font-size: 6.45pt;
+  color: #e2e8f0;
+  line-height: 1.38;
+  white-space: nowrap;
+}
+.mh-badge {
+  display: inline-block;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 6.1pt;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2.5px 7px;
+  border-radius: 3px;
+  margin-bottom: 3px;
+}
+.mh-badge.emerald { background: #059669; }
+.mh-badge.violet { background: #7c3aed; }
+.mh-badge.amber { background: #d97706; }
+
+/* Provenance Strip */
+.prov-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f1f5f9;
+  border: 0.8px solid #cbd5e1;
+  border-radius: 3.5px;
+  padding: 3px 8px;
+  font-size: 6.15pt;
+  color: #334155;
+}
+.prov-bar strong { color: #0f172a; }
+.dot-live {
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: #dc2626;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* KPI Row */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+.kpi {
+  border: 0.9px solid #cbd5e1;
+  border-top: 3px solid #0284c7;
+  border-radius: 4px;
+  padding: 3.5px 5.5px;
+  background: #f8fafc;
+}
+.kpi.green { border-top-color: #059669; }
+.kpi.amber { border-top-color: #d97706; }
+.kpi.crimson { border-top-color: #dc2626; }
+.kpi.violet { border-top-color: #7c3aed; }
+.kpi.slate { border-top-color: #0f172a; }
+.kpi-lbl {
+  font-size: 5.45pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+.kpi-val {
+  font-size: 10.6pt;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.1;
+  margin-top: 0.5px;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-sub {
+  font-size: 5.55pt;
+  color: #64748b;
+  margin-top: 0.5px;
+  line-height: 1.15;
+}
+
+/* Section Headers */
+h2 {
+  font-size: 7.65pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  border-left: 3.5px solid #0284c7;
+  padding: 0.5px 0 0.5px 5.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5px;
+  gap: 8px;
+}
+h2.emerald { border-left-color: #059669; }
+h2.violet { border-left-color: #7c3aed; }
+h2.amber { border-left-color: #d97706; }
+h2.crimson { border-left-color: #dc2626; }
+h2 .h2-tag {
+  font-size: 5.55pt;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.015em;
+  text-transform: none;
+  text-align: right;
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; }
+th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 5.65pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  padding: 2.4px 3.5px;
+  text-align: left;
+  border: 0.7px solid #0f172a;
+}
+td {
+  padding: 1.9px 3.4px;
+  border: 0.7px solid #cbd5e1;
+  vertical-align: middle;
+  font-size: 6.05pt;
+  line-height: 1.16;
+}
+.nw { white-space: nowrap; }
+tr:nth-child(even) td { background: #f8fafc; }
+.c { text-align: center; font-variant-numeric: tabular-nums; }
+.r { text-align: right; font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 5.95pt; }
+.b { font-weight: 800; }
+.muted { color: #64748b; }
+
+/* Pills & Badges */
+.pill {
+  display: inline-block;
+  padding: 1px 4.2px;
+  border-radius: 3px;
+  font-size: 5.6pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  border: 0.7px solid transparent;
+}
+.p-win, .p-lock { background: #dcfce7; color: #166534; border-color: #86efac; }
+.p-loss, .p-risk { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.p-lean, .p-watch { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.p-info, .p-live { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.p-violet { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+.p-slate { background: #e2e8f0; color: #1e293b; border-color: #cbd5e1; }
+
+/* Micro Model Dots */
+.mdots { display: inline-flex; gap: 2px; align-items: center; }
+.md {
+  display: inline-block;
+  width: 12px; height: 12px;
+  line-height: 11px;
+  text-align: center;
+  border-radius: 2.5px;
+  font-size: 5.3pt;
+  font-weight: 900;
+  border: 0.6px solid #cbd5e1;
+}
+.md-g { background: #dcfce7; color: #166534; border-color: #4ade80; }
+.md-r { background: #fee2e2; color: #991b1b; border-color: #f87171; }
+.md-a { background: #fef3c7; color: #92400e; border-color: #fbbf24; }
+.md-b { background: #dbeafe; color: #1e40af; border-color: #60a5fa; }
+
+/* Cards */
+.card {
+  border: 0.9px solid #cbd5e1;
+  border-radius: 4.5px;
+  padding: 5.5px 7.5px;
+  background: #ffffff;
+}
+.card.tinted { background: #f8fafc; }
+.card.dark-left { border-left: 3.5px solid #0f172a; }
+.card.cyan-left { border-left: 3.5px solid #0284c7; }
+.card.green-left { border-left: 3.5px solid #059669; }
+.card.amber-left { border-left: 3.5px solid #d97706; }
+.card.crimson-left { border-left: 3.5px solid #dc2626; }
+.card.violet-left { border-left: 3.5px solid #7c3aed; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+
+/* Saturday Receipt Cards */
+.sat-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 4.5px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.sat-head {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 3.2px 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sat-head .teams { font-size: 8.1pt; font-weight: 900; letter-spacing: -0.01em; }
+.sat-head .score { font-size: 8.7pt; font-weight: 900; color: #38bdf8; }
+.sat-body { padding: 3.8px 6.5px; font-size: 5.95pt; line-height: 1.2; }
+.sat-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  background: #f1f5f9;
+  border-bottom: 0.7px solid #e2e8f0;
+  padding: 2.2px 6.5px;
+  font-size: 5.65pt;
+  color: #334155;
+}
+.sat-body ul { margin-left: 10px; margin-top: 1px; }
+.sat-body li { margin-bottom: 1px; }
+
+/* Page 2 Marquee Cards */
+.mq-card {
+  border: 1.05px solid #94a3b8;
+  border-radius: 4.5px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.mq-card.reinforced { border-color: #059669; }
+.mq-card.caution { border-color: #dc2626; }
+.mq-head {
+  padding: 4px 8px;
+  color: #ffffff;
+  background: #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mq-head.lar { background: linear-gradient(90deg, #041e42 0%, #003594 100%); }
+.mq-head.min { background: linear-gradient(90deg, #2d144d 0%, #4f2683 100%); }
+.mq-head.kc { background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 100%); }
+.mq-title { font-size: 9.0pt; font-weight: 900; letter-spacing: -0.01em; }
+.mq-sub { font-size: 5.8pt; color: #e2e8f0; margin-top: 0.5px; }
+.mq-right { text-align: right; }
+.mq-grid {
+  display: grid;
+  grid-template-columns: 1.10fr 1.20fr 0.95fr;
+  gap: 6px;
+  padding: 4.5px 7px;
+  font-size: 5.95pt;
+  line-height: 1.19;
+}
+.mq-col h4 {
+  font-size: 5.55pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  border-bottom: 1.1px solid #cbd5e1;
+  padding-bottom: 1px;
+  margin-bottom: 2px;
+}
+.mq-col h4.green { border-bottom-color: #059669; color: #065f46; }
+.mq-col h4.amber { border-bottom-color: #d97706; color: #92400e; }
+.mq-col h4.cyan { border-bottom-color: #0284c7; color: #075985; }
+.mq-col p { margin-bottom: 2px; }
+.mq-col ul { margin-left: 9.5px; }
+.mq-col li { margin-bottom: 1.2px; }
+.mq-foot {
+  background: #f8fafc;
+  border-top: 0.7px solid #cbd5e1;
+  padding: 2.5px 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 5.7pt;
+  color: #334155;
+  gap: 10px;
+}
+.delta-box {
+  background: #f1f5f9;
+  border: 0.7px solid #cbd5e1;
+  border-radius: 3px;
+  padding: 2.2px 4.5px;
+  margin-bottom: 2px;
+  font-size: 5.75pt;
+}
+.delta-box.up { background: #ecfdf5; border-color: #6ee7b7; }
+.delta-box.down { background: #fef2f2; border-color: #fca5a5; }
+.delta-box.flat { background: #fffbeb; border-color: #fcd34d; }
+
+/* Page 3 Video Sentiment Cards */
+.vid-card {
+  border: 0.9px solid #cbd5e1;
+  border-top: 3px solid #7c3aed;
+  border-radius: 4px;
+  padding: 4.2px 6px;
+  background: #ffffff;
+  font-size: 5.85pt;
+  line-height: 1.19;
+}
+.vid-card.pos { border-top-color: #059669; }
+.vid-card.neg { border-top-color: #dc2626; }
+.vid-card.neu { border-top-color: #d97706; }
+.vid-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2px;
+  border-bottom: 0.7px solid #e2e8f0;
+  padding-bottom: 2px;
+}
+.vid-who { font-size: 7.2pt; font-weight: 900; color: #0f172a; line-height: 1.1; }
+.vid-meta { font-size: 5.4pt; color: #64748b; margin-top: 0.5px; }
+.score-chip {
+  font-size: 8.3pt;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sc-pos { background: #dcfce7; color: #166534; border: 0.9px solid #4ade80; }
+.sc-neg { background: #fee2e2; color: #991b1b; border: 0.9px solid #f87171; }
+.sc-neu { background: #fef3c7; color: #92400e; border: 0.9px solid #fbbf24; }
+.vquote {
+  background: #f8fafc;
+  border-left: 2px solid #64748b;
+  padding: 1.6px 4.5px;
+  margin: 1.5px 0;
+  font-style: italic;
+  color: #1e293b;
+  font-size: 5.75pt;
+}
+.vquote .ts {
+  font-style: normal;
+  font-weight: 800;
+  color: #0284c7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 5.35pt;
+  margin-right: 2.5px;
+}
+.vid-sec-lbl {
+  font-size: 5.25pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  margin-top: 2px;
+}
+
+/* Page 4 Pen-and-Paper Scorecard */
+.tally th { text-align: center; font-size: 5.5pt; padding: 2.2px 2.5px; }
+.tally td { text-align: center; height: 13.8px; font-size: 5.75pt; background: #ffffff !important; border: 0.8px solid #475569; padding: 1px 2.5px; }
+.tally td.lbl { text-align: left; font-weight: 800; background: #f1f5f9 !important; padding-left: 4.5px; }
+
+/* Callout Box */
+.callout {
+  background: #f0f9ff;
+  border: 0.9px solid #7dd3fc;
+  border-left: 3.5px solid #0284c7;
+  border-radius: 3.5px;
+  padding: 3.2px 6px;
+  font-size: 5.95pt;
+  line-height: 1.19;
+}
+.callout.warn {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  border-left-color: #dc2626;
+}
+.callout.gold {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  border-left-color: #d97706;
+}
+.callout.green {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  border-left-color: #059669;
+}
+
+/* Footer */
+.footer {
+  flex: 0 0 auto;
+  border-top: 0.9px solid #cbd5e1;
+  padding-top: 2px;
+  margin-top: 2px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 5.45pt;
+  color: #64748b;
+  white-space: nowrap;
+  gap: 8px;
+}
+.p2-tight .content { gap: 3px; }
+.p2-tight .mq-head { padding: 3px 7.5px; }
+.p2-tight .mq-grid { padding: 3px 6.5px; gap: 5px; font-size: 5.65pt; line-height: 1.15; }
+.p2-tight .mq-col li { margin-bottom: 0.8px; }
+.p2-tight .mq-col p { margin-bottom: 1.4px; }
+.p2-tight .mq-foot { padding: 2px 6.5px; font-size: 5.45pt; }
+.p2-tight .delta-box { padding: 1.6px 4px; font-size: 5.45pt; margin-bottom: 1.5px; }
+.p2-tight .callout { padding: 2.3px 4.5px; font-size: 5.55pt; margin-top: 2px !important; }
+.p2-tight td { padding: 1.4px 3px; font-size: 5.65pt; line-height: 1.13; }
+.p2-tight th { padding: 2px 3px; font-size: 5.35pt; }
+.footer strong { color: #334155; }
+</style>
+</head>
+<body>
+
+<!-- ===================================================================== -->
+<!-- PAGE 1 — GAMEDAY COMMAND CENTER: SATURDAY RECEIPTS & EARLY WINDOW     -->
+<!-- ===================================================================== -->
+<div class="page">
+  <div class="content">
+    <div class="masthead">
+      <div>
+        <div class="mh-kicker">NFL Game Scout · Advanced GameDay Intelligence Dossier</div>
+        <h1>Week 15 GameDay Advanced Report</h1>
+        <div class="mh-sub">4-Model AI Arena (Gemini Helium · Neon · Carbon · Claude Opus 5.5) + Studio v3 Shorts + Live Updates + Video-Watcher Sentiment</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge">Sunday, Dec 20, 2026</div><br />
+        Captured: <strong>1:02 PM CT / 2:02 PM ET</strong><br />
+        Slate: <span class="mono" style="color:#e2e8f0;">2026-week15-weekend</span>
+      </div>
+    </div>
+
+    <div class="prov-bar">
+      <div><span class="dot-live"></span><strong>LIVE SOURCES:</strong> ESPN Scoreboard &amp; DraftKings Odds · ESPN NFL News · YouTube Data API v3 · <span class="mono">/video-watcher</span> (4 Verified Dec 2026 Pressers)</div>
+      <div><strong>SOCIAL ACCESS:</strong> X (<span class="mono">x.com</span>) NOT signed in (gated — not bypassed); used public team pressers &amp; beat reports</div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi green">
+        <div class="kpi-lbl">Saturday 4-Model SU</div>
+        <div class="kpi-val">8 / 8 (100%)</div>
+        <div class="kpi-sub">All 4 models 2–0 straight-up (SEA, BUF)</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-lbl">Sat ATS · O/U Check</div>
+        <div class="kpi-val">2–6 · 0–8</div>
+        <div class="kpi-sub">Neon &amp; Carbon 1–1 ATS · Both Overs hit</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Sat Margin Leader</div>
+        <div class="kpi-val">Neon (4.0 pts)</div>
+        <div class="kpi-sub">Helium 5.5 · Carbon 6.0 · Opus 6.0 avg err</div>
+      </div>
+      <div class="kpi violet">
+        <div class="kpi-lbl">Biggest Video Shift Δ</div>
+        <div class="kpi-val">KC −3.5 pts</div>
+        <div class="kpi-sub">Mahomes +2.0→−1.5 (0 smiles / 25 frames)</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-lbl">#1 Distilled Play</div>
+        <div class="kpi-val">MIN −3.5 (SNF)</div>
+        <div class="kpi-sub">1-pt discount · Cousins +3.5 vs street LT</div>
+      </div>
+    </div>
+
+    <h2>
+      <span>1. Saturday Dec 19 Final Receipts &amp; 4-Model Grading</span>
+      <span class="h2-tag">Pre-kickoff locked Fri Dec 18 (<span class="mono">23:16–23:18Z</span>) · TNF Missed-Game Receipt: <strong>SF 31–21 LAC</strong> (SF 13–1, Purdy 327/3 TD, CMC 113 rec yds/TD)</span>
+    </h2>
+
+    <div class="two-col">
+      <!-- SEA @ PHI -->
+      <div class="sat-card">
+        <div class="sat-head">
+          <div>
+            <div class="teams">SEA (9–5) @ PHI (4–10)</div>
+            <div style="font-size:5.65pt;color:#cbd5e1;">Lincoln Financial Field · FOX · Sat 5:00 PM ET</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="score">SEA 25, PHI 17</div>
+            <div style="font-size:5.5pt;color:#cbd5e1;">Q: SEA 3-3-9-10 · PHI 3-7-7-0 · Tot 42</div>
+          </div>
+        </div>
+        <div class="sat-meta">
+          <span>Fri Line: <strong>SEA −11.5 / 39.5</strong></span>
+          <span>ATS: <strong>PHI +11.5 ✓</strong></span>
+          <span>Total: <strong>OVER 39.5 ✓</strong></span>
+          <span>Ref: <strong>Brad Allen (9 flags / 50 yds)</strong></span>
+        </div>
+        <div class="sat-body">
+          <ul>
+            <li><strong>Box Truth:</strong> SEA 332 net yds (0 TO) vs PHI 363 yds (1 TO). Sam Darnold <strong>21/28, 221 yds, 2 TD, 0 INT</strong> (JSN 15th TD catch, franchise record; Kupp 4-yd TD). Jason Myers <strong>4/4 FGs</strong> (45, 44, 27, 25).</li>
+            <li><strong>QB / Injury Reality:</strong> Joe Milton III played well (16/24, 235 yds, 73-yd TD to D. Smith, 16-yd rush TD) before suffering an <strong>ankle injury in Q4</strong>; <strong>Tanner McKee relieved</strong> &amp; threw a Hail Mary INT to Nick Emmanwori (0:04 left). Fallout: Barkley (stinger), Charbonnet (concussion), Jobe (MCL).</li>
+            <li><strong>Ref &amp; Freak-Play Audit:</strong> Brad Allen stayed ultra-clean (SEA 3–20, PHI 6–30; below 12.4/gm avg). <em>Partial hit</em> on Helium/Neon freak leg (McKee relief happened via injury, no 55+ FGs — Elliott 29-yd FG + 2 XP).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CHI @ BUF -->
+      <div class="sat-card">
+        <div class="sat-head">
+          <div>
+            <div class="teams">CHI (11–3) @ BUF (12–2)</div>
+            <div style="font-size:5.65pt;color:#cbd5e1;">New Highmark Stadium · CBS · Sat 8:20 PM ET · 31°F snow</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="score">BUF 34, CHI 28</div>
+            <div style="font-size:5.5pt;color:#cbd5e1;">Q: CHI 14-0-0-14 · BUF 6-3-8-17 · Tot 62</div>
+          </div>
+        </div>
+        <div class="sat-meta">
+          <span>Fri Line: <strong>BUF −3 / 55.5</strong></span>
+          <span>ATS: <strong>BUF −3 ✓</strong></span>
+          <span>Total: <strong>OVER 55.5 ✓</strong></span>
+          <span>Ref: <strong>Carl Cheffers (11 flags / 90 yds)</strong></span>
+        </div>
+        <div class="sat-body">
+          <ul>
+            <li><strong>Box Truth:</strong> Buffalo erased a <strong>14–0 Q1 deficit</strong> to clinch the AFC East (4–0 vs NFC North). BUF 444 net yds (169 rush) vs CHI 465 yds. Josh Allen <strong>17/28, 296 gross yds (275 net), 4 TD</strong> (2 to ex-Bear DJ Moore), 1 INT. James Cook 115 rush yds (12-gm rush TD streak snapped).</li>
+            <li><strong>Bears Bright Spot:</strong> Caleb Williams hit a career-high <strong>391 pass yds</strong> (26/36, 1 TD, 0 INT) + 24-yd rush TD, taking 5 sacks (fan anger aimed at C Garrett Bradbury). Late CHI injuries: Gordon, Bryant, Thieneman, Hicks.</li>
+            <li><strong>Ref &amp; Freak-Play Audit:</strong> <strong>Tyler Bass</strong> missed an early XP, hit 37-yd FG, then iced it with a <strong>45-yd FG at 0:23</strong> (7–8 mph SSW, heated grass!). Cheffers flagged BUF 7–65 &amp; CHI 4–25 (incl. key late DPI). All 4 models faded the Over in error.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%;">Model (4-Model Arena)</th>
+          <th class="c" style="width:16%;">SEA@PHI Pick</th>
+          <th class="c" style="width:9%;">SU·ATS·OU</th>
+          <th class="c" style="width:15%;">CHI@BUF Pick</th>
+          <th class="c" style="width:9%;">SU·ATS·OU</th>
+          <th class="c" style="width:13%;">Sat Total</th>
+          <th class="c" style="width:11%;">Avg Margin Err</th>
+          <th class="c" style="width:11%;">Avg Total Err</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="b">Gemini 4 Neon ⭐</td>
+          <td class="c mono nw">SEA 24–10 (−11.5/U)</td>
+          <td class="c nw"><span class="pill p-win">✓</span> <span class="pill p-loss">✗</span> <span class="pill p-loss">✗</span></td>
+          <td class="c mono nw">BUF 27–23 (−3/U)</td>
+          <td class="c nw"><span class="pill p-win">✓</span> <span class="pill p-win">✓</span> <span class="pill p-loss">✗</span></td>
+          <td class="c b nw">2–0 · 1–1 · 0–2</td>
+          <td class="c b nw" style="color:#065f46;">4.0 pts (#1)</td>
+          <td class="c nw">10.0 pts</td>
+        </tr>
+        <tr>
+          <td class="b">Gemini 4 Carbon</td>
+          <td class="c mono nw">SEA 27–9 (−11.5/U)</td>
+          <td class="c nw"><span class="pill p-win">✓</span> <span class="pill p-loss">✗</span> <span class="pill p-loss">✗</span></td>
+          <td class="c mono nw">BUF 27–23 (−3/U)</td>
+          <td class="c nw"><span class="pill p-win">✓</span> <span class="pill p-win">✓</span> <span class="pill p-loss">✗</span></td>
+          <td class="c b nw">2–0 · 1–1 · 0–2</td>
+          <td class="c nw">6.0 pts</td>
+          <td class="c b nw" style="color:#065f46;">9.0 pts (#1t)</td>
+        </tr>
+        <tr>
+          <td class="b">Gemini Helium</td>
+          <td class="c mono nw">SEA 24–10 (−11.5/U)</td>
+          <td class="c nw"><span class="pill p-win">✓</span> <span class="pill p-loss">✗</span> <span class="pill p-loss">✗</span></td>
+          <td class="c mono nw">BUF 24–23 (+3/U)</td>
+          <td class="c nw"><span class="pill p-win">✓</span> <span class="pill p-loss">✗</span> <span class="pill p-loss">✗</span></td>
+          <td class="c b nw">2–0 · 0–2 · 0–2</td>
+          <td class="c nw">5.5 pts</td>
+          <td class="c nw">11.5 pts</td>
+        </tr>
+        <tr>
+          <td class="b">Claude Opus 5.5</td>
+          <td class="c mono nw">SEA 26–10 (−11.5/U)</td>
+          <td class="c nw"><span class="pill p-win">✓</span> <span class="pill p-loss">✗</span> <span class="pill p-loss">✗</span></td>
+          <td class="c mono nw">BUF 26–24 (+3/U)</td>
+          <td class="c nw"><span class="pill p-win">✓</span> <span class="pill p-loss">✗</span> <span class="pill p-loss">✗</span></td>
+          <td class="c b nw">2–0 · 0–2 · 0–2</td>
+          <td class="c nw">6.0 pts</td>
+          <td class="c b nw" style="color:#065f46;">9.0 pts (#1t)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout warn">
+      <strong>Systemic Engine Calibration Lesson (Saturday 0–8 on Totals):</strong> Across both Saturday games, all 4 frontier models fell for <strong>cold-weather Under bias</strong> (predicting ~35 and ~49 total points; actuals finished <strong>42</strong> and <strong>62</strong> — +10.0 pts avg total error!). Both venues had dry footing / heated Kentucky bluegrass and light winds (3–8 mph). Carry this warning directly into today's dome games (<strong>DEN@LV, NYJ@ARI, DET@MIN</strong>) — wind, not thermometer alone, kills scoring.
+    </div>
+
+    <h2>
+      <span>2. Sunday 1:00 PM ET Early Window — Live Scoreboard (All 8 Regional Games in Q2)</span>
+      <span class="h2-tag">ESPN Live Snapshot · <strong>~1:01 PM CT / 2:01 PM ET</strong> · Dots: <span class="mono">H · N · C · O</span> (green = majority, blue = contrarian)</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%;">Matchup (Net)</th>
+          <th class="c" style="width:13%;">Live Score / Clock</th>
+          <th style="width:20%;">Live Possession / Key Leader</th>
+          <th class="c" style="width:11%;">Fri Line / O/U</th>
+          <th class="c" style="width:14%;">4-Model Consensus</th>
+          <th class="c" style="width:8%;">H·N·C·O</th>
+          <th class="c" style="width:10%;">Script Status</th>
+          <th style="width:10%;">GameDay Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CLE @ NYG</strong> (CBS)<br><span class="muted">8–5 @ 7–5–1</span></td>
+          <td class="c"><strong style="color:#065f46;">CLE 10, NYG 0</strong><br><span class="mono muted">7:44 · Q2</span></td>
+          <td>NYG 2nd&amp;12 @ NYG 27 · S. Sanders 7/9, 103 yds; H. Fannin Jr. 59 yds</td>
+          <td class="c mono">NYG −3 / 41.5</td>
+          <td class="c"><strong>CLE 20–17</strong><br><span class="muted">4/4 Upset Lock</span></td>
+          <td class="c"><span class="mdots"><span class="md md-g">H</span><span class="md md-g">N</span><span class="md md-g">C</span><span class="md md-g">O</span></span></td>
+          <td class="c"><span class="pill p-win">UPSET LIVE</span></td>
+          <td>All 4 nailed road dog; NYG K Zvada benched</td>
+        </tr>
+        <tr>
+          <td><strong>IND @ TEN</strong> (CBS)<br><span class="muted">4–9 @ 2–11</span></td>
+          <td class="c"><strong style="color:#991b1b;">TEN 17, IND 0</strong><br><span class="mono muted">13:00 · Q2</span></td>
+          <td>IND 4th&amp;11 @ IND 34 · Cam Ward 15/20, 167 yds, 2 TD; Pollard 47 yds</td>
+          <td class="c mono">IND −1.5 / 47.5</td>
+          <td class="c"><strong>IND 26–25</strong><br><span class="muted">3/4 (Opus: TEN)</span></td>
+          <td class="c"><span class="mdots"><span class="md md-g">H</span><span class="md md-g">N</span><span class="md md-g">C</span><span class="md md-b">O</span></span></td>
+          <td class="c"><span class="pill p-info">OPUS SPLIT</span></td>
+          <td>Sole SU split! Opus solo TEN 27–24 rolling</td>
+        </tr>
+        <tr>
+          <td><strong>CIN @ CAR</strong> (FOX)<br><span class="muted">9–4 @ 7–6</span></td>
+          <td class="c"><strong>CAR 17, CIN 10</strong><br><span class="mono muted">10:56 · Q2</span></td>
+          <td>CAR 2nd&amp;9 @ CAR 26 · B. Young 7/8, 175/2 TD; McMillan 155/2 TD</td>
+          <td class="c mono">CIN −3.5 / 55.5</td>
+          <td class="c"><strong>CIN 32–26</strong><br><span class="muted">4/4 (Opus CAR+3.5)</span></td>
+          <td class="c"><span class="mdots"><span class="md md-g">H</span><span class="md md-g">N</span><span class="md md-g">C</span><span class="md md-b">O</span></span></td>
+          <td class="c"><span class="pill p-watch">SWEAT / OVER</span></td>
+          <td>Burrow active; 27 pts already — Over pace!</td>
+        </tr>
+        <tr>
+          <td><strong>MIA @ GB</strong> (FOX)<br><span class="muted">1–12 @ 7–6</span></td>
+          <td class="c"><strong>MIA 7, GB 7</strong><br><span class="mono muted">8:28 · Q2</span></td>
+          <td>GB 4th&amp;19 @ GB 18 (Love sacked) · Willis 4/6 68/TD; Love 33 rush/TD</td>
+          <td class="c mono">GB −13.5 / 42.5</td>
+          <td class="c"><strong>GB 27–13</strong><br><span class="muted">4/4 Lock of Day</span></td>
+          <td class="c"><span class="mdots"><span class="md md-g">H</span><span class="md md-g">N</span><span class="md md-g">C</span><span class="md md-g">O</span></span></td>
+          <td class="c"><span class="pill p-watch">ATS WATCH</span></td>
+          <td>H+O took MIA +13.5; Willis off IR spark</td>
+        </tr>
+        <tr>
+          <td><strong>ATL @ WAS</strong> (FOX)<br><span class="muted">3–10 @ 6–6–1</span></td>
+          <td class="c"><strong>WAS 7, ATL 0</strong><br><span class="mono muted">3:17 · Q2</span></td>
+          <td>ATL 4th&amp;5 @ ATL 37 · J. Daniels 10/11, 111/TD; B. Robinson 43 rush</td>
+          <td class="c mono">WAS −5.5 / 41.5</td>
+          <td class="c"><strong>WAS 24–13</strong><br><span class="muted">4/4 Lock · U41.5</span></td>
+          <td class="c"><span class="mdots"><span class="md md-g">H</span><span class="md md-g">N</span><span class="md md-g">C</span><span class="md md-g">O</span></span></td>
+          <td class="c"><span class="pill p-lock">ON TRACK</span></td>
+          <td>Aiyuk out; Under 41.5 well under pace</td>
+        </tr>
+        <tr>
+          <td><strong>NO @ TB</strong> (FOX)<br><span class="muted">3–10 @ 5–8</span></td>
+          <td class="c"><strong>TB 7, NO 3</strong><br><span class="mono muted">7:08 · Q2</span></td>
+          <td>TB 1st&amp;10 @ TB 28 · S. Tucker 40 rush/TD; Rattler 15/22, 120, INT</td>
+          <td class="c mono">TB −6.5 / 42.5</td>
+          <td class="c"><strong>TB 24–14</strong><br><span class="muted">4/4 Lock · U42.5</span></td>
+          <td class="c"><span class="mdots"><span class="md md-g">H</span><span class="md md-g">N</span><span class="md md-g">C</span><span class="md md-g">O</span></span></td>
+          <td class="c"><span class="pill p-lock">ON TRACK</span></td>
+          <td>Irving OUT (excused); Tucker stepping up</td>
+        </tr>
+        <tr>
+          <td><strong>BAL @ PIT</strong> (CBS)<br><span class="muted">4–9 @ 8–5</span></td>
+          <td class="c"><strong>PIT 0, BAL 0</strong>*<br><span class="mono muted">9:08 · Q2</span></td>
+          <td>PIT 3rd&amp;6 @ BAL 11 (*3–0 PIT at 8:57 Q2) · Rudolph 9/13, 57 yds</td>
+          <td class="c mono">PIT −2.5 / 39.5</td>
+          <td class="c"><strong>PIT 20–16</strong><br><span class="muted">4/4 Lock · U39.5</span></td>
+          <td class="c"><span class="mdots"><span class="md md-g">H</span><span class="md md-g">N</span><span class="md md-g">C</span><span class="md md-g">O</span></span></td>
+          <td class="c"><span class="pill p-lock">UNDER LOCK</span></td>
+          <td>Boswell OUT (Badgley in); pure mudfight</td>
+        </tr>
+        <tr>
+          <td><strong>JAX @ HOU</strong> (CBS)<br><span class="muted">9–4 @ 5–8</span></td>
+          <td class="c"><strong>JAX 3, HOU 0</strong><br><span class="mono muted">11:05 · Q2</span></td>
+          <td>JAX 4th&amp;10 @ JAX 49 · Stroud 7/10, 38 yds; Q. Ewers starting</td>
+          <td class="c mono">HOU −3 / 41.5</td>
+          <td class="c"><strong>HOU 21–16</strong><br><span class="muted">4/4 (Opus JAX+3)</span></td>
+          <td class="c"><span class="mdots"><span class="md md-g">H</span><span class="md md-g">N</span><span class="md md-g">C</span><span class="md md-b">O</span></span></td>
+          <td class="c"><span class="pill p-watch">LOW-SCORE</span></td>
+          <td><strong>T. Lawrence OUT</strong> (concussion) — U41.5 golden</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Quick visual summary bar of Early Window -->
+    <div class="two-col" style="margin-top:2px;">
+      <div class="card tinted cyan-left">
+        <div style="font-size:6.2pt;font-weight:900;text-transform:uppercase;color:#075985;margin-bottom:2px;">Early-Window Live Highlights &amp; Mid-Game Standouts</div>
+        <ul style="margin-left:11px;font-size:6.1pt;line-height:1.25;">
+          <li><strong>Biggest Validation:</strong> Unanimous 4/4 upset lock <strong>CLE (+3 / 20–17)</strong> leads NYG 10–0 with Shedeur Sanders sharp (7/9, 103 yds).</li>
+          <li><strong>Biggest Model Flex:</strong> <strong>Claude Opus 5.5</strong> broke ranks on <em>both</em> upsets brewing in Q2 — solo <strong>TEN</strong> outright (up 17–0!) and solo <strong>CAR +3.5</strong> (up 17–10!).</li>
+          <li><strong>Injury Flip to Track:</strong> <strong>Trevor Lawrence OUT</strong> (short-week concussion) hands JAX to Quinn Ewers, capping scoring in HOU (3–0 in Q2).</li>
+        </ul>
+      </div>
+      <div class="card tinted amber-left">
+        <div style="font-size:6.2pt;font-weight:900;text-transform:uppercase;color:#92400e;margin-bottom:2px;">Produced Studio v3 Shorts Live Snapshot (6 / 6 Public)</div>
+        <ul style="margin-left:11px;font-size:6.1pt;line-height:1.25;">
+          <li><strong>Combined Reach (~33h post-upload):</strong> <strong>32 total views · 0 likes · 0 comments</strong> across all 6 Shorts (published Dec 19, 04:39Z; ~18h pre-kickoff lead time).</li>
+          <li><strong>Top Performers:</strong> <span class="mono">SEA@PHI</span> (<strong>11</strong> views), <span class="mono">Quick Picks</span> (<strong>10</strong>), <span class="mono">CHI@BUF</span> (<strong>8</strong>) vs. upcoming <span class="mono">DET@MIN</span> (<strong>2</strong>), <span class="mono">DAL@LAR</span> (<strong>1</strong>), <span class="mono">NE@KC</span> (<strong>0</strong>).</li>
+          <li><strong>Arena Parity:</strong> All 6 live Shorts match pre-kickoff JSON locks; full per-video freak-play watchlist on Page 4.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="background:#0f172a;color:#e2e8f0;padding:5.5px 9px;display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:6.35pt;">
+        <strong style="color:#38bdf8;">WHAT'S INSIDE PAGES 2–4:</strong>&nbsp;
+        <strong>Page 2:</strong> Marquee GameDay Deep Dives (<span class="mono">DAL@LAR · DET@MIN · NE@KC</span>) + Late Regional Strip &nbsp;|&nbsp;
+        <strong>Page 3:</strong> Multimodal YouTube Player Sentiment (<span class="mono">/video-watcher</span>) &amp; Shift Chart &nbsp;|&nbsp;
+        <strong>Page 4:</strong> Distilled Action Board &amp; Live Scorecard
+      </div>
+      <span class="pill p-info" style="font-size:5.5pt;">PRINT READY · 4 PP</span>
+    </div>
+  </div>
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · Week 15 GameDay Report · Repo: <span class="mono">TheScottyB/nfl-game-scout</span> · <span class="mono">thescottyb.github.io/nfl-game-scout</span></span>
+    <span>Sun Dec 20, 2026 · 1:02 PM CT · Page 1 of 4</span>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- PAGE 2 — REMAINING MARQUEE GAMEDAY DEEP DIVES (ENGINE + LIVE DELTAS)  -->
+<!-- ===================================================================== -->
+<div class="page page-break p2-tight">
+  <div class="content">
+    <div class="masthead p2 sm">
+      <div>
+        <div class="mh-kicker emerald">Section 3 · Upcoming Games · Engine Locks + GameDay Deltas</div>
+        <h1>Remaining Marquee GameDay Deep Dives</h1>
+        <div class="mh-sub">Sunday Late Window (4:05 / 4:25 ET), Sunday Night Football (8:20 ET) &amp; Monday Night Football (8:15 ET) — Live Odds, Inactives &amp; Weather</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge emerald">5 Upcoming Games</div><br />
+        DraftKings Live vs Fri Lock<br />
+        Inactives Finalized T−90m
+      </div>
+    </div>
+
+    <!-- MARQUEE 1: DAL @ LAR -->
+    <div class="mq-card reinforced">
+      <div class="mq-head lar">
+        <div>
+          <div class="mq-title">DAL (5–8) @ LAR (7–6) &nbsp;·&nbsp; Sunday 4:25 PM ET (CBS Nat'l)</div>
+          <div class="mq-sub">SoFi Stadium, Inglewood, CA · Indoor Canopy (~68°F, zero wind, dry Matrix Turf) · Ref: <strong>Land Clark</strong> (~12.3 flags/gm, light DPI whistle)</div>
+        </div>
+        <div class="mq-right">
+          <span class="pill p-lock" style="font-size:6pt;padding:2px 6px;">TIER 1 · REINFORCED</span>
+          <div style="font-size:6.1pt;color:#e2e8f0;margin-top:2px;">Live: <strong>LAR −3.5 · O/U 51.5</strong></div>
+        </div>
+      </div>
+      <div class="mq-grid">
+        <div class="mq-col">
+          <h4 class="cyan">4-Model Locked Consensus (Fri Dec 18)</h4>
+          <p><strong>4/4 LOCK: LAR 27.0 – DAL 21.0</strong> &nbsp;|&nbsp; <span class="pill p-lock">4/4 LAR −3.5</span> <span class="pill p-info">4/4 U51.5</span></p>
+          <ul>
+            <li><strong>Helium:</strong> LAR 27–23 · sharp buyback above key #3</li>
+            <li><strong>Neon:</strong> LAR 27–20 · #5 EPA D + run edge over #32 DAL D</li>
+            <li><strong>Carbon:</strong> LAR 27–20 · McVay clock control minus Nacua/Adams</li>
+            <li><strong>Opus 5.5:</strong> LAR 27–21 · Kyren/Corum crush worst run D</li>
+          </ul>
+          <p style="margin-top:3px;"><strong>Hidden Coaching Mismatch:</strong> LAR Def. Run/DL <strong>Giff Smith</strong> (Myles Garrett + Aaron Donald) vs. DAL OL Coach <strong>Conor Riley</strong>.</p>
+        </div>
+        <div class="mq-col">
+          <h4 class="amber">Sunday GameDay Update Injection</h4>
+          <div class="delta-box flat"><strong>LINE DELTA:</strong> Open LAR −6.0/−4.5 → dipped to −3 → <strong>Fri LAR −3.5 → Sun LAR −3.5</strong> · Total steady <strong>51.5</strong> (sharp money on LA)</div>
+          <ul>
+            <li><strong>KEY DOWNGRADE — DAL TE Jake Ferguson (knee/ankle):</strong> Listed Q, Sunday AM reports indicate he <strong>will NOT play</strong>. Major loss for Dak's pass-pro chips &amp; red-zone targets.</li>
+            <li><strong>CLEARED / EXPECTED:</strong> <strong>CeeDee Lamb (ankle)</strong> &amp; Javonte Williams expected to play; Mingo (illness) monitor. Overshown &amp; Cobie Durant OUT.</li>
+            <li><strong>LA DEFENSE:</strong> <strong>DE Myles Garrett (knee, Q)</strong> expected to play; CB Trent McDuffie cleared; Nacua &amp; Adams remain on IR.</li>
+            <li><strong>WEATHER:</strong> Controlled ~68°F SoFi canopy — <strong>Brandon Aubrey 65+ yd</strong> physics fully unlocked.</li>
+          </ul>
+        </div>
+        <div class="mq-col">
+          <h4 class="green">Sentiment, Short &amp; Conviction</h4>
+          <p><strong>Video Read (Dak &amp; CeeDee):</strong> <strong>+0.5 / +5</strong> (<strong>Δ +2.0</strong> vs Fri −1.5). Dak guarded/smile-free rubbing right shoulder (<span class="mono">02:46</span>); CeeDee defiant + beaming on Davante Adams (<span class="mono">11:28</span>).</p>
+          <p><strong>Studio v3 Short:</strong> <span class="mono">iyDJF0n7izI</span> (1 view · 1:15)<br />
+          <em>Freak Call (~13%):</em> <strong>Brandon Aubrey drills a 66-yd SoFi record bomb</strong> after no-flag 3rd-down stall (Carbon adds Rule 11-4-2 missed-FG midfield flip ~14%).</p>
+          <div class="callout green" style="margin-top:3px;padding:3px 5px;font-size:5.95pt;">
+            <strong>DISTILLED VERDICT:</strong> Losing Ferguson tilts trench chips further to Garrett/Donald. <strong>Play: LAR −3.5</strong> (high edge). Slight caution on U51.5 indoors after Sat Overs went 2–0.
+          </div>
+        </div>
+      </div>
+      <div class="mq-foot">
+        <span><strong>Playoff Stakes:</strong> DAL (5–8) fighting off mathematical elimination; LAR (7–6) chasing NFC Wild Card positioning.</span>
+        <span><strong>Contrarian Smoke:</strong> CeeDee pride vs. LA missing WR1/WR2 keeps backdoor live if Dallas contains Kyren Williams early.</span>
+      </div>
+    </div>
+
+    <!-- MARQUEE 2: DET @ MIN (SNF) -->
+    <div class="mq-card reinforced">
+      <div class="mq-head min">
+        <div>
+          <div class="mq-title">DET (10–3) @ MIN (10–3) &nbsp;·&nbsp; Sunday Night Football 8:20 PM ET (NBC)</div>
+          <div class="mq-sub">U.S. Bank Stadium, Minneapolis, MN · Indoor 72°F dome, deafening silent-count noise · Ref: <strong>Alex Kemp</strong> (~12.8 flags/gm, slight RTP/DH bump)</div>
+        </div>
+        <div class="mq-right">
+          <span class="pill p-lock" style="font-size:6pt;padding:2px 6px;">TIER 1 · #1 BEST VALUE</span>
+          <div style="font-size:6.1pt;color:#e2e8f0;margin-top:2px;">Live: <strong>MIN −3.5 · O/U 45.5</strong></div>
+        </div>
+      </div>
+      <div class="mq-grid">
+        <div class="mq-col">
+          <h4 class="cyan">4-Model Locked Consensus (Fri Dec 18)</h4>
+          <p><strong>4/4 LOCK: MIN 23.0 – DET 16.5</strong> &nbsp;|&nbsp; <span class="pill p-lock">4/4 MIN −4.5</span> <span class="pill p-info">4/4 U44.5</span></p>
+          <ul>
+            <li><strong>Helium:</strong> MIN 23–16 · Week 8 19–15 grind rematch</li>
+            <li><strong>Neon:</strong> MIN 23–17 · #1 EPA D (−0.088) vs 4 hurt OTs</li>
+            <li><strong>Carbon:</strong> MIN 23–16 · Goff max-protect vs Flores blitzes</li>
+            <li><strong>Opus 5.5:</strong> MIN 23–17 · #1 D vs #27 O keeps low-40s</li>
+          </ul>
+          <p style="margin-top:3px;"><strong>Hidden Coaching Mismatch:</strong> MIN <strong>Ryan Nielsen + Thad Bogardus</strong> (edge/mug fronts) vs. DET OL <strong>Hank Fraley + Dan Skipper</strong> (emergency OTs).</p>
+        </div>
+        <div class="mq-col">
+          <h4 class="amber">Sunday GameDay Update Injection</h4>
+          <div class="delta-box up"><strong>LINE DELTA:</strong> <strong>Fri MIN −4.5 → Sun MIN −3.5 (−1.0 pt DISCOUNT!)</strong> · Total <strong>44.5 → 45.5 (+1.0)</strong> on Gibbs active news!</div>
+          <ul>
+            <li><strong>MASSIVE DET OL ALERT:</strong> Penei Sewell (IR) + Blake Miller + Devin Cochran + Giovanni Manu ALL OUT. <strong>OT Chris Hubbard</strong> — <em>not even on an NFL roster 2 weeks ago</em> — starts at LT; Larry Borom shifts to RT!</li>
+            <li><strong>DET BACKFIELD:</strong> <strong>RB Jahmyr Gibbs (ankle) GOOD TO GO</strong> (quote: <em>"90–95% healthy"</em>). Isiah Pacheco &amp; Sione Vaki remain OUT.</li>
+            <li><strong>MIN HEALTH:</strong> <strong>TE T.J. Hockenson (illness/chest, Q)</strong> expected to play vs. former team; Isaiah Rodgers &amp; Myles Price cleared.</li>
+            <li><strong>DOME PHYSICS:</strong> Fast 72°F turf unlocks 60+ yd range for Bates &amp; Reichard; crowd noise punishes emergency tackles' cadence.</li>
+          </ul>
+        </div>
+        <div class="mq-col">
+          <h4 class="green">Sentiment, Short &amp; Conviction</h4>
+          <p><strong>Video Read (Kirk Cousins):</strong> <strong>+3.5 / +5</strong> (<strong>Δ +0.5</strong> vs Fri +3.0). Rested post-bye, wide laughs (<span class="mono">07:22–07:40</span>), glowing conviction (<span class="mono">10:01</span>) on Flores practice reps &amp; Brady texts. Top fan buzz of slate.</p>
+          <p><strong>Studio v3 Short:</strong> <span class="mono">7Dwb7eyclYo</span> (2 views · 1:15)<br />
+          <em>Freak Call (~5%):</em> <strong>Reichard uncontested halftime fair-catch free kick from 63+ yds</strong> indoors!</p>
+          <div class="callout green" style="margin-top:3px;padding:3px 5px;font-size:5.95pt;">
+            <strong>DISTILLED VERDICT:</strong> Public overreacted to Gibbs news, giving us <strong>MIN −3.5</strong> (full point cheaper than locked −4.5!) vs. a street LT facing Flores at home. Trim Under conviction slightly (45.5).
+          </div>
+        </div>
+      </div>
+      <div class="mq-foot">
+        <span><strong>Playoff Stakes:</strong> NFC North title showdown — tied at 10–3! Winner controls division crown &amp; top-tier NFC seeding.</span>
+        <span><strong>Key Tell:</strong> Cousins' familiarity practicing daily vs. Brian Flores since 2023 (<span class="mono">05:16</span>) + rested post-bye body work.</span>
+      </div>
+    </div>
+
+    <!-- MARQUEE 3: NE @ KC (MNF) -->
+    <div class="mq-card caution">
+      <div class="mq-head kc">
+        <div>
+          <div class="mq-title">NE (7–6) @ KC (9–4) &nbsp;·&nbsp; Monday Night Football 8:15 PM ET (ESPN / ABC)</div>
+          <div class="mq-sub">Arrowhead Stadium, Kansas City, MO · Open bowl, <strong>52–54°F, dry, 15–20 mph S/SSW (gusts 33–35 mph!)</strong> · Ref: <strong>Shawn Smith</strong> (elevated UR/DPI yds)</div>
+        </div>
+        <div class="mq-right">
+          <span class="pill p-risk" style="font-size:6pt;padding:2px 6px;">TIER 3 · CAUTION / WIND</span>
+          <div style="font-size:6.1pt;color:#fecaca;margin-top:2px;">Live: <strong>KC −10.5 · O/U 36.5</strong></div>
+        </div>
+      </div>
+      <div class="mq-grid">
+        <div class="mq-col">
+          <h4 class="cyan">4-Model Locked Consensus (Fri Dec 18)</h4>
+          <p><strong>4/4 LOCK: KC 23.0 – NE 9.8</strong> &nbsp;|&nbsp; <span class="pill p-lock">4/4 KC −10.5</span> <span class="pill p-info">4/4 U38.5</span></p>
+          <ul>
+            <li><strong>Helium:</strong> KC 23–10 · +0.158 EPA/play + Spags vs DeVito</li>
+            <li><strong>Neon:</strong> KC 23–10 · Tucker stabilizes windy scoring drives</li>
+            <li><strong>Carbon:</strong> KC 23–9 · wind hurts NE comeback script most</li>
+            <li><strong>Opus 5.5:</strong> KC 23–10 · battered QB + missing LT</li>
+          </ul>
+          <p style="margin-top:3px;"><strong>Hidden Coaching Mismatch:</strong> KC DL/LB <strong>Joe Cullen + Brendan Daly</strong> vs. NE OL <strong>Doug Marrone + J. Houghtaling</strong> (minus Caleb Lomu).</p>
+        </div>
+        <div class="mq-col">
+          <h4 class="amber">Monday GameDay Update Injection</h4>
+          <div class="delta-box down"><strong>LINE DELTA:</strong> Spread held <strong>KC −10.5</strong> · Total <strong>CRASHED 38.5 → 36.5 (−2.0 pts!)</strong> (Open 45.0 → −8.5 pts total move!)</div>
+          <ul>
+            <li><strong>KEY UPGRADES:</strong> <strong>Patrick Mahomes (hamstring) OFF final report</strong> (no designation, will play). <strong>Rhamondre Stevenson (knee) OFF report</strong> (will play).</li>
+            <li><strong>NE INJURIES:</strong> <strong>Drake Maye (fibula) OUT</strong> (4th straight; out of boot, traveling to sideline). <strong>OT Caleb Lomu (knee) DOWNGRADED TO OUT</strong> (was Doubtful!). Tommy DeVito (ribs, Q) expects to start; TreVeyon Henderson (illness, Q) window open.</li>
+            <li><strong>ARROWHEAD WIND:</strong> Mild mid-50s, 0% rain, but <strong>33–35 mph funneling gusts</strong> cut deep FGs by 4–6 yds &amp; wreck outside deep balls.</li>
+            <li><strong>KC KICKER DRAMA:</strong> Still carrying both <strong>Justin Tucker</strong> &amp; Harrison Butker.</li>
+          </ul>
+        </div>
+        <div class="mq-col">
+          <h4 class="green">Sentiment, Short &amp; Conviction</h4>
+          <p><strong>Video Read (Patrick Mahomes):</strong> <strong>−1.5 / +5</strong> (<strong>Δ −3.5 vs Fri +2.0!</strong>). Biggest drop of Week 15: <strong>0 smiles in 25 frames</strong>, heavy eyes (<span class="mono">09:57</span>), blunt critique on 4 INTs / lost conviction (<span class="mono">11:38</span>) &amp; Creed Humphrey snap "lull" (<span class="mono">06:46</span>).</p>
+          <p><strong>Studio v3 Short:</strong> <span class="mono">nb91n7t0BDc</span> (0 views · 1:14)<br />
+          <em>Freak Call (~6%):</em> <strong>Double-Kicker Wind &amp; Flag Carousel</strong> (Carbon adds Rule 10-2-4 fair-catch free kick ~9%; Opus strip-sack TD ~9%).</p>
+          <div class="callout warn" style="margin-top:3px;padding:3px 5px;font-size:5.95pt;">
+            <strong>DISTILLED VERDICT:</strong> KC wins SU (Lomu OUT vs Spags), <strong>BUT</strong> Mahomes' −3.5 tension drop + <strong>36.5 total</strong> shrink margin. Caution on KC −10.5 (watch NE backdoor); <strong>Under</strong> still favored if gusts hold.
+          </div>
+        </div>
+      </div>
+      <div class="mq-foot">
+        <span><strong>Cross-Staff Tell:</strong> KC WR Coach Chad O'Shea knows Josh McDaniels' Patriots sight-adjustments cold from his NE tenure.</span>
+        <span><strong>Note on Weather vs. Sat:</strong> Unlike Sat's calm 3–8 mph air, KC's 33–35 mph hilltop gusts are TRUE passing/kicking suppressors.</span>
+      </div>
+    </div>
+
+    <h2>
+      <span>Late Regional Window Strip (Sunday 4:05 &amp; 4:25 PM ET — Non-Shorted Regional Picks)</span>
+      <span class="h2-tag">Quick-Pick Short covers both: <span class="mono">youtube.com/shorts/t-MAsq5buEg</span> · Dots: <span class="mono">H · N · C · O</span></span>
+    </h2>
+
+    <div class="two-col">
+      <!-- NYJ @ ARI -->
+      <div class="card amber-left">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:0.8px solid #e2e8f0;padding-bottom:2px;margin-bottom:3px;">
+          <div>
+            <strong style="font-size:7.6pt;">NYJ (4–9) @ ARI (4–9)</strong> <span class="muted">· 4:05 PM ET (FOX)</span><br />
+            <span class="muted" style="font-size:5.8pt;">State Farm Stadium (70°F dome) · Ref: <strong>Scott Novak</strong> (<strong>16.54 flags/gm!</strong> #2-tier high)</span>
+          </div>
+          <span class="pill p-risk">TIER 3 · INJURY FLIP</span>
+        </div>
+        <div style="font-size:6.15pt;line-height:1.25;">
+          <p><strong>Line Shift:</strong> Fri <span class="mono">NYJ −5.5 / 43.5</span> → Sun <span class="mono"><strong>NYJ −4.5 / 42.5</strong></span> (−1 pt both) &nbsp;|&nbsp; <strong>Engine:</strong> 4/4 NYJ SU (24.5–21.8), 4/4 <strong>ARI +5.5</strong>, 4/4 <strong>O43.5</strong> <span class="mdots"><span class="md md-g">H</span><span class="md md-g">N</span><span class="md md-g">C</span><span class="md md-g">O</span></span></p>
+          <p style="margin-top:2px;"><strong>GameDay Injury Shock:</strong> ARI decimated — <strong>Conner, Benson, Jeremiyah Love, Bourne, M. Wilson, J. Brooks, Reiman &amp; Minshew II</strong> all out/missing. NYJ healthier (Freeland watch; Baron &amp; Cooper out). <em>Action:</em> Downgrade Friday's ARI +5.5 dog thesis; <strong>Over 42.5</strong> gains value indoors under penalty-heavy Novak (61-yd Ryland FG freak live).</p>
+        </div>
+      </div>
+
+      <!-- DEN @ LV -->
+      <div class="card cyan-left">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:0.8px solid #e2e8f0;padding-bottom:2px;margin-bottom:3px;">
+          <div>
+            <strong style="font-size:7.6pt;">DEN (10–3) @ LV (5–8)</strong> <span class="muted">· 4:25 PM ET (CBS Reg.)</span><br />
+            <span class="muted" style="font-size:5.8pt;">Allegiant Stadium (70°F dome, 2,190 ft) · Ref: <strong>Bill Vinovich</strong> (11.67 flags/gm, low!)</span>
+          </div>
+          <span class="pill p-info">TIER 2 · CONTRARIAN</span>
+        </div>
+        <div style="font-size:6.15pt;line-height:1.25;">
+          <p><strong>Line Shift:</strong> Open DEN −4.5 → Fri <span class="mono">−6.5 / 45.0</span> → Sun <span class="mono"><strong>DEN −6.5 / 44.5</strong></span> (touching −7) &nbsp;|&nbsp; <strong>Engine:</strong> 4/4 DEN SU (27.0–22.0), 3/4 <strong>LV +6.5</strong> (Opus DEN −6.5), 4/4 <strong>O45.0</strong> <span class="mdots"><span class="md md-g">H</span><span class="md md-g">N</span><span class="md md-g">C</span><span class="md md-b">O</span></span></p>
+          <p style="margin-top:2px;"><strong>GameDay Read:</strong> LV rookie QB <strong>Fernando Mendoza</strong> absorbing 5+ sacks/gm vs DEN rush, yet 3/4 models fade 2+ pts of steam in a 62-pt Week 11 shootout rematch (38–24). <strong>Top Edge: Over 44.5</strong> (dome + Vinovich clean whistle + Sat Over lesson). <em>Freak:</em> DeCamillis fake-punt steal!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Compact Comparison Table: Open -> Fri -> Sun Line & Physics -->
+    <div class="card tinted">
+      <div style="font-size:6.2pt;font-weight:900;text-transform:uppercase;color:#0f172a;margin-bottom:3px;">Friday Lock → Sunday GameDay Market &amp; Physics Audit (5 Remaining Games)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Game</th>
+            <th class="c">Open Line</th>
+            <th class="c">Fri Engine Lock</th>
+            <th class="c">Sun Live (DK)</th>
+            <th class="c">Spread Δ</th>
+            <th class="c">Total Δ</th>
+            <th>Venue / Wind Physics Impact</th>
+            <th>Key Official / Hidden Edge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="b">DAL @ LAR</td><td class="c mono">LAR −4.5 / 53.0</td><td class="c mono">LAR −3.5 / 51.5</td><td class="c mono b">LAR −3.5 / 51.5</td><td class="c">0.0</td><td class="c">0.0</td><td>68°F canopy · Zero wind · Aubrey 65+ unlocked</td><td>Land Clark (light DPI) · Giff Smith DL</td></tr>
+          <tr><td class="b">DET @ MIN</td><td class="c mono">MIN −2.5 / 45.5</td><td class="c mono">MIN −4.5 / 44.5</td><td class="c mono b" style="color:#065f46;">MIN −3.5 / 45.5</td><td class="c b" style="color:#065f46;">−1.0 (MIN)</td><td class="c">+1.0</td><td>72°F dome · Noise kills backup OT cadence</td><td>Alex Kemp · Flores vs Chris Hubbard</td></tr>
+          <tr><td class="b">NE @ KC</td><td class="c mono">KC −10.5 / 45.0</td><td class="c mono">KC −10.5 / 38.5</td><td class="c mono b" style="color:#991b1b;">KC −10.5 / 36.5</td><td class="c">0.0</td><td class="c b" style="color:#991b1b;">−2.0 (U)</td><td>53°F dry · <strong>33–35 mph gusts!</strong> (−4–6 yd FG)</td><td>Shawn Smith (UR/DPI) · Cullen vs Lomu OUT</td></tr>
+          <tr><td class="b">NYJ @ ARI</td><td class="c mono">NYJ −3.0 / 45.5</td><td class="c mono">NYJ −5.5 / 43.5</td><td class="c mono b">NYJ −4.5 / 42.5</td><td class="c">−1.0 (NYJ)</td><td class="c">−1.0</td><td>70°F dome · Zero wind · Ryland 60+ live</td><td>Scott Novak (16.5/gm!) · ARI gutted</td></tr>
+          <tr><td class="b">DEN @ LV</td><td class="c mono">DEN −4.5 / 43.5</td><td class="c mono">DEN −6.5 / 45.0</td><td class="c mono b">DEN −6.5 / 44.5</td><td class="c">0.0</td><td class="c">−0.5</td><td>70°F dome · 2,190 ft (+1–2 yd carry)</td><td>Bill Vinovich (11.7/gm) · DeCamillis fake</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · Remaining Marquee Deep Dives · Friday Pre-Kickoff Locks Unmodified</span>
+    <span>Engine Baseline + Live DraftKings / ESPN Updates · Page 2 of 4</span>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- PAGE 3 — MULTIMODAL /VIDEO-WATCHER SENTIMENT & SOCIAL MEDIA PULSE     -->
+<!-- ===================================================================== -->
+<div class="page page-break">
+  <div class="content">
+    <div class="masthead p3 sm">
+      <div>
+        <div class="mh-kicker violet">Section 4–6 · Multimodal /video-watcher + Social &amp; Beat-Writer Pulse</div>
+        <h1>Key Player &amp; Coach Sentiment Analysis</h1>
+        <div class="mh-sub">4 Verified Dec 2026 Press Conferences Watched via <span class="mono">probe → transcript / mlx-whisper → storyboard.jpg → comments</span> · Exact MM:SS Timestamps</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge violet">4 Videos · 43:53 Runtime</div><br />
+        110,541 Total Views<br />
+        370 YouTube Comments Audited
+      </div>
+    </div>
+
+    <h2>
+      <span>4. Multimodal YouTube Player Evidence Ledger (<span class="mono">/video-watcher</span> Pipeline)</span>
+      <span class="h2-tag">All visual demeanor reads verified directly from inspected <span class="mono">storyboard_*.jpg</span> contact sheets via <span class="mono">read_file</span></span>
+    </h2>
+
+    <div class="two-col">
+      <!-- VIDEO 1: DAL @ LAR -->
+      <div class="vid-card neu">
+        <div class="vid-top">
+          <div>
+            <div class="vid-who">Dak Prescott &amp; CeeDee Lamb <span class="muted">(DAL @ LAR)</span></div>
+            <div class="vid-meta">Dallas Cowboys · Dec 17 · 13:50 · 24,211 views / 272 L / 59 C · <span class="mono">Eeidi6yA7qU</span></div>
+          </div>
+          <div class="score-chip sc-neu">+0.5 <span style="font-size:5.6pt;font-weight:700;">Δ +2.0</span></div>
+        </div>
+        <div class="vid-sec-lbl">Verbatim Spoken Quotes (auto_web_subs)</div>
+        <div class="vquote"><span class="ts">[00:28]</span>"regardless of the record... if it's hard, if it's a fight, like sign me up for it." — <strong>Dak Prescott</strong></div>
+        <div class="vquote"><span class="ts">[09:12]</span>"I'm not going to get used to not being in the playoffs... this is not becoming my new norm." — <strong>CeeDee Lamb</strong></div>
+        <div class="vquote"><span class="ts">[11:48]</span>"He taught me the routes without even teaching me... he got that dog mentality." — <strong>CeeDee on Davante Adams</strong></div>
+        <div class="vid-sec-lbl">Visual Demeanor (Storyboard 01–03.jpg)</div>
+        <p style="font-size:6.05pt;">Dak is guarded &amp; smile-free: tight lips under low-pulled cap (<span class="mono">02:22</span>), holds/rubs <strong>right shoulder</strong> (<span class="mono">02:46</span>), head bowed (<span class="mono">03:10, 05:08</span>). CeeDee opens heavy-lidded (<span class="mono">09:05</span>) before flashing the video's lone spark: a <strong>wide open-mouthed smile</strong> on Davante Adams (<span class="mono">11:28</span>).</p>
+        <div class="vid-sec-lbl">Fan Comment Sentiment (40 threads)</div>
+        <p style="font-size:5.95pt;"><strong>Split:</strong> Big CeeDee love (<em>+11</em> favorite WR; <em>+5</em> attitude) vs. sharp Dak playoff fatigue (<em>+4</em> "never win a Superbowl"; <em>+3</em> "dumb conservative plays"). <em>Sub-scores:</em> Dak +0.5 · CeeDee +1.0 · Fans −1.5.</p>
+      </div>
+
+      <!-- VIDEO 2: DET @ MIN -->
+      <div class="vid-card pos">
+        <div class="vid-top">
+          <div>
+            <div class="vid-who">Kirk Cousins <span class="muted">(DET @ MIN · SNF)</span></div>
+            <div class="vid-meta">Minnesota Vikings · Dec 16 · 10:19 · 49,463 views / 547 L / 110 C · <span class="mono">jLbKpQiopXw</span></div>
+          </div>
+          <div class="score-chip sc-pos">+3.5 <span style="font-size:5.6pt;font-weight:700;">Δ +0.5</span></div>
+        </div>
+        <div class="vid-sec-lbl">Verbatim Spoken Quotes (auto_web_subs)</div>
+        <div class="vquote"><span class="ts">[01:20]</span>"this four-game stretch... it's kind of like the fourth quarter... the calm before the storm."</div>
+        <div class="vquote"><span class="ts">[05:16]</span>"able to see it [Flores' defense] in practice, in training camp... anytime you're more familiar... handle it better."</div>
+        <div class="vquote"><span class="ts">[09:40]</span>"realizing, oh, I'm not crazy... the guy who's the greatest ever [Brady] also struggled with this"</div>
+        <div class="vid-sec-lbl">Visual Demeanor (Storyboard 01–03.jpg)</div>
+        <p style="font-size:6.05pt;">By far the <strong>loosest, highest-energy presser</strong>: relaxed chuckle (<span class="mono">02:57</span>), broad arm diagrams (<span class="mono">03:32</span>), serious focus on Achilles bodywork (<span class="mono">06:11</span>), then <strong>beaming open-mouthed laughs</strong> on Brady texts (<span class="mono">07:22, 07:40</span>) &amp; emphatic smile closing on conviction (<span class="mono">10:01</span>).</p>
+        <div class="vid-sec-lbl">Fan Comment Sentiment (50 threads)</div>
+        <p style="font-size:5.95pt;"><strong>Electric hype:</strong> <em>+34</em> "Spread the love Kirk"; <em>+31</em> "big game from u and jets"; <em>+24</em> "licking his chops"; <em>+20</em> praising <span class="mono">5:10</span> veteran answer vs. Kyler/JJ. Lone caution: blitz protection.</p>
+      </div>
+
+      <!-- VIDEO 3: NE @ KC -->
+      <div class="vid-card neg">
+        <div class="vid-top">
+          <div>
+            <div class="vid-who">Patrick Mahomes <span class="muted">(NE @ KC · MNF)</span></div>
+            <div class="vid-meta">KMBC 9 · Dec 17 · 11:57 · 12,307 views / 91 L / 24 C · <span class="mono">ra9W5Oz-Ung</span> · <em>MLX Whisper</em></div>
+          </div>
+          <div class="score-chip sc-neg">−1.5 <span style="font-size:5.6pt;font-weight:700;">Δ −3.5</span></div>
+        </div>
+        <div class="vid-sec-lbl">Verbatim Spoken Quotes (offline large-v3-turbo)</div>
+        <div class="vquote"><span class="ts">[01:13]</span>"the four interceptions that I've had are plays that I could have eliminated by just not forcing it"</div>
+        <div class="vquote"><span class="ts">[06:46]</span>"[Creed Humphrey] is in a lull right now, but I expect him to bounce back out of it."</div>
+        <div class="vquote"><span class="ts">[11:38]</span>"where I didn't have the conviction was kind of the two interceptions... not trusting it"</div>
+        <div class="vid-sec-lbl">Visual Demeanor (Storyboard 01–03.jpg · 25 scene tiles)</div>
+        <p style="font-size:6.05pt;"><strong>Heaviest, most subdued presser of Week 15:</strong> <strong>ZERO smiles across all 25 frames.</strong> Eyes closed adjusting neck (<span class="mono">00:00</span>), tilted skeptical brow (<span class="mono">02:30</span>), tense lip-press (<span class="mono">07:28</span>), heavy downward-squinted eyes (<span class="mono">09:57</span>) discussing Arrowhead MNF energy; hamstring "50-yard run? Maybe not" (<span class="mono">06:27</span>).</p>
+        <div class="vid-sec-lbl">Fan Comment Sentiment (17 threads)</div>
+        <p style="font-size:5.95pt;"><strong>Loyal yet alarmed:</strong> <em>+7</em> deep respect; <em>+4</em> "love how he handles everyone"; <em>+4</em> <strong>"Eyes and Body Language is Telling… can't mask it."</strong> Plus calls to play RBs K9 &amp; Emmett Johnson.</p>
+      </div>
+
+      <!-- VIDEO 4: CHI @ BUF POSTGAME -->
+      <div class="vid-card pos">
+        <div class="vid-top">
+          <div>
+            <div class="vid-who">Caleb Williams <span class="muted">(CHI @ BUF · Sat Postgame)</span></div>
+            <div class="vid-meta">Chicago Bears · Dec 20 (05:56Z) · 07:47 · 24,560 views / 629 L / 177 C · <span class="mono">EAqbvaiQd-c</span></div>
+          </div>
+          <div class="score-chip sc-pos">+1.5 <span style="font-size:5.6pt;font-weight:700;">Δ −3.0</span></div>
+        </div>
+        <div class="vid-sec-lbl">Verbatim Spoken Quotes (auto_web_subs)</div>
+        <div class="vquote"><span class="ts">[01:46]</span>"I'll never put blame on anybody other than the side that I can help and control."</div>
+        <div class="vquote"><span class="ts">[04:45]</span>"We're 11 and three. Uh we're in a good spot... make sure we're locked in"</div>
+        <div class="vquote"><span class="ts">[06:59]</span>"the event is that we lost... I would say the reaction equals the outcome."</div>
+        <div class="vid-sec-lbl">Visual Demeanor (Storyboard 01–02.jpg)</div>
+        <p style="font-size:6.05pt;">Sober, drained, zero smiles across 24 frames, yet <strong>zero frustration flares</strong>: shoulders hunched gripping podium (<span class="mono">00:00</span>), owning keeper sack eyes-down (<span class="mono">00:20–00:41</span>), steady locked-in gaze on thesis (<span class="mono">07:06–07:26</span>), brisk exit (<span class="mono">07:47</span>) pivoting to Christmas vs. GB.</p>
+        <div class="vid-sec-lbl">Fan Comment Sentiment (50 threads)</div>
+        <p style="font-size:5.95pt;"><strong>Surprisingly upbeat:</strong> <em>+122</em> "not upset at this loss"; <em>+86</em> Bills fan respect; <em>+55</em> "391 yards… beat Packers on Christmas"; <em>+48</em> "love this QB!" Vocal anger at <strong>C Garrett Bradbury</strong> (<em>+80, +23</em>).</p>
+      </div>
+    </div>
+
+    <h2>
+      <span>5. Sentiment Shift Matrix (Friday Baseline Dot vs. Sunday GameDay Bar · Scale −5 to +5)</span>
+      <span class="h2-tag">Inline SVG comparing locked Fri Dec 18 <span class="mono">sentiment30d</span> vs. Sun Dec 20 Video-Watcher / GameDay adjusted score</span>
+    </h2>
+
+    <div class="card tinted" style="padding:4px 7px;">
+      <svg viewBox="0 0 760 148" width="100%" style="display:block;">
+        <!-- Legend cleanly positioned away from SUN SCORE header -->
+        <rect x="260" y="1" width="286" height="14" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+        <circle cx="274" cy="8" r="3.6" fill="#0f172a"/>
+        <text x="281" y="10.8" font-size="7.6" fill="#334155" font-weight="700">Fri Baseline</text>
+        <rect x="342" y="4.5" width="13" height="7" rx="1.5" fill="#059669"/>
+        <text x="359" y="10.8" font-size="7.6" fill="#334155" font-weight="700">Sun Pos (+)</text>
+        <rect x="421" y="4.5" width="13" height="7" rx="1.5" fill="#dc2626"/>
+        <text x="438" y="10.8" font-size="7.6" fill="#334155" font-weight="700">Sun Neg (−)</text>
+        <text x="498" y="10.8" font-size="7.2" fill="#64748b" font-weight="700">Scale: −5 to +5</text>
+
+        <!-- Plot area: x from 170 to 630 (46px per unit, 0 at x=400) -->
+        <g stroke="#e2e8f0" stroke-width="0.8">
+          <line x1="170" y1="20" x2="170" y2="132"/>
+          <line x1="216" y1="20" x2="216" y2="132"/>
+          <line x1="262" y1="20" x2="262" y2="132"/>
+          <line x1="308" y1="20" x2="308" y2="132"/>
+          <line x1="354" y1="20" x2="354" y2="132"/>
+          <line x1="446" y1="20" x2="446" y2="132"/>
+          <line x1="492" y1="20" x2="492" y2="132"/>
+          <line x1="538" y1="20" x2="538" y2="132"/>
+          <line x1="584" y1="20" x2="584" y2="132"/>
+          <line x1="630" y1="20" x2="630" y2="132"/>
+        </g>
+        <line x1="400" y1="18" x2="400" y2="132" stroke="#0f172a" stroke-width="1.3"/>
+        <g font-size="7.5" fill="#64748b" text-anchor="middle" font-weight="700">
+          <text x="170" y="143">−5</text><text x="216" y="143">−4</text><text x="262" y="143">−3</text>
+          <text x="308" y="143">−2</text><text x="354" y="143">−1</text><text x="400" y="143" fill="#0f172a">0</text>
+          <text x="446" y="143">+1</text><text x="492" y="143">+2</text><text x="538" y="143">+3</text>
+          <text x="584" y="143">+4</text><text x="630" y="143">+5</text>
+        </g>
+        <text x="698" y="12" font-size="7.4" fill="#0f172a" font-weight="900" text-anchor="middle">SUN SCORE (Δ)</text>
+
+        <!-- Row 1: MIN Fri +3.0 -> Sun +3.5 -->
+        <text x="160" y="31" font-size="8.2" fill="#0f172a" font-weight="800" text-anchor="end">MIN · Kirk Cousins (SNF)*</text>
+        <rect x="400" y="23" width="161" height="10.5" rx="2" fill="#059669" opacity="0.88"/>
+        <circle cx="538" cy="28.2" r="3.8" fill="#0f172a" stroke="#fff" stroke-width="0.9"/>
+        <text x="698" y="31" font-size="8.0" fill="#065f46" font-weight="900" text-anchor="middle">+3.5  (Δ +0.5)</text>
+
+        <!-- Row 2: CHI Fri +4.5 -> Sun +1.5 -->
+        <text x="160" y="47" font-size="8.2" fill="#0f172a" font-weight="800" text-anchor="end">CHI · Caleb Williams (Post)*</text>
+        <rect x="400" y="39" width="69" height="10.5" rx="2" fill="#059669" opacity="0.72"/>
+        <line x1="469" y1="44.2" x2="607" y2="44.2" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <circle cx="607" cy="44.2" r="3.8" fill="#0f172a" stroke="#fff" stroke-width="0.9"/>
+        <text x="698" y="47" font-size="8.0" fill="#92400e" font-weight="900" text-anchor="middle">+1.5  (Δ −3.0)</text>
+
+        <!-- Row 3: DET Fri +1.5 -> Sun +1.5 -->
+        <text x="160" y="63" font-size="8.2" fill="#334155" font-weight="700" text-anchor="end">DET · Lions (Gibbs / OL)</text>
+        <rect x="400" y="55" width="69" height="10.5" rx="2" fill="#10b981" opacity="0.5"/>
+        <circle cx="469" cy="60.2" r="3.8" fill="#0f172a" stroke="#fff" stroke-width="0.9"/>
+        <text x="698" y="63" font-size="7.9" fill="#475569" font-weight="800" text-anchor="middle">+1.5  (Δ  0.0)</text>
+
+        <!-- Row 4: DAL Fri -1.5 -> Sun +0.5 -->
+        <text x="160" y="79" font-size="8.2" fill="#0f172a" font-weight="800" text-anchor="end">DAL · Dak &amp; CeeDee (Sun)*</text>
+        <rect x="400" y="71" width="23" height="10.5" rx="2" fill="#d97706" opacity="0.88"/>
+        <line x1="331" y1="76.2" x2="400" y2="76.2" stroke="#059669" stroke-width="1.4" stroke-dasharray="3,2"/>
+        <circle cx="331" cy="76.2" r="3.8" fill="#0f172a" stroke="#fff" stroke-width="0.9"/>
+        <text x="698" y="79" font-size="8.0" fill="#065f46" font-weight="900" text-anchor="middle">+0.5  (Δ +2.0)</text>
+
+        <!-- Row 5: LAR Fri +0.5 -> Sun +0.5 -->
+        <text x="160" y="95" font-size="8.2" fill="#334155" font-weight="700" text-anchor="end">LAR · Rams (baseline)</text>
+        <rect x="400" y="87" width="23" height="10.5" rx="2" fill="#10b981" opacity="0.45"/>
+        <circle cx="423" cy="92.2" r="3.8" fill="#0f172a" stroke="#fff" stroke-width="0.9"/>
+        <text x="698" y="95" font-size="7.9" fill="#475569" font-weight="800" text-anchor="middle">+0.5  (Δ  0.0)</text>
+
+        <!-- Row 6: NE Fri -0.5 -> Sun -0.5 -->
+        <text x="160" y="111" font-size="8.2" fill="#334155" font-weight="700" text-anchor="end">NE · Patriots (Maye / DeVito)</text>
+        <rect x="377" y="103" width="23" height="10.5" rx="2" fill="#f87171" opacity="0.55"/>
+        <circle cx="377" cy="108.2" r="3.8" fill="#0f172a" stroke="#fff" stroke-width="0.9"/>
+        <text x="698" y="111" font-size="7.9" fill="#475569" font-weight="800" text-anchor="middle">−0.5  (Δ  0.0)</text>
+
+        <!-- Row 7: KC Fri +2.0 -> Sun -1.5 -->
+        <text x="160" y="127" font-size="8.2" fill="#0f172a" font-weight="800" text-anchor="end">KC · Patrick Mahomes (MNF)*</text>
+        <rect x="331" y="119" width="69" height="10.5" rx="2" fill="#dc2626" opacity="0.9"/>
+        <line x1="400" y1="124.2" x2="492" y2="124.2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+        <circle cx="492" cy="124.2" r="3.8" fill="#0f172a" stroke="#fff" stroke-width="0.9"/>
+        <text x="698" y="127" font-size="8.0" fill="#991b1b" font-weight="900" text-anchor="middle">−1.5  (Δ −3.5)</text>
+      </svg>
+      <div style="font-size:5.4pt;color:#64748b;margin-top:1px;">*Direct <span class="mono">/video-watcher</span> multimodal observation (speech + storyboard visual demeanor + YouTube comments). Non-asterisked teams hold Friday baseline adjusted for verified Sunday injury reports.</div>
+    </div>
+
+    <h2>
+      <span>6. Social Media, Insider &amp; Locker-Room Pulse (Dec 19–20, 2026)</span>
+      <span class="h2-tag">Transparent Access Audit · Verified Public Pressers &amp; Beat Reporting</span>
+    </h2>
+
+    <div class="two-col">
+      <div class="card violet-left">
+        <div style="font-size:6.25pt;font-weight:900;text-transform:uppercase;color:#5b21b6;margin-bottom:2px;">Key Verified Locker-Room &amp; Beat Quotes (ESPN / Team Feeds)</div>
+        <ul style="margin-left:11px;font-size:6.05pt;line-height:1.26;">
+          <li><strong>Seahawks HC Mike Macdonald</strong> (post 25–17 @ PHI): <em>"We're not winning fancy points... This league's about finding ways to win, finding solutions, staying together."</em></li>
+          <li><strong>Seahawks S Nick Emmanwori</strong> (on Ernest Jones IV): <em>"EJ was preaching... 'This is kind of like a game to get you ready for the playoffs.'"</em></li>
+          <li><strong>Lions RB Jahmyr Gibbs</strong> (ankle status for SNF): <em>"90–95% healthy."</em></li>
+          <li><strong>Commanders GM Adam Peters</strong> (on WR Brandon Aiyuk): <em>"I don't think this week is going to happen."</em> (WR Antonio Williams playing on <em>"pain tolerance."</em>)</li>
+          <li><strong>Patriots QB Drake Maye</strong> (per Tom Pelissero / NBC): Out of walking boot &amp; traveling to KC sideline — morale lift for NE locker room despite ruling out.</li>
+        </ul>
+      </div>
+      <div class="card dark-left tinted">
+        <div style="font-size:6.25pt;font-weight:900;text-transform:uppercase;color:#0f172a;margin-bottom:2px;">Platform Access Transparency &amp; Edge Synthesis</div>
+        <ul style="margin-left:11px;font-size:6.05pt;line-height:1.26;">
+          <li><strong>X / Twitter (<span class="mono">x.com</span>):</strong> Checked via browser — <strong>NOT signed in</strong> (login gate shown). Per protocol, no bypass attempted; supplemented with ESPN NFL News, NFL.com, Patriots/Vikings/Cowboys/Bears official feeds, and YouTube comments.</li>
+          <li><strong>YouTube (OAuth + Data API v3):</strong> Fully authenticated! Pulled 4 official team/TV pressers + 157 comment threads (370 total comments) across 4 active Week 15 storylines.</li>
+          <li><strong>#1 Emotional Edge — SNF:</strong> <strong>Kirk Cousins (+3.5)</strong> is loose, rested, and glowing about facing Detroit's D with Flores-hardened reps.</li>
+          <li><strong>#1 Contrarian Trap — MNF:</strong> <strong>Patrick Mahomes (−1.5, Δ −3.5)</strong> looks visibly burdened (zero smiles, INT self-critique, snap lull). Public assumes a routine KC blowout; watch the −10.5 spread closely!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <strong>Narrative Contrast of Week 15:</strong> Compare <strong>Kirk Cousins</strong> (laughing widely at <span class="mono">07:22</span>, beaming at <span class="mono">10:01</span> with a rested post-bye mind) against <strong>Patrick Mahomes</strong> (zero smiles across 25 frames, squinted tired eyes at <span class="mono">09:57</span>, admitting lost conviction on INTs). That <strong>5.0-point visual-sentiment chasm</strong> between two playoff contenders tells you where to allocate Sunday night conviction (<strong>MIN −3.5</strong>) vs. Monday night caution (<strong>KC −10.5</strong>).
+    </div>
+  </div>
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · <span class="mono">/video-watcher</span> Evidence · YouTube: <span class="mono">Eeidi6yA7qU · jLbKpQiopXw · ra9W5Oz-Ung · EAqbvaiQd-c</span> + ESPN</span>
+    <span>Verified Timestamps &amp; Quotes · Page 3 of 4</span>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- PAGE 4 — DISTILLED ACTION BOARD, SHORTS RADAR & LIVE SCORECARD        -->
+<!-- ===================================================================== -->
+<div class="page page-break">
+  <div class="content">
+    <div class="masthead p4 sm">
+      <div>
+        <div class="mh-kicker amber">Section 7–9 · Final Distillation, Shorts Telemetry &amp; GameDay Scorecard</div>
+        <h1>Distilled GameDay Action Board &amp; Live Tracker</h1>
+        <div class="mh-sub">Engine + Live Updates + Video/Social Sentiment Fused Into Ranked Conviction Tiers — Ready for Pen-and-Paper Tracking</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge amber">Print &amp; Watch Sheet</div><br />
+        Sun Dec 20 – Mon Dec 21<br />
+        4-Model Final Grading Ready
+      </div>
+    </div>
+
+    <h2>
+      <span>7. Ranked Conviction Tiers — All 5 Remaining Sunday / Monday Games</span>
+      <span class="h2-tag">Synthesis of 4-Model Engine Agreement, Live Line Delta, Injury Impact, Weather &amp; <span class="mono">/video-watcher</span> Sentiment Δ</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="c" style="width:11%;">Conviction Tier</th>
+          <th style="width:15%;">Matchup / Time (ET)</th>
+          <th class="c" style="width:12%;">Distilled Play</th>
+          <th class="c" style="width:10%;">Engine / Line Δ</th>
+          <th class="c" style="width:9%;">Video Sent Δ</th>
+          <th style="width:24%;">Primary Driver (Injury / Weather / Matchup)</th>
+          <th style="width:19%;">Risk / Watch Item</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c"><span class="pill p-lock">TIER 1 · LOCK</span></td>
+          <td><strong>DET @ MIN</strong><br><span class="muted">Sun 8:20 PM · NBC</span></td>
+          <td class="c b" style="color:#065f46;">MIN −3.5<br><span class="muted" style="font-weight:600;">Lean: Pass O/U</span></td>
+          <td class="c">4/4 MIN<br><span class="mono" style="color:#065f46;">−4.5→−3.5</span></td>
+          <td class="c b" style="color:#065f46;">MIN +3.5<br><span class="mono">(+0.5)</span></td>
+          <td><strong>1-pt discount</strong> vs Fri lock! DET starts street OT Chris Hubbard at LT vs Flores #1 D; Cousins loose &amp; rested.</td>
+          <td>Gibbs ("90–95%") back active creates slight <strong>Over 45.5</strong> threat vs 4/4 U.</td>
+        </tr>
+        <tr>
+          <td class="c"><span class="pill p-lock">TIER 1 · LOCK</span></td>
+          <td><strong>DAL @ LAR</strong><br><span class="muted">Sun 4:25 PM · CBS</span></td>
+          <td class="c b" style="color:#065f46;">LAR −3.5<br><span class="muted" style="font-weight:600;">Mild: U51.5</span></td>
+          <td class="c">4/4 LAR<br><span class="mono">−3.5→−3.5</span></td>
+          <td class="c b" style="color:#92400e;">DAL +0.5<br><span class="mono">(+2.0)</span></td>
+          <td><strong>Jake Ferguson unlikely/OUT</strong> guts DAL TE chip protection vs Garrett (exp. play) + Donald; LA #5 D controls pace.</td>
+          <td>CeeDee pride + zero-drag SoFi turf + Sat Over trend (0–8 totals!).</td>
+        </tr>
+        <tr>
+          <td class="c"><span class="pill p-info">TIER 2 · VALUE</span></td>
+          <td><strong>DEN @ LV</strong><br><span class="muted">Sun 4:25 PM · CBS</span></td>
+          <td class="c b" style="color:#1e40af;">OVER 44.5<br><span class="muted" style="font-weight:600;">Dog: LV +6.5</span></td>
+          <td class="c">4/4 DEN SU<br><span class="mono">3/4 LV +6.5</span></td>
+          <td class="c muted">No video<br><span class="mono">DEN +3.5*</span></td>
+          <td>4/4 Over inside windless 70°F dome (2,190 ft) + lenient Vinovich (11.7/gm) + Wk 11 62-pt meeting (38–24).</td>
+          <td>LV rookie QB Mendoza takes 5+ sacks/gm; DEN −6.5 backdoor risk.</td>
+        </tr>
+        <tr>
+          <td class="c"><span class="pill p-risk">TIER 3 · CAUTION</span></td>
+          <td><strong>NE @ KC</strong><br><span class="muted">Mon 8:15 PM · ESPN</span></td>
+          <td class="c b" style="color:#991b1b;">KC SU / U36.5<br><span class="muted" style="font-weight:600;">Fade −10.5?</span></td>
+          <td class="c">4/4 KC<br><span class="mono" style="color:#991b1b;">38.5→36.5</span></td>
+          <td class="c b" style="color:#991b1b;">KC −1.5<br><span class="mono">(−3.5!)</span></td>
+          <td><strong>Mahomes 0 smiles/25 frames</strong>, INT self-critique, snap lull; 33–35 mph gusts + Stevenson active favor grinder.</td>
+          <td>OT Caleb Lomu OUT helps Spags dominate rib-bruised DeVito (KC wins ugly).</td>
+        </tr>
+        <tr>
+          <td class="c"><span class="pill p-watch">TIER 3 · WATCH</span></td>
+          <td><strong>NYJ @ ARI</strong><br><span class="muted">Sun 4:05 PM · FOX</span></td>
+          <td class="c b" style="color:#92400e;">OVER 42.5<br><span class="muted" style="font-weight:600;">Re-eval ARI</span></td>
+          <td class="c">4/4 NYJ SU<br><span class="mono">−5.5→−4.5</span></td>
+          <td class="c muted">No video<br><span class="mono">ARI +0.5*</span></td>
+          <td><strong>Novak (16.5 flags/gm)</strong> + dome turf + total dipped 43.5→42.5. ARI gutted (WR/RB IR stack) dents Fri ARI +5.5 pick!</td>
+          <td>Slovis vs NYJ D; if NYJ scores early, backup-heavy ARI could stall.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>
+      <span>8. Produced Studio v3 YouTube Shorts Telemetry &amp; Freak-Play Watchlist</span>
+      <span class="h2-tag">6/6 Public · Uploaded Dec 19, 04:39Z · Total: <strong>32 views / 0 L / 0 C</strong> · Studio v3 Hybrid Omni + Lyria-002 + Single-Voice TTS</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Short / Video ID</th>
+          <th class="c" style="width:8%;">Dur</th>
+          <th class="c" style="width:8%;">Views</th>
+          <th class="c" style="width:8%;">L / C</th>
+          <th style="width:36%;">Headline Crazy Surprise Call (Pre-Kickoff Lock)</th>
+          <th style="width:22%;">Status / Broadcast Trigger</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SEA @ PHI</strong><br><span class="mono muted">0MbCZGZHsPk</span></td>
+          <td class="c mono">1:09</td><td class="c b">11</td><td class="c">0 / 0</td>
+          <td>Mid-Game McKee Hook + Dual 55+ yd FGs in calm Philly air (~12%)</td>
+          <td><span class="pill p-lean">PARTIAL HIT</span> McKee entered Q4 (Milton inj.); Myers 4/4 FG (max 45)</td>
+        </tr>
+        <tr>
+          <td><strong>CHI @ BUF</strong><br><span class="mono muted">ZkoWXxqmRXE</span></td>
+          <td class="c mono">1:16</td><td class="c b">8</td><td class="c">0 / 0</td>
+          <td>The Cheffers-to-Bass Sub-Freezing Swing (~8%)</td>
+          <td><span class="pill p-lean">PARTIAL HIT</span> Bass 45-yd GW FG (0:23) + Cheffers 11 flags!</td>
+        </tr>
+        <tr>
+          <td><strong>DAL @ LAR</strong><br><span class="mono muted">iyDJF0n7izI</span></td>
+          <td class="c mono">1:15</td><td class="c b">1</td><td class="c">0 / 0</td>
+          <td>Brandon Aubrey Drills 66-yd SoFi Record Bomb (~13%)</td>
+          <td><span class="pill p-info">WATCH Q2/Q4</span> Any DAL drive stall past own 48-yd line</td>
+        </tr>
+        <tr>
+          <td><strong>DET @ MIN</strong><br><span class="mono muted">7Dwb7eyclYo</span></td>
+          <td class="c mono">1:15</td><td class="c b">2</td><td class="c">0 / 0</td>
+          <td>Will Reichard Uncontested Halftime Fair-Catch Free Kick 63+ (~5%)</td>
+          <td><span class="pill p-info">WATCH 0:04 Q2</span> Fair catch near midfield w/ windless dome</td>
+        </tr>
+        <tr>
+          <td><strong>NE @ KC</strong><br><span class="mono muted">nb91n7t0BDc</span></td>
+          <td class="c mono">1:14</td><td class="c b">0</td><td class="c">0 / 0</td>
+          <td>Double-Kicker Wind &amp; Flag Carousel (~6%) / Toub Rule 10-2-4 (~9%)</td>
+          <td><span class="pill p-info">WATCH MNF</span> 33–35 mph Arrowhead gusts + Tucker/Butker</td>
+        </tr>
+        <tr>
+          <td><strong>Quick Picks (10 Reg.)</strong><br><span class="mono muted">t-MAsq5buEg</span></td>
+          <td class="c mono">2:37</td><td class="c b">10</td><td class="c">0 / 0</td>
+          <td>Lock: GB 27–14 (4/4) · Upset: CLE 20–17 (4/4) · Split: IND/TEN (3–1)</td>
+          <td><span class="pill p-win">LIVE Q2</span> CLE 10–0 ✓ · TEN 17–0 (Opus!) · GB 7–7</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>
+      <span>9. Executive Distillation — 5 Things That Matter Most Today</span>
+      <span class="h2-tag">Actionable GameDay Takeaways</span>
+    </h2>
+
+    <div class="card tinted dark-left" style="padding:4px 7.5px;">
+      <ol style="margin-left:12px;font-size:5.95pt;line-height:1.25;">
+        <li><strong>Best Remaining Play on the Board — <span style="color:#065f46;">MIN −3.5 (SNF)</span>:</strong> The market gave us a full 1-point gift off Friday's −4.5 because Jahmyr Gibbs is active ("90–95%"), yet Detroit is trotting out emergency LT Chris Hubbard (unsigned two weeks ago!) into the loudest dome in football while Kirk Cousins radiates <strong>+3.5 peak calm</strong>.</li>
+        <li><strong>Biggest Warning Flag — <span style="color:#991b1b;">Patrick Mahomes Body Language (MNF, Δ −3.5)</span>:</strong> Watching the full KMBC 9 presser revealed zero smiles across 25 frames, heavy eyes, and raw self-critique over INTs and Creed Humphrey's snap lull. With the total crashing <strong>38.5 → 36.5</strong> in 33–35 mph gusts, KC still wins SU (Lomu OUT) — <em>don't blindly lay −10.5</em>.</li>
+        <li><strong>Fix the Engine's Total Bias Immediately:</strong> Saturday's <strong>0–8 O/U sweep</strong> exposed systematic cold-weather Under groupthink (both SEA@PHI and CHI@BUF flew Over on dry/heated turf). Upgrade dome totals (<strong>DEN@LV O44.5, NYJ@ARI O42.5</strong>) and only trust Unders where <em>true wind</em> (Arrowhead) or <em>backup-QB mudfests</em> (PIT/HOU) exist.</li>
+        <li><strong>Claude Opus 5.5 Is Earning Its Contrarian Seat:</strong> On Sunday's early Q2 board, Opus stands alone on <strong>TEN outright (up 17–0!)</strong> and <strong>CAR +3.5 (up 17–10!)</strong> — validating why pairing Anthropic + Gemini Frontier models beats single-model groupthink. Meanwhile <strong>Gemini 4 Neon</strong> leads Saturday margin accuracy (<strong>4.0 pts avg err</strong>).</li>
+        <li><strong>Distribution Note for Studio v3 Shorts:</strong> Early reach is modest (32 views / 0 comments after ~33h). Next wave: add a pinned poll comment + 1-line controversy title hook on Sunday afternoon/MNF cuts (e.g., <em>"0 Smiles: Is Mahomes OK for MNF?!"</em>) to drive comments.</li>
+      </ol>
+    </div>
+
+    <h2>
+      <span>Printable Live Pen-and-Paper Remaining Games Scorecard</span>
+      <span class="h2-tag">Fill in final scores as games go final · Grade H (Helium) · N (Neon) · C (Carbon) · O (Opus) · Me!</span>
+    </h2>
+
+    <table class="tally">
+      <thead>
+        <tr>
+          <th style="width:16%;">Game (Window)</th>
+          <th style="width:12%;">4-Model Avg</th>
+          <th style="width:11%;">Sun Line</th>
+          <th style="width:11%;">Actual Final</th>
+          <th style="width:6%;">H</th>
+          <th style="width:6%;">N</th>
+          <th style="width:6%;">C</th>
+          <th style="width:6%;">O</th>
+          <th style="width:8%;">My Pick</th>
+          <th style="width:6%;">ATS?</th>
+          <th style="width:6%;">O/U?</th>
+          <th style="width:6%;">Freak?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="lbl">CLE @ NYG (1:00 ET)</td><td class="mono">CLE 20–17</td><td class="mono">NYG −3 / 41.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl">IND @ TEN (1:00 ET)*</td><td class="mono">IND 26–25</td><td class="mono">IND −1.5 / 47.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl">CIN @ CAR (1:00 ET)</td><td class="mono">CIN 32–26</td><td class="mono">CIN −3.5 / 55.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl">MIA @ GB (1:00 ET)</td><td class="mono">GB 27–13</td><td class="mono">GB −13.5 / 42.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl">ATL @ WAS (1:00 ET)</td><td class="mono">WAS 24–13</td><td class="mono">WAS −5.5 / 41.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl">NO @ TB (1:00 ET)</td><td class="mono">TB 24–14</td><td class="mono">TB −6.5 / 42.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl">BAL @ PIT (1:00 ET)</td><td class="mono">PIT 20–16</td><td class="mono">PIT −2.5 / 39.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl">JAX @ HOU (1:00 ET)</td><td class="mono">HOU 21–16</td><td class="mono">HOU −3 / 41.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl">NYJ @ ARI (4:05 ET)</td><td class="mono">NYJ 25–22</td><td class="mono">NYJ −4.5 / 42.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl">DEN @ LV (4:25 ET)</td><td class="mono">DEN 27–22</td><td class="mono">DEN −6.5 / 44.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl" style="background:#dbeafe !important;">DAL @ LAR (4:25 CBS)</td><td class="mono b">LAR 27–21</td><td class="mono">LAR −3.5 / 51.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl" style="background:#ede9fe !important;">DET @ MIN (8:20 SNF)</td><td class="mono b">MIN 23–17</td><td class="mono">MIN −3.5 / 45.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl" style="background:#fee2e2 !important;">NE @ KC (MNF 8:15)</td><td class="mono b">KC 23–10</td><td class="mono">KC −10.5 / 36.5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="lbl" style="background:#dcfce7 !important;">WK 15 TOTALS (incl. Sat 2)</td><td class="mono"><strong>15 Games</strong></td><td class="mono">Sat: H/N/C/O 2–0</td><td class="mono">—</td><td class="mono">2+__</td><td class="mono">2+__</td><td class="mono">2+__</td><td class="mono">2+__</td><td class="mono">__</td><td class="mono">__</td><td class="mono">__</td><td class="mono">__</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="padding:4.5px 8px;background:#f8fafc;">
+      <div style="display:flex;justify-content:space-between;font-size:5.85pt;color:#475569;gap:12px;">
+        <div><strong>*Notes:</strong> IND@TEN is the sole 3–1 SU split (Gemini trio IND, Opus TEN). Check <span class="mono">nfl.com/inactives</span> 90 min before each kickoff (4:05/4:25 ET, SNF 6:50 ET, MNF 6:45 ET) for final active lists on Garrett, Ferguson, Hockenson, DeVito &amp; Henderson.</div>
+        <div style="white-space:nowrap;"><strong>Next Pipeline Run:</strong> Grade all 15 after MNF → Week 16 Christmas Slate</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · Advanced GameDay Report · Zero-Fabrication Grounded Output (Probabilities &amp; Sentiments Clearly Labeled)</span>
+    <span>Printed on Epson ET-3750 · Sun Dec 20, 2026 · Page 4 of 4</span>
+  </div>
+</div>
+
+</body>
+</html>

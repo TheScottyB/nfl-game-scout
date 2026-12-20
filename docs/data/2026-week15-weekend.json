@@ -4,7 +4,7 @@
   "subtitle": "Week 15 \u00b7 Sat/Sun/Mon Dec 19\u201321, 2026 \u00b7 Day-1 Gemini Helium 4-Model Arena (+ Thu TNF Missed-Game Receipt)",
   "season": 2026,
   "week": "Week 15",
-  "updatedAtUtc": "2026-12-19T04:39:26Z",
+  "updatedAtUtc": "2026-12-20T21:42:18Z",
   "missedGames": [
     {
       "id": "49ers-at-chargers",
@@ -200,7 +200,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:16:35Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "SEA",
@@ -229,7 +229,19 @@
             "detail": "Ex-Seahawk DL coach Clint Hurtt dials up early pressure targeting Abraham Lucas' backup RT, logging 3+ team sacks and holding Seattle under 10 first-quarter points before Sam Darnold's play-action pulls away.",
             "probability": "~28% \u2014 sharp trench-leverage angle given Hurtt's familiarity and Lucas being OUT"
           },
-          "grade": null
+          "grade": {
+            "total": 60,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 13,
+              "spreadTotal": 0,
+              "winScriptRef": 10,
+              "orgSentiment": 10,
+              "surpriseBonus": 7
+            },
+            "notes": "Proj SEA 24-PHI 10 vs Final 25-17 (mErr 6, tErr 8). SU: HIT, ATS (SEA -11.5): L, O/U (Under 39.5): L. SU hit, low-flag Brad Allen (9/50) nailed; PHI +11.5 & Over 39.5 missed."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -251,7 +263,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:16:59Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "SEA",
@@ -280,7 +292,19 @@
             "detail": "Even with Brad Allen keeping holding flags tucked, former Seahawks DC Clint Hurtt exploits Abraham Lucas' absence with targeted right-side pressure to notch multiple sacks and stall at least one Seattle red-zone trip into a Jason Myers field goal.",
             "probability": "~32% \u2014 strong schematic angle given Hurtt's familiarity with Seattle's protection rules and John Benton's tackle-shy line."
           },
-          "grade": null
+          "grade": {
+            "total": 59,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 13,
+              "spreadTotal": 0,
+              "winScriptRef": 10,
+              "orgSentiment": 10,
+              "surpriseBonus": 6
+            },
+            "notes": "Proj SEA 24-PHI 10 vs Final 25-17 (mErr 6, tErr 8). SU: HIT, ATS (SEA -11.5): L, O/U (Under 39.5): L. SU hit, low-flag Brad Allen (9/50) nailed; PHI +11.5 & Over 39.5 missed."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -302,7 +326,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:18:41Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "SEA",
@@ -332,7 +356,19 @@
             "detail": "After Mike Macdonald and Aden Durde's disguised coverages bait Joe Milton III into sub-4.5 YPA passing and first-half turnovers, Eagles OC Sean Mannion hooks Milton before the fourth quarter in favor of Tanner McKee for the second consecutive week.",
             "probability": "~35% \u2014 elevated in-game benching risk after Milton lasted just 18 pass attempts in Week 14"
           },
-          "grade": null
+          "grade": {
+            "total": 49,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 10,
+              "spreadTotal": 0,
+              "winScriptRef": 9,
+              "orgSentiment": 10,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj SEA 27-PHI 9 vs Final 25-17 (mErr 10, tErr 6). SU: HIT, ATS (SEA -11.5): L, O/U (Under 39.5): L. SU hit, low-flag Brad Allen (9/50) nailed; PHI +11.5 & Over 39.5 missed."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -354,7 +390,7 @@
               "costUsd": 0.366419
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:16:39Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "SEA",
@@ -384,7 +420,19 @@
             "detail": "Philadelphia's stalled red-zone and midfield drives against Seattle's front leave Elliott attempting and making at least one 50+ yarder in the dry, light-wind Linc air, which accounts for a large share of the Eagles' ~10 points.",
             "probability": "~38% \u2014 my estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 50,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 11,
+              "spreadTotal": 0,
+              "winScriptRef": 9,
+              "orgSentiment": 10,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj SEA 26-PHI 10 vs Final 25-17 (mErr 8, tErr 6). SU: HIT, ATS (SEA -11.5): L, O/U (Under 39.5): L. SU hit, low-flag Brad Allen (9/50) nailed; PHI +11.5 & Over 39.5 missed."
+          }
         }
       ],
       "consensus": {
@@ -420,7 +468,16 @@
           "Maya": "Can Philly cover at home? Drop your score below."
         }
       },
-      "studioShortUrl": "https://youtube.com/shorts/0MbCZGZHsPk"
+      "studioShortUrl": "https://youtube.com/shorts/0MbCZGZHsPk",
+      "result": {
+        "finalScore": {
+          "away": 25,
+          "home": 17
+        },
+        "winnerAbbr": "SEA",
+        "summary": "Seattle (9-5) ground out a clean road win (0 turnovers; Darnold 21/28, 221 yds, 2 TD; JSN 15th TD franchise record; Myers 4/4 FGs). Joe Milton III threw a 73-yd TD to D. Smith and ran for a 16-yd TD before exiting with a Q4 ankle injury; Tanner McKee relieved and threw a Hail Mary INT to Nick Emmanwori. Ref Brad Allen threw just 9 flags (50 yds).",
+        "freakPlayOutcome": "Partial hit (Q4 McKee relief via Milton ankle injury; Myers 4/4 FGs max 45, no 55+ yd kicks)."
+      }
     },
     {
       "id": "bears-at-bills",
@@ -600,7 +657,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:16:44Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "BUF",
@@ -629,7 +686,19 @@
             "detail": "Dennis Allen's simulated interior pressures unleash Jeffery Simmons to force at least one accepted Carl Cheffers offensive-holding call against Buffalo on a critical third-down red-zone snap, turning a Bills touchdown drive into a field goal.",
             "probability": "~32% \u2014 directly anchored to Cheffers' holding rate and the Allen-vs-Carmichael protection familiarity."
           },
-          "grade": null
+          "grade": {
+            "total": 57,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 10,
+              "spreadTotal": 0,
+              "winScriptRef": 10,
+              "orgSentiment": 9,
+              "surpriseBonus": 8
+            },
+            "notes": "Proj CHI 23-BUF 24 vs Final 28-34 (mErr 5, tErr 15). SU: HIT, ATS (CHI +3): L, O/U (Under 55.5): L. SU hit; Neon/Carbon nailed BUF -3; all 4 missed Over 55.5 (62 pts)."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -651,7 +720,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:17:01Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "BUF",
@@ -681,7 +750,19 @@
             "detail": "Using Dennis Allen and Jeremy Garrett's inside knowledge of Pete Carmichael Jr.'s interior pass-protection rules, Jeffery Simmons logs 1.5+ sacks and blows up a Buffalo red-zone snap to hold the Bills to a field goal.",
             "probability": "~28% \u2014 Grounded in CHI's #8 EPA defense and cross-staff schematic familiarity"
           },
-          "grade": null
+          "grade": {
+            "total": 70,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 14,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 10,
+              "surpriseBonus": 7
+            },
+            "notes": "Proj CHI 23-BUF 27 vs Final 28-34 (mErr 2, tErr 12). SU: HIT, ATS (BUF -3): W, O/U (Under 55.5): L. SU hit; Neon/Carbon nailed BUF -3; all 4 missed Over 55.5 (62 pts)."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -703,7 +784,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:23:08Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "BUF",
@@ -732,7 +813,19 @@
             "detail": "Freshly cleared from his knee injury with TE Colston Loveland OUT, D'Andre Swift thrives on Highmark Stadium's fast heated Kentucky bluegrass as Ben Johnson funnels screen and checkdown volume against Buffalo's 17th-ranked EPA defense and questionable edge rusher Greg Rousseau.",
             "probability": "~28% \u2014 elevated outlet usage with Loveland sidelined"
           },
-          "grade": null
+          "grade": {
+            "total": 69,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 14,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 10,
+              "surpriseBonus": 6
+            },
+            "notes": "Proj CHI 23-BUF 27 vs Final 28-34 (mErr 2, tErr 12). SU: HIT, ATS (BUF -3): W, O/U (Under 55.5): L. SU hit; Neon/Carbon nailed BUF -3; all 4 missed Over 55.5 (62 pts)."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -754,7 +847,7 @@
               "costUsd": 0.364291
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:16:36Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "BUF",
@@ -784,7 +877,19 @@
             "detail": "Jeffery Simmons forces a strip-sack on an interior game in the first half (made more likely if Greg Rousseau is limited and Buffalo slides protection his way), and Chicago scores a touchdown on a short field of 30 yds or less with D'Andre Swift.",
             "probability": "~18% \u2014 my own estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 59,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 13,
+              "spreadTotal": 0,
+              "winScriptRef": 10,
+              "orgSentiment": 9,
+              "surpriseBonus": 7
+            },
+            "notes": "Proj CHI 24-BUF 26 vs Final 28-34 (mErr 4, tErr 12). SU: HIT, ATS (CHI +3): L, O/U (Under 55.5): L. SU hit; Neon/Carbon nailed BUF -3; all 4 missed Over 55.5 (62 pts)."
+          }
         }
       ],
       "consensus": {
@@ -820,7 +925,16 @@
           "Maya": "Bills minus three or Bears plus three? Sound off."
         }
       },
-      "studioShortUrl": "https://youtube.com/shorts/ZkoWXxqmRXE"
+      "studioShortUrl": "https://youtube.com/shorts/ZkoWXxqmRXE",
+      "result": {
+        "finalScore": {
+          "away": 28,
+          "home": 34
+        },
+        "winnerAbbr": "BUF",
+        "summary": "Buffalo (12-2) erased a 14-0 Q1 deficit to clinch the AFC East (Allen 17/28, 296 gross yds, 4 TD incl. 2 to ex-Bear DJ Moore; Cook 115 rush yds). Caleb Williams posted a career-high 391 pass yds + 24-yd rush TD (5 sacks taken). Tyler Bass hit a 45-yd FG at 0:23 after an earlier missed XP; Carl Cheffers called 11 flags (90 yds).",
+        "freakPlayOutcome": "Partial hit (Cheffers 11 flags + late Bass 45-yd GW FG at 0:23; short of 55+ yds)."
+      }
     },
     {
       "id": "bengals-at-panthers",
@@ -1002,7 +1116,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:16:51Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "CIN",
@@ -1032,7 +1146,19 @@
             "detail": "With TE Feleipe Franks ruled out and TE Darren Waller doubtful, Dave Canales and Darrell Bevell lean on quick-timing inside looks to Jalen Coker to neutralize Dexter Lawrence and cash in on Carolina's red-zone trips.",
             "probability": "~28% \u2014 steady slot/timing usage rises naturally against Cincinnati's interior front with both top Panthers tight ends sidelined or severely limited."
           },
-          "grade": null
+          "grade": {
+            "total": 26,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 8,
+              "spreadTotal": 8,
+              "winScriptRef": 5,
+              "orgSentiment": 5,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj CIN 34-CAR 27 vs Final 20-45 (mErr 32, tErr 4). SU: MISS, ATS (CIN -3.5): L, O/U (Over 55.5): W. Huge CAR blowout; Opus salvaged CAR +3.5 & Over 55.5 (65 pts)."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -1054,7 +1180,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:16:54Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "CIN",
@@ -1083,7 +1209,19 @@
             "detail": "With Carolina missing starting LB Devin Lloyd (groin) and OLB Patrick Jones II (ankle), Dan Pitcher attacks the Panthers' depleted second level with angle routes and screens to Chase Brown while safeties stay pinned deep on Chase and Higgins.",
             "probability": "~24% \u2014 high-leverage schematic exploit against Carolina's most injured defensive unit"
           },
-          "grade": null
+          "grade": {
+            "total": 26,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 8,
+              "spreadTotal": 8,
+              "winScriptRef": 5,
+              "orgSentiment": 5,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj CIN 34-CAR 27 vs Final 20-45 (mErr 32, tErr 4). SU: MISS, ATS (CIN -3.5): L, O/U (Over 55.5): W. Huge CAR blowout; Opus salvaged CAR +3.5 & Over 55.5 (65 pts)."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -1105,7 +1243,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:19:07Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "CIN",
@@ -1135,7 +1273,19 @@
             "detail": "With tight ends Darren Waller doubtful and Feleipe Franks out vacating Carolina's seam and red-zone targets, Bryce Young and AHC Darrell Bevell funnel quick-timing slot throws to Jalen Coker to neutralize Dexter Lawrence's interior pressure",
             "probability": "~28% \u2014 vacated tight-end target share paired with Carolina's quick-game pass protection plan"
           },
-          "grade": null
+          "grade": {
+            "total": 12,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 4,
+              "spreadTotal": 0,
+              "winScriptRef": 4,
+              "orgSentiment": 4,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj CIN 31-CAR 23 vs Final 20-45 (mErr 33, tErr 11). SU: MISS, ATS (CIN -3.5): L, O/U (Under 55.5): L. Huge CAR blowout; Opus salvaged CAR +3.5 & Over 55.5 (65 pts)."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -1157,7 +1307,7 @@
               "costUsd": 0.383835
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:16:38Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "CIN",
@@ -1186,7 +1336,19 @@
             "detail": "Coming off 174 yards and 3 TDs, Chuba Hubbard gets 22+ carries against Cincinnati's leaky late-season run defense, rushing for 100+ yards and 2 rushing TDs in a backdoor cover.",
             "probability": "~24% \u2014 my own estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 34,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 6,
+              "spreadTotal": 15,
+              "winScriptRef": 6,
+              "orgSentiment": 7,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj CIN 30-CAR 27 vs Final 20-45 (mErr 28, tErr 8). SU: MISS, ATS (CAR +3.5): W, O/U (Over 55.5): W. Huge CAR blowout; Opus salvaged CAR +3.5 & Over 55.5 (65 pts)."
+          }
         }
       ],
       "consensus": {
@@ -1199,6 +1361,15 @@
         },
         "confidenceTier": "LOCK",
         "topSurpriseCall": "McPherson Hits a 61+ Yard Walk-Off/Halftime Bomb Off a Clean Two-Minute Sprint"
+      },
+      "result": {
+        "finalScore": {
+          "away": 20,
+          "home": 45
+        },
+        "winnerAbbr": "CAR",
+        "summary": "Carolina stunned Cincinnati 45-20 to clinch a 2nd straight NFC South title (510 total yds, 0 TOs). Bryce Young shredded CIN for 340 yds & 4 TD (Tetairoa McMillan 5/171/2 TD; Chuba Hubbard 100/2 TD). Burrow tossed 2 TDs & 1 INT; penalties: CIN 7-44, CAR 3-24.",
+        "freakPlayOutcome": "Miss (blowout script; no 60+ yd McPherson bomb)."
       }
     },
     {
@@ -1381,7 +1552,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:18:53Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "CLE",
@@ -1410,7 +1581,19 @@
             "detail": "With RB Quinshon Judkins out (concussion), Shedeur Sanders uses rapid underneath timing to bypass Brian Burns and feeds TE Harold Fannin Jr. for 7+ catches and a red-zone score against New York's #20 EPA defense.",
             "probability": "~24% \u2014 strong scheme fit off Sanders' 30-of-33 rhythm outing"
           },
-          "grade": null
+          "grade": {
+            "total": 33,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 11,
+              "spreadTotal": 8,
+              "winScriptRef": 8,
+              "orgSentiment": 6,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj CLE 20-NYG 17 vs Final 13-21 (mErr 11, tErr 3). SU: MISS, ATS (CLE +3): L, O/U (Under 41.5): W. 4/4 nailed Under 41.5 (34 pts) & tight Q2 start, missed NYG 2H comeback."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -1432,7 +1615,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:19:22Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "CLE",
@@ -1462,7 +1645,19 @@
             "detail": "With RB Quinshon Judkins ruled out and WR Denzel Boston questionable, Shedeur Sanders carries over his 30-of-33 quick-game rhythm by peppering Harold Fannin Jr. underneath Brian Burns' edge rush against New York's #20 EPA defense.",
             "probability": "~24% \u2014 strong target consolidation inside Todd Monken's quick-passing plan"
           },
-          "grade": null
+          "grade": {
+            "total": 33,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 11,
+              "spreadTotal": 8,
+              "winScriptRef": 8,
+              "orgSentiment": 6,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj CLE 20-NYG 17 vs Final 13-21 (mErr 11, tErr 3). SU: MISS, ATS (CLE +3): L, O/U (Under 41.5): W. 4/4 nailed Under 41.5 (34 pts) & tight Q2 start, missed NYG 2H comeback."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -1484,7 +1679,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:22:13Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "CLE",
@@ -1514,7 +1709,19 @@
             "detail": "With RB Quinshon Judkins out with a concussion and WR Denzel Boston questionable, Todd Monken replaces Cleveland's early-down rushing volume with sub-2.5-second Shedeur Sanders rhythm throws to TE Harold Fannin Jr. to neutralize Brian Burns, fueling an 8+ catch, 75+ yard, 1-TD performance.",
             "probability": "~28% \u2014 concentrated short-area target share"
           },
-          "grade": null
+          "grade": {
+            "total": 33,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 11,
+              "spreadTotal": 8,
+              "winScriptRef": 8,
+              "orgSentiment": 6,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj CLE 20-NYG 17 vs Final 13-21 (mErr 11, tErr 3). SU: MISS, ATS (CLE +3): L, O/U (Under 41.5): W. 4/4 nailed Under 41.5 (34 pts) & tight Q2 start, missed NYG 2H comeback."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -1536,7 +1743,7 @@
               "costUsd": 0.361823
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:19:01Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "CLE",
@@ -1566,7 +1773,19 @@
             "detail": "With Quinshon Judkins OUT and Denzel Boston QUESTIONABLE, Sanders' quick game, aimed at getting the ball out before Brian Burns arrives, runs through Fannin for 7+ catches, more than Malik Nabers, who draws Ward's shadow coverage.",
             "probability": "~34% \u2014 my estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 33,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 11,
+              "spreadTotal": 8,
+              "winScriptRef": 8,
+              "orgSentiment": 6,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj CLE 20-NYG 17 vs Final 13-21 (mErr 11, tErr 3). SU: MISS, ATS (CLE +3): L, O/U (Under 41.5): W. 4/4 nailed Under 41.5 (34 pts) & tight Q2 start, missed NYG 2H comeback."
+          }
         }
       ],
       "consensus": {
@@ -1579,6 +1798,15 @@
         },
         "confidenceTier": "LOCK",
         "topSurpriseCall": "Delay-of-Game Knockback Triggers a Szmyt vs. Sauls Game-Winning Swing"
+      },
+      "result": {
+        "finalScore": {
+          "away": 13,
+          "home": 21
+        },
+        "winnerAbbr": "NYG",
+        "summary": "New York erased a 10-0 halftime deficit with 21 second-half points (Cam Skattebo 117 rush yds/TD, Tyrone Tracy TD, J.J. McCarthy 1 TD/0 INT, Abdul Carter forced fumble + 10 tackles). Browns committed 3 turnovers (Shedeur Sanders 2 INT; Harold Fannin Jr. 114 rec yds). Flags: CLE 8-71, NYG 6-74.",
+        "freakPlayOutcome": "Miss (no late winning Szmyt kick; turnovers flipped game)."
       }
     },
     {
@@ -1761,7 +1989,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:19:28Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "IND",
@@ -1791,7 +2019,19 @@
             "detail": "Facing an Indianapolis defense missing DE Arden Key (OUT) with CBs Johnathan Edwards and Justin Walley questionable, Cam Ward pushes his active 160+ pass-attempt streak past 200 consecutive passes without an interception while topping 250+ passing yards in a losing shootout.",
             "probability": "~32% \u2014 realistic given Daboll's quick-release protection for his banged-up OL and Ward's 108.4 passer rating since Week 8."
           },
-          "grade": null
+          "grade": {
+            "total": 16,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 5,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 6,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj IND 27-TEN 24 vs Final 14-20 (mErr 9, tErr 17). SU: MISS, ATS (IND -1.5): L, O/U (Over 47.5): L. Sole SU split! Claude Opus 5.5 solo hit TEN outright & TEN +1.5."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -1813,7 +2053,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:20:23Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "IND",
@@ -1843,7 +2083,19 @@
             "detail": "An Alan Eck holding penalty on Tennessee's banged-up offensive line pushes Ward into a 4th-quarter 3rd-and-long where Lou Anarumo's disguised pressure finally forces his first interception since before Week 8.",
             "probability": "~32% \u2014 driven by Tennessee's trio of questionable linemen facing Anarumo's late-game simulated pressures"
           },
-          "grade": null
+          "grade": {
+            "total": 16,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 5,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 6,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj IND 27-TEN 24 vs Final 14-20 (mErr 9, tErr 17). SU: MISS, ATS (IND -1.5): L, O/U (Over 47.5): L. Sole SU split! Claude Opus 5.5 solo hit TEN outright & TEN +1.5."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -1865,7 +2117,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:21:16Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "IND",
@@ -1895,7 +2147,19 @@
             "detail": "After an Alan Eck offensive holding penalty backs Tennessee out of standard range near the Indianapolis 41-yard line and Tommy Townsend's questionable leg status discourages a pooch punt, Joey Slye cashes a 58-plus yard field goal in mild 54\u00b0F Nashville air.",
             "probability": "~32% \u2014 Strong convergence of Slye's 60-62 yard sunny-day ceiling, Eck's 14.33 accepted flags per game, and Tennessee's compromised punting situation"
           },
-          "grade": null
+          "grade": {
+            "total": 16,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 5,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 6,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj IND 27-TEN 24 vs Final 14-20 (mErr 9, tErr 17). SU: MISS, ATS (IND -1.5): L, O/U (Over 47.5): L. Sole SU split! Claude Opus 5.5 solo hit TEN outright & TEN +1.5."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -1917,7 +2181,7 @@
               "costUsd": 0.370565
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:19:24Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "TEN",
@@ -1947,7 +2211,19 @@
             "detail": "Anthony Richardson Sr. builds on his 61 rushing yards against Philadelphia with 50+ rushing yards and a rushing TD. Indy has no TE help (Mallory and Ogletree OUT), so Steichen will call designed QB runs in the red zone.",
             "probability": "~30% \u2014 my estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 61,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 10,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 12,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj IND 24-TEN 27 vs Final 14-20 (mErr 3, tErr 17). SU: HIT, ATS (TEN +1.5): W, O/U (Over 47.5): L. Sole SU split! Claude Opus 5.5 solo hit TEN outright & TEN +1.5."
+          }
         }
       ],
       "consensus": {
@@ -1960,6 +2236,15 @@
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "The Injured-Punter Roughing Trap Sets Up a 60+ Yard Slye Bomb"
+      },
+      "result": {
+        "finalScore": {
+          "away": 14,
+          "home": 20
+        },
+        "winnerAbbr": "TEN",
+        "summary": "Tennessee jumped out 20-0 and held off Indianapolis 20-14 (400 yds vs 266; Cam Ward 25/37, 249 yds, 2 TD, 0 INT; Tony Pollard 25 car/143 yds). Anthony Richardson threw for 145 yds (0 TD) with 1 rush TD; Seth McGowan added a 57-yd TD run. Flags: IND 5-30, TEN 6-62.",
+        "freakPlayOutcome": "Partial miss (Slye kicked 33 & 23 yd FGs; no fake punt or 59+ yd kick)."
       }
     },
     {
@@ -2142,7 +2427,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:21:35Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "GB",
@@ -2172,7 +2457,19 @@
             "detail": "Rookie Trey Smack (59-yd career long) nails a 52-55 yard field goal right at his wind-trimmed ceiling on the heated SISGrass while Zane Gonzalez (ceiling 51-54 yds) sails a 50+ yard try wide in the 18-20 mph crosswind gusts to preserve Green Bay's two-score margin.",
             "probability": "~24% \u2014 leverages Smack's 2-yd ceiling edge and crosswind physics in dry 39\u00b0F air"
           },
-          "grade": null
+          "grade": {
+            "total": 60,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 11,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 10,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj MIA 14-GB 27 vs Final 7-28 (mErr 8, tErr 6). SU: HIT, ATS (MIA +13.5): L, O/U (Under 42.5): W. 4/4 SU & Under 42.5 (35 pts); Neon & Carbon nailed GB -13.5."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -2194,7 +2491,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:22:01Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "GB",
@@ -2224,7 +2521,19 @@
             "detail": "With Packers interior linemen Karl Brooks (knee) and Warren Brinson (groin) both ruled out, Miami funnels its offense through De'Von Achane on tosses, screens, and cutbacks for 115+ scrimmage yards and the Dolphins' only touchdown.",
             "probability": "~26% \u2014 supported by Green Bay's shorthanded defensive tackle rotation and Miami's depleted receiving corps."
           },
-          "grade": null
+          "grade": {
+            "total": 72,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 13,
+              "spreadTotal": 15,
+              "winScriptRef": 12,
+              "orgSentiment": 12,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj MIA 13-GB 27 vs Final 7-28 (mErr 7, tErr 5). SU: HIT, ATS (GB -13.5): W, O/U (Under 42.5): W. 4/4 SU & Under 42.5 (35 pts); Neon & Carbon nailed GB -13.5."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -2246,7 +2555,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:23:50Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "GB",
@@ -2276,7 +2585,19 @@
             "detail": "With Packers interior DTs Karl Brooks and Warren Brinson both OUT, Bobby Slowik funnels perimeter tosses and quick screens to De'Von Achane away from Micah Parsons for 110+ scrimmage yards and Miami's lone touchdown even in a 27-10 defeat.",
             "probability": "~32% \u2014 directly attacks Green Bay's gutted defensive tackle rotation"
           },
-          "grade": null
+          "grade": {
+            "total": 76,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 17,
+              "spreadTotal": 15,
+              "winScriptRef": 12,
+              "orgSentiment": 12,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj MIA 10-GB 27 vs Final 7-28 (mErr 4, tErr 2). SU: HIT, ATS (GB -13.5): W, O/U (Under 42.5): W. 4/4 SU & Under 42.5 (35 pts); Neon & Carbon nailed GB -13.5."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -2298,7 +2619,7 @@
               "costUsd": 0.360181
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:21:37Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "GB",
@@ -2328,7 +2649,19 @@
             "detail": "With DTs Karl Brooks and Warren Brinson out and Ollie Gordon II doubtful (leaving Achane the bulk of carries), De'Von Achane clears 110+ scrimmage yards on edge tosses and screens away from Parsons, and probably scores Miami's lone touchdown.",
             "probability": "~30% \u2014 my own estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 62,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 13,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 10,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj MIA 13-GB 26 vs Final 7-28 (mErr 8, tErr 4). SU: HIT, ATS (MIA +13.5): L, O/U (Under 42.5): W. 4/4 SU & Under 42.5 (35 pts); Neon & Carbon nailed GB -13.5."
+          }
         }
       ],
       "consensus": {
@@ -2341,6 +2674,15 @@
         },
         "confidenceTier": "LOCK",
         "topSurpriseCall": "Ex-Packer Secondary Bait-and-Pick Fuels a Late Backdoor Cover"
+      },
+      "result": {
+        "finalScore": {
+          "away": 7,
+          "home": 28
+        },
+        "winnerAbbr": "GB",
+        "summary": "Green Bay dominated 389-191 in yards & 38:07 TOP to win 28-7 despite 3 turnovers (Jordan Love 215 yds, 2 pass TD + 47 rush/TD; Josh Jacobs 82 rush/TD). Malik Willis threw a 38-yd TD to Kevin Coleman Jr. in Q2; Miami stayed scoreless the rest of the way. Flags: MIA 3-20, GB 4-40.",
+        "freakPlayOutcome": "Miss (no safety, pick-6 backdoor, or 55-yd miss flip)."
       }
     },
     {
@@ -2523,7 +2865,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:22:38Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "WAS",
@@ -2553,7 +2895,19 @@
             "detail": "If activated off his 21-day IR window before kickoff, former Commander RB Brian Robinson Jr. (questionable, hamstring) poaches Atlanta's lone goal-line touchdown in Landover with Bijan Robinson's late-season workload dialed back.",
             "probability": "~18% \u2014 heavily dependent on Sunday inactive status and hamstring clearance for goal-line reps"
           },
-          "grade": null
+          "grade": {
+            "total": 19,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 9,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 5,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj ATL 13-WAS 23 vs Final 22-21 (mErr 11, tErr 7). SU: MISS, ATS (WAS -5.5): L, O/U (Under 41.5): L. Stunning ATL 0:25 4th-down TD + 2-pt stunner; 0/4 SU, ATS & O/U (43 pts)."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -2575,7 +2929,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:23:01Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "WAS",
@@ -2604,7 +2958,19 @@
             "detail": "With Bijan Robinson's workload dialed back and Brian Robinson Jr. questionable in his 21-day IR window, Jayden Daniels echoes his Week 14 75-yard rushing effort to individually outgain Atlanta's running back room on the ground.",
             "probability": "~28% \u2014 Daniels' rushing floor combined with Atlanta's conservative late-season RB usage makes this a very live game script"
           },
-          "grade": null
+          "grade": {
+            "total": 19,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 9,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 5,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj ATL 13-WAS 23 vs Final 22-21 (mErr 11, tErr 7). SU: MISS, ATS (WAS -5.5): L, O/U (Under 41.5): L. Stunning ATL 0:25 4th-down TD + 2-pt stunner; 0/4 SU, ATS & O/U (43 pts)."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -2626,7 +2992,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:24:11Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "WAS",
@@ -2656,7 +3022,19 @@
             "detail": "Officially cleared from his knee injury with DE Charles Omenihu (calf) ruled out, Chaisson absorbs high-leverage designated pass-rush snaps under OLB coach John Pagano and feasts on immobile Andy Dalton in penalty-induced 3rd-and-12+ situations for at least 1.5 sacks.",
             "probability": "~26% \u2014 expanded edge snap share against a stationary veteran QB frequently behind the chains"
           },
-          "grade": null
+          "grade": {
+            "total": 18,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 8,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 5,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj ATL 13-WAS 24 vs Final 22-21 (mErr 12, tErr 6). SU: MISS, ATS (WAS -5.5): L, O/U (Under 41.5): L. Stunning ATL 0:25 4th-down TD + 2-pt stunner; 0/4 SU, ATS & O/U (43 pts)."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -2678,7 +3056,7 @@
               "costUsd": 0.358669
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-18T23:22:33Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "WAS",
@@ -2707,7 +3085,19 @@
             "detail": "With 9 mph wind and dry 45\u00b0F air leaving him range to about 55-56 yards, rookie Drew Stevens converts at least one field goal of 50+ yards as Wrolstad's flags push Washington drives back into long field-goal range.",
             "probability": "~27% \u2014 my estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 18,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 8,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 5,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj ATL 13-WAS 24 vs Final 22-21 (mErr 12, tErr 6). SU: MISS, ATS (WAS -5.5): L, O/U (Under 41.5): L. Stunning ATL 0:25 4th-down TD + 2-pt stunner; 0/4 SU, ATS & O/U (43 pts)."
+          }
         }
       ],
       "consensus": {
@@ -2720,6 +3110,15 @@
         },
         "confidenceTier": "LOCK",
         "topSurpriseCall": "The 45\u00b0F Physics Miss & Flag-Carousel Flip"
+      },
+      "result": {
+        "finalScore": {
+          "away": 22,
+          "home": 21
+        },
+        "winnerAbbr": "ATL",
+        "summary": "Atlanta stunned Washington 22-21 on a wild comeback: Andy Dalton (24/37, 309 yds, 3 TD, 1 INT) hit Zachariah Branch for a 29-yd 4th-down TD with 0:25 left, then found Chris Blair for the game-winning 2-point conversion! Jayden Daniels threw 2 TD & 2 INT (3 WAS TOs). Flags: ATL 6-45, WAS 5-32.",
+        "freakPlayOutcome": "Miss (game-winning 4th-down TD + 2-pt walk-off topped kicking scripts)."
       }
     },
     {
@@ -2902,7 +3301,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:21Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "HOU",
@@ -2931,7 +3330,19 @@
             "detail": "Freshly cleared Friday, Tuten carries heavy early-down run and checkdown volume to shield Quinn Ewers while exploiting Houston's banged-up front (Christian Barmore, Logan Hall, and Henry To'oTo'o all questionable).",
             "probability": "~24% \u2014 strong volume floor tied directly to Jacksonville's survival game plan"
           },
-          "grade": null
+          "grade": {
+            "total": 32,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 8,
+              "spreadTotal": 8,
+              "winScriptRef": 9,
+              "orgSentiment": 7,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj JAX 16-HOU 20 vs Final 16-10 (mErr 10, tErr 10). SU: MISS, ATS (HOU -3): L, O/U (Under 41.5): W. 4/4 nailed Under 41.5 (26 pts); Opus salvaged JAX +3 ATS."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -2953,7 +3364,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:30Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "HOU",
@@ -2983,7 +3394,19 @@
             "detail": "Fresh off Friday clearance, Bhayshul Tuten handles heavy volume to shield Quinn Ewers and exploits Houston's banged-up interior front with DTs Christian Barmore and Logan Hall both questionable with knee injuries.",
             "probability": "~27% \u2014 game-script dependent, yet Jacksonville's clearest offensive path runs directly at Houston's compromised defensive tackles."
           },
-          "grade": null
+          "grade": {
+            "total": 32,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 8,
+              "spreadTotal": 8,
+              "winScriptRef": 9,
+              "orgSentiment": 7,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj JAX 16-HOU 20 vs Final 16-10 (mErr 10, tErr 10). SU: MISS, ATS (HOU -3): L, O/U (Under 41.5): W. 4/4 nailed Under 41.5 (26 pts); Opus salvaged JAX +3 ATS."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -3005,7 +3428,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:05:22Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "HOU",
@@ -3035,7 +3458,19 @@
             "detail": "Cleared from the injury report Friday, Bhayshul Tuten slashes Houston's banged-up interior front (DTs Christian Barmore and Logan Hall Q, LBs Henry To'oTo'o and Jake Hansen Q) on wide-zone carries and hot-read screen dump-offs designed by Run Coord. Brian Picucci to neutralize Will Anderson Jr.'s edge rush.",
             "probability": "~32% \u2014 high-volume touch floor in Ewers protection script"
           },
-          "grade": null
+          "grade": {
+            "total": 28,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 4,
+              "spreadTotal": 8,
+              "winScriptRef": 9,
+              "orgSentiment": 7,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj JAX 16-HOU 23 vs Final 16-10 (mErr 13, tErr 13). SU: MISS, ATS (HOU -3): L, O/U (Under 41.5): W. 4/4 nailed Under 41.5 (26 pts); Opus salvaged JAX +3 ATS."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -3057,7 +3492,7 @@
               "costUsd": 0.476898
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:18Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "HOU",
@@ -3087,7 +3522,19 @@
             "detail": "With Ryans calling disguised pressures against a QB making his first start in a new offense, Anderson gets at least two sacks, and one comes on a third down that sets up Fairbairn's game-winning field goal.",
             "probability": "~38% \u2014 my own estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 43,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 9,
+              "spreadTotal": 15,
+              "winScriptRef": 10,
+              "orgSentiment": 9,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj JAX 17-HOU 19 vs Final 16-10 (mErr 8, tErr 10). SU: MISS, ATS (JAX +3): W, O/U (Under 41.5): W. 4/4 nailed Under 41.5 (26 pts); Opus salvaged JAX +3 ATS."
+          }
         }
       ],
       "consensus": {
@@ -3100,6 +3547,15 @@
         },
         "confidenceTier": "LOCK",
         "topSurpriseCall": "Cam Little Buries a 64+ Yard Indoor FG After a Clay Martin Flag Stall"
+      },
+      "result": {
+        "finalScore": {
+          "away": 16,
+          "home": 10
+        },
+        "winnerAbbr": "JAX",
+        "summary": "Jacksonville clinched a 2nd straight AFC South title winning ugly 16-10 without Trevor Lawrence! Quinn Ewers went just 11/23, 80 yds, 0 TD, 1 INT, yet Bhayshul Tuten rushed for 70/TD & JAX dominated TOP (34:29) and rush yds (161-29). C.J. Stroud threw 2 INTs (3 HOU TOs; 1-for-13 3rd down). Flags: JAX 4-40, HOU 3-35.",
+        "freakPlayOutcome": "Miss (low-scoring grind; no 60+ yd Cam Little bomb confirmed)."
       }
     },
     {
@@ -3282,7 +3738,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:17Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "PIT",
@@ -3312,7 +3768,19 @@
             "detail": "Former Steelers RB coach Eddie Faulkner leverages insider knowledge of Pittsburgh's run-fit terminology to scheme Derrick Henry past 100 scrimmage yards and a second-half TD against an aging Steelers roster (27.2 avg age) on a short week.",
             "probability": "~24% \u2014 Baltimore must feed Henry 20+ carries to protect Brissett from Watt and Heyward."
           },
-          "grade": null
+          "grade": {
+            "total": 40,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 13,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 8,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj BAL 17-PIT 20 vs Final 13-13 (mErr 3, tErr 11). SU: TIE-MISS, ATS (PIT -2.5): L, O/U (Under 39.5): W. FINAL/OT TIE! 4/4 nailed Under 39.5 (26 pts) rock fight, missed PIT -2.5 & SU tie."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -3334,7 +3802,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:57Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "PIT",
@@ -3363,7 +3831,19 @@
             "detail": "Using ex-Steelers RB coach Eddie Faulkner's insider familiarity with Pittsburgh's run-fit terminology, Derrick Henry hammers the NFL's oldest defensive front in this slate (27.2 avg age) on a short week for 95+ yards and a rushing TD on December natural grass.",
             "probability": "~34% \u2014 strong volume floor even in a narrow Steelers home win"
           },
-          "grade": null
+          "grade": {
+            "total": 40,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 13,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 8,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj BAL 16-PIT 20 vs Final 13-13 (mErr 4, tErr 10). SU: TIE-MISS, ATS (PIT -2.5): L, O/U (Under 39.5): W. FINAL/OT TIE! 4/4 nailed Under 39.5 (26 pts) rock fight, missed PIT -2.5 & SU tie."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -3385,7 +3865,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:08:48Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "PIT",
@@ -3415,7 +3895,19 @@
             "detail": "Armed with ex-Steelers RB coach Eddie Faulkner's insider knowledge of Pittsburgh's run-fit and protection terminology against the slate's oldest roster (27.2 avg age) coming off a short Monday Night Football week, Derrick Henry bullies his way to 95+ rushing yards and a touchdown on 22+ carries on Acrisure's natural grass even as Baltimore loses 20-14.",
             "probability": "~32% \u2014 heavy downhill volume against a short-rest veteran defensive front"
           },
-          "grade": null
+          "grade": {
+            "total": 40,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 13,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 8,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj BAL 14-PIT 20 vs Final 13-13 (mErr 6, tErr 8). SU: TIE-MISS, ATS (PIT -2.5): L, O/U (Under 39.5): W. FINAL/OT TIE! 4/4 nailed Under 39.5 (26 pts) rock fight, missed PIT -2.5 & SU tie."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -3437,7 +3929,7 @@
               "costUsd": 0.504198
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:19Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "PIT",
@@ -3467,7 +3959,19 @@
             "detail": "Tyler Loop, back from IR with the groin issue, hits a 50-53 yard field goal with the SW wind behind him in the first half. It is Baltimore's longest scoring play of the day, and he misses or doesn't try anything past 55 in the second half.",
             "probability": "~30% \u2014 my own estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 39,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 13,
+              "spreadTotal": 8,
+              "winScriptRef": 10,
+              "orgSentiment": 8,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj BAL 16-PIT 20 vs Final 13-13 (mErr 4, tErr 10). SU: TIE-MISS, ATS (PIT -2.5): L, O/U (Under 39.5): W. FINAL/OT TIE! 4/4 nailed Under 39.5 (26 pts) rock fight, missed PIT -2.5 & SU tie."
+          }
         }
       ],
       "consensus": {
@@ -3480,6 +3984,15 @@
         },
         "confidenceTier": "LOCK",
         "topSurpriseCall": "Dual Gimpy-Kicker Misses Force a Game-Deciding 4th-Down Flag Swing"
+      },
+      "result": {
+        "finalScore": {
+          "away": 13,
+          "home": 13
+        },
+        "winnerAbbr": "TIE",
+        "summary": "Brutal AFC North mudfight ended in a 13-13 FINAL/OT TIE (Boswell out). Neither QB threw a TD pass: Mason Rudolph went 26/43, 209 yds (1 rush TD), Jacoby Brissett 23/37, 181 yds, 1 INT; Derrick Henry scored Baltimore's lone TD. Ravens went 0-for-9 on 3rd down in regulation; flags BAL 6-40, PIT 5-50.",
+        "freakPlayOutcome": "Partial miss (extreme defensive tie script, no Watt strip-sack GW FG)."
       }
     },
     {
@@ -3662,7 +4175,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:31Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "TB",
@@ -3692,7 +4205,19 @@
             "detail": "With Bucky Irving ruled out and Pete Werner sidelined for New Orleans, Tucker rides Kevin Carberry's league-best run scheme past 100 rushing yards and finds the end zone as Tampa Bay closes out Q4 on worn natural grass.",
             "probability": "~28% \u2014 volume split with Josh Williams caps the absolute ceiling, though light-box looks tilt efficiency sharply toward Tucker."
           },
-          "grade": null
+          "grade": {
+            "total": 10,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 2,
+              "spreadTotal": 0,
+              "winScriptRef": 4,
+              "orgSentiment": 4,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj NO 14-TB 24 vs Final 32-20 (mErr 22, tErr 14). SU: MISS, ATS (TB -6.5): L, O/U (Under 42.5): L. 5 TB turnovers fueled 22-pt NO Q3 blitz; 0/4 SU, ATS & O/U (52 pts)."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -3714,7 +4239,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:35Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "TB",
@@ -3744,7 +4269,19 @@
             "detail": "Stepping into Bucky Irving's vacated lead-back volume, Sean Tucker thrives behind Kevin Carberry's #1 run-blocking front against Brandon Staley's light boxes and an injury-depleted Saints linebacker corps missing Pete Werner.",
             "probability": "~28%"
           },
-          "grade": null
+          "grade": {
+            "total": 10,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 2,
+              "spreadTotal": 0,
+              "winScriptRef": 4,
+              "orgSentiment": 4,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj NO 14-TB 24 vs Final 32-20 (mErr 22, tErr 14). SU: MISS, ATS (TB -6.5): L, O/U (Under 42.5): L. 5 TB turnovers fueled 22-pt NO Q3 blitz; 0/4 SU, ATS & O/U (52 pts)."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -3766,7 +4303,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:04:20Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "TB",
@@ -3795,7 +4332,19 @@
             "detail": "Stepping into expanded volume for sidelined starter Bucky Irving behind Kevin Carberry's #1 rushing line, Sean Tucker and Josh Williams gash Brandon Staley's Pete Werner-less light boxes and punish worn fourth-quarter Raymond James natural grass for 165+ combined rushing yards.",
             "probability": "~32% \u2014 high-volume backfield split in a positive ground-control game script"
           },
-          "grade": null
+          "grade": {
+            "total": 10,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 2,
+              "spreadTotal": 0,
+              "winScriptRef": 4,
+              "orgSentiment": 4,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj NO 13-TB 23 vs Final 32-20 (mErr 22, tErr 16). SU: MISS, ATS (TB -6.5): L, O/U (Under 42.5): L. 5 TB turnovers fueled 22-pt NO Q3 blitz; 0/4 SU, ATS & O/U (52 pts)."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -3817,7 +4366,7 @@
               "costUsd": 0.481826
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:18Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "TB",
@@ -3846,7 +4395,19 @@
             "detail": "With Bucky Irving out and the Saints' linebackers thinned out, Sean Tucker takes the lead-back carries and rushes for 100+ yards with a touchdown as Tampa protects a second-half lead.",
             "probability": "~27% \u2014 my estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 12,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 4,
+              "spreadTotal": 0,
+              "winScriptRef": 4,
+              "orgSentiment": 4,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj NO 16-TB 24 vs Final 32-20 (mErr 20, tErr 12). SU: MISS, ATS (TB -6.5): L, O/U (Under 42.5): L. 5 TB turnovers fueled 22-pt NO Q3 blitz; 0/4 SU, ATS & O/U (52 pts)."
+          }
         }
       ],
       "consensus": {
@@ -3859,6 +4420,15 @@
         },
         "confidenceTier": "LOCK",
         "topSurpriseCall": "McLaughlin Cashes a 60+ Yard Field Goal off a First-Half Scramble Extension"
+      },
+      "result": {
+        "finalScore": {
+          "away": 32,
+          "home": 20
+        },
+        "winnerAbbr": "NO",
+        "summary": "New Orleans exploded for 22 points in Q3 to erase an 11-point deficit and stun Tampa Bay 32-20. Audric Estime scored 2 rush TDs, Chris Olave went 3/104/TD, and Spencer Rattler tossed 241 yds/TD/INT. Tampa committed 5 turnovers (Baker Mayfield 2 INTs; Chase Young nearly had a pick-six). Flags: NO 7-76, TB 4-25.",
+        "freakPlayOutcome": "Miss (5 TB TOs & 22-pt Q3 swing overshadowed kicker scripts)."
       }
     },
     {
