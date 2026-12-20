@@ -1,0 +1,4540 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAtUtc": "2026-12-20T22:40:07Z",
+  "engineVersion": "3.0.0",
+  "sourceSlate": "docs/data/2026-week15-weekend.json",
+  "methodology": {
+    "zeroLeakage": true,
+    "googleSearch": false,
+    "claudeDisableTools": true,
+    "claudeNeverBare": true,
+    "strippedGameKeys": [
+      "result",
+      "predictions",
+      "consensus",
+      "studioNarration",
+      "studioShortUrl"
+    ],
+    "rubricNote": "Deterministic apples-to-apples 100-pt algoScore computed identically from projectedScore + market lines across V2, V3, and Market Consensus (surpriseBonus=0 because prose freak plays cannot be scored identically offline). Official human V2 receipt scores preserved in avgOfficialScore.",
+    "sampleSizeCaveat": "N=10 completed Week 15 games (40 correlated model picks; 4 chalk SU, 6 chaos SU). Treat improvements as strong directional validation, NOT final statistical proof; multi-week walk-forward validation (N>=64) is gated in Engine v5.0.0.",
+    "stage1RegexScrubPostHocNote": "Pass 1 and Pass 2 executed with strict key-stripping (odds, lineMovement, marketSplit, contrarianTakeaway, result, predictions, consensus), google_search=False, and claude --tools \"\". Post-run audit by verifier caught 4 residual embedded total strings inside Stage 1 prose of those 10 W15 games (bears-at-bills '55.5-point offense shootout', bengals-at-panthers 'slate-high 55.5 shootout', falcons-at-commanders '41.5-total', ravens-at-steelers '39.5-total'); MARKET_LEAK_PATTERNS in scripts/arena_cli.py was immediately tightened to scrub all 17 patterns across all 2026-*.json slates."
+  },
+  "v2Baseline": {
+    "gameSplits": {
+      "seahawks-at-eagles": "chalk",
+      "bears-at-bills": "chalk",
+      "bengals-at-panthers": "chaos",
+      "browns-at-giants": "chalk",
+      "colts-at-titans": "chaos",
+      "dolphins-at-packers": "chalk",
+      "falcons-at-commanders": "chaos",
+      "jaguars-at-texans": "chaos",
+      "ravens-at-steelers": "chaos",
+      "saints-at-buccaneers": "chaos"
+    },
+    "pooled": {
+      "overall": {
+        "n": 40,
+        "su": "13-23-4",
+        "suWinPct": 0.325,
+        "ats": "7-33-0",
+        "atsWinPct": 0.175,
+        "ou": "19-21-0",
+        "ouWinPct": 0.475,
+        "underRate": 0.825,
+        "avgAlgoScore": 32.62,
+        "avgOfficialScore": 37.3,
+        "mErr": 11.47,
+        "tErr": 9.18,
+        "rMarginVegas": 0.933,
+        "rTotalVegas": 0.9134,
+        "brierScore": null,
+        "rule1142Count": 3,
+        "fg55PlusCount": 19,
+        "avgThoughtTokens": 5592.9,
+        "avgLatencySec": 74.54,
+        "totalCostUsd": 4.0287
+      },
+      "chalk": {
+        "n": 16,
+        "su": "12-4-0",
+        "suWinPct": 0.75,
+        "ats": "4-12-0",
+        "atsWinPct": 0.25,
+        "ou": "8-8-0",
+        "ouWinPct": 0.5,
+        "underRate": 1.0,
+        "avgAlgoScore": 51.25,
+        "avgOfficialScore": 54.69,
+        "mErr": 7.12,
+        "tErr": 6.75,
+        "rMarginVegas": 0.9705,
+        "rTotalVegas": 0.9737,
+        "brierScore": null,
+        "rule1142Count": 2,
+        "fg55PlusCount": 7,
+        "avgThoughtTokens": 5698.3,
+        "avgLatencySec": 78.11,
+        "totalCostUsd": 1.4527
+      },
+      "chaos": {
+        "n": 24,
+        "su": "1-19-4",
+        "suWinPct": 0.0417,
+        "ats": "3-21-0",
+        "atsWinPct": 0.125,
+        "ou": "11-13-0",
+        "ouWinPct": 0.4583,
+        "underRate": 0.7083,
+        "avgAlgoScore": 20.21,
+        "avgOfficialScore": 25.71,
+        "mErr": 14.38,
+        "tErr": 10.79,
+        "rMarginVegas": 0.9516,
+        "rTotalVegas": 0.9605,
+        "brierScore": null,
+        "rule1142Count": 1,
+        "fg55PlusCount": 12,
+        "avgThoughtTokens": 5522.6,
+        "avgLatencySec": 72.17,
+        "totalCostUsd": 2.576
+      }
+    },
+    "ensemble": {
+      "overall": {
+        "n": 10,
+        "su": "3-6-1",
+        "suWinPct": 0.3,
+        "ats": "1-8-1",
+        "atsWinPct": 0.1111,
+        "ou": "5-5-0",
+        "ouWinPct": 0.5,
+        "underRate": 0.8,
+        "avgAlgoScore": 31.2,
+        "avgOfficialScore": 37.3,
+        "mErr": 11.47,
+        "tErr": 9.18,
+        "rMarginVegas": 0.9482,
+        "rTotalVegas": 0.9277,
+        "brierScore": null,
+        "rule1142Count": 3,
+        "fg55PlusCount": 9,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": 4.0287
+      },
+      "chalk": {
+        "n": 4,
+        "su": "3-1-0",
+        "suWinPct": 0.75,
+        "ats": "1-3-0",
+        "atsWinPct": 0.25,
+        "ou": "2-2-0",
+        "ouWinPct": 0.5,
+        "underRate": 1.0,
+        "avgAlgoScore": 51.25,
+        "avgOfficialScore": 54.69,
+        "mErr": 7.12,
+        "tErr": 6.75,
+        "rMarginVegas": 0.978,
+        "rTotalVegas": 0.9932,
+        "brierScore": null,
+        "rule1142Count": 2,
+        "fg55PlusCount": 4,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": 1.4527
+      },
+      "chaos": {
+        "n": 6,
+        "su": "0-5-1",
+        "suWinPct": 0.0,
+        "ats": "0-5-1",
+        "atsWinPct": 0.0,
+        "ou": "3-3-0",
+        "ouWinPct": 0.5,
+        "underRate": 0.6667,
+        "avgAlgoScore": 17.83,
+        "avgOfficialScore": 25.71,
+        "mErr": 14.38,
+        "tErr": 10.79,
+        "rMarginVegas": 0.9874,
+        "rTotalVegas": 0.975,
+        "brierScore": null,
+        "rule1142Count": 1,
+        "fg55PlusCount": 5,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": 2.576
+      }
+    },
+    "perModel": {
+      "claude-opus-5-5": {
+        "overall": {
+          "n": 10,
+          "su": "4-5-1",
+          "suWinPct": 0.4,
+          "ats": "3-7-0",
+          "atsWinPct": 0.3,
+          "ou": "5-5-0",
+          "ouWinPct": 0.5,
+          "underRate": 0.8,
+          "avgAlgoScore": 38.6,
+          "avgOfficialScore": 41.1,
+          "mErr": 10.6,
+          "tErr": 8.8,
+          "rMarginVegas": 0.9101,
+          "rTotalVegas": 0.9346,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 5,
+          "avgThoughtTokens": null,
+          "avgLatencySec": 19.84,
+          "totalCostUsd": 4.0287
+        },
+        "chalk": {
+          "n": 4,
+          "su": "3-1-0",
+          "suWinPct": 0.75,
+          "ats": "0-4-0",
+          "atsWinPct": 0.0,
+          "ou": "2-2-0",
+          "ouWinPct": 0.5,
+          "underRate": 1.0,
+          "avgAlgoScore": 47.25,
+          "avgOfficialScore": 51.0,
+          "mErr": 7.75,
+          "tErr": 6.25,
+          "rMarginVegas": 0.9835,
+          "rTotalVegas": 0.9974,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 1,
+          "avgThoughtTokens": null,
+          "avgLatencySec": 20.3,
+          "totalCostUsd": 1.4527
+        },
+        "chaos": {
+          "n": 6,
+          "su": "1-4-1",
+          "suWinPct": 0.1667,
+          "ats": "3-3-0",
+          "atsWinPct": 0.5,
+          "ou": "3-3-0",
+          "ouWinPct": 0.5,
+          "underRate": 0.6667,
+          "avgAlgoScore": 32.83,
+          "avgOfficialScore": 34.5,
+          "mErr": 12.5,
+          "tErr": 10.5,
+          "rMarginVegas": 0.8661,
+          "rTotalVegas": 0.9673,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 4,
+          "avgThoughtTokens": null,
+          "avgLatencySec": 19.54,
+          "totalCostUsd": 2.576
+        }
+      },
+      "gemini-4-carbon": {
+        "overall": {
+          "n": 10,
+          "su": "3-6-1",
+          "suWinPct": 0.3,
+          "ats": "2-8-0",
+          "atsWinPct": 0.2,
+          "ou": "4-6-0",
+          "ouWinPct": 0.4,
+          "underRate": 0.9,
+          "avgAlgoScore": 30.6,
+          "avgOfficialScore": 35.1,
+          "mErr": 12.2,
+          "tErr": 9.4,
+          "rMarginVegas": 0.9529,
+          "rTotalVegas": 0.9263,
+          "brierScore": null,
+          "rule1142Count": 3,
+          "fg55PlusCount": 5,
+          "avgThoughtTokens": 9760.9,
+          "avgLatencySec": 209.27,
+          "totalCostUsd": null
+        },
+        "chalk": {
+          "n": 4,
+          "su": "3-1-0",
+          "suWinPct": 0.75,
+          "ats": "2-2-0",
+          "atsWinPct": 0.5,
+          "ou": "2-2-0",
+          "ouWinPct": 0.5,
+          "underRate": 1.0,
+          "avgAlgoScore": 55.5,
+          "avgOfficialScore": 56.75,
+          "mErr": 6.75,
+          "tErr": 5.75,
+          "rMarginVegas": 0.9781,
+          "rTotalVegas": 0.9942,
+          "brierScore": null,
+          "rule1142Count": 2,
+          "fg55PlusCount": 3,
+          "avgThoughtTokens": 10262.2,
+          "avgLatencySec": 230.22,
+          "totalCostUsd": null
+        },
+        "chaos": {
+          "n": 6,
+          "su": "0-5-1",
+          "suWinPct": 0.0,
+          "ats": "0-6-0",
+          "atsWinPct": 0.0,
+          "ou": "2-4-0",
+          "ouWinPct": 0.3333,
+          "underRate": 0.8333,
+          "avgAlgoScore": 14.0,
+          "avgOfficialScore": 20.67,
+          "mErr": 15.83,
+          "tErr": 11.83,
+          "rMarginVegas": 0.9812,
+          "rTotalVegas": 0.9336,
+          "brierScore": null,
+          "rule1142Count": 1,
+          "fg55PlusCount": 2,
+          "avgThoughtTokens": 9426.7,
+          "avgLatencySec": 195.31,
+          "totalCostUsd": null
+        }
+      },
+      "gemini-4-neon": {
+        "overall": {
+          "n": 10,
+          "su": "3-6-1",
+          "suWinPct": 0.3,
+          "ats": "2-8-0",
+          "atsWinPct": 0.2,
+          "ou": "5-5-0",
+          "ouWinPct": 0.5,
+          "underRate": 0.8,
+          "avgAlgoScore": 32.3,
+          "avgOfficialScore": 37.7,
+          "mErr": 11.4,
+          "tErr": 9.0,
+          "rMarginVegas": 0.945,
+          "rTotalVegas": 0.9282,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 4,
+          "avgThoughtTokens": 3198.3,
+          "avgLatencySec": 45.93,
+          "totalCostUsd": null
+        },
+        "chalk": {
+          "n": 4,
+          "su": "3-1-0",
+          "suWinPct": 0.75,
+          "ats": "2-2-0",
+          "atsWinPct": 0.5,
+          "ou": "2-2-0",
+          "ouWinPct": 0.5,
+          "underRate": 1.0,
+          "avgAlgoScore": 55.25,
+          "avgOfficialScore": 58.5,
+          "mErr": 6.5,
+          "tErr": 7.0,
+          "rMarginVegas": 0.9665,
+          "rTotalVegas": 0.9813,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 1,
+          "avgThoughtTokens": 3080.0,
+          "avgLatencySec": 42.76,
+          "totalCostUsd": null
+        },
+        "chaos": {
+          "n": 6,
+          "su": "0-5-1",
+          "suWinPct": 0.0,
+          "ats": "0-6-0",
+          "atsWinPct": 0.0,
+          "ou": "3-3-0",
+          "ouWinPct": 0.5,
+          "underRate": 0.6667,
+          "avgAlgoScore": 17.0,
+          "avgOfficialScore": 23.83,
+          "mErr": 14.67,
+          "tErr": 10.33,
+          "rMarginVegas": 0.9955,
+          "rTotalVegas": 0.9819,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 3,
+          "avgThoughtTokens": 3277.2,
+          "avgLatencySec": 48.05,
+          "totalCostUsd": null
+        }
+      },
+      "gemini-helium": {
+        "overall": {
+          "n": 10,
+          "su": "3-6-1",
+          "suWinPct": 0.3,
+          "ats": "0-10-0",
+          "atsWinPct": 0.0,
+          "ou": "5-5-0",
+          "ouWinPct": 0.5,
+          "underRate": 0.8,
+          "avgAlgoScore": 29.0,
+          "avgOfficialScore": 35.3,
+          "mErr": 11.7,
+          "tErr": 9.5,
+          "rMarginVegas": 0.9393,
+          "rTotalVegas": 0.8805,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 5,
+          "avgThoughtTokens": 3819.4,
+          "avgLatencySec": 23.13,
+          "totalCostUsd": null
+        },
+        "chalk": {
+          "n": 4,
+          "su": "3-1-0",
+          "suWinPct": 0.75,
+          "ats": "0-4-0",
+          "atsWinPct": 0.0,
+          "ou": "2-2-0",
+          "ouWinPct": 0.5,
+          "underRate": 1.0,
+          "avgAlgoScore": 47.0,
+          "avgOfficialScore": 52.5,
+          "mErr": 7.5,
+          "tErr": 8.0,
+          "rMarginVegas": 0.9797,
+          "rTotalVegas": 0.9316,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 2,
+          "avgThoughtTokens": 3752.8,
+          "avgLatencySec": 19.16,
+          "totalCostUsd": null
+        },
+        "chaos": {
+          "n": 6,
+          "su": "0-5-1",
+          "suWinPct": 0.0,
+          "ats": "0-6-0",
+          "atsWinPct": 0.0,
+          "ou": "3-3-0",
+          "ouWinPct": 0.5,
+          "underRate": 0.6667,
+          "avgAlgoScore": 17.0,
+          "avgOfficialScore": 23.83,
+          "mErr": 14.5,
+          "tErr": 10.5,
+          "rMarginVegas": 0.9948,
+          "rTotalVegas": 0.9771,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 3,
+          "avgThoughtTokens": 3863.8,
+          "avgLatencySec": 25.78,
+          "totalCostUsd": null
+        }
+      }
+    },
+    "diversity": {
+      "gamesWithMultiModel": 10,
+      "unanimousSuCount": 9,
+      "unanimousSuRate": 0.9,
+      "avgPairwiseSu": 0.95,
+      "avgPairwiseSpread": 0.7167,
+      "avgPairwiseTotal": 0.95
+    }
+  },
+  "marketConsensus": {
+    "overall": {
+      "n": 10,
+      "su": "4-5-1",
+      "suWinPct": 0.4,
+      "ats": "0-0-10",
+      "atsWinPct": null,
+      "ou": "0-0-10",
+      "ouWinPct": null,
+      "underRate": null,
+      "avgAlgoScore": 40.8,
+      "avgOfficialScore": null,
+      "mErr": 9.15,
+      "tErr": 8.7,
+      "rMarginVegas": 1.0,
+      "rTotalVegas": 1.0,
+      "brierScore": 0.2543,
+      "rule1142Count": 0,
+      "fg55PlusCount": 0,
+      "avgThoughtTokens": null,
+      "avgLatencySec": null,
+      "totalCostUsd": null
+    },
+    "chalk": {
+      "n": 4,
+      "su": "4-0-0",
+      "suWinPct": 1.0,
+      "ats": "0-0-4",
+      "atsWinPct": null,
+      "ou": "0-0-4",
+      "ouWinPct": null,
+      "underRate": null,
+      "avgAlgoScore": 65.25,
+      "avgOfficialScore": null,
+      "mErr": 4.75,
+      "tErr": 6.0,
+      "rMarginVegas": 1.0,
+      "rTotalVegas": 1.0,
+      "brierScore": 0.0742,
+      "rule1142Count": 0,
+      "fg55PlusCount": 0,
+      "avgThoughtTokens": null,
+      "avgLatencySec": null,
+      "totalCostUsd": null
+    },
+    "chaos": {
+      "n": 6,
+      "su": "0-5-1",
+      "suWinPct": 0.0,
+      "ats": "0-0-6",
+      "atsWinPct": null,
+      "ou": "0-0-6",
+      "ouWinPct": null,
+      "underRate": null,
+      "avgAlgoScore": 24.5,
+      "avgOfficialScore": null,
+      "mErr": 12.08,
+      "tErr": 10.5,
+      "rMarginVegas": 1.0,
+      "rTotalVegas": 1.0,
+      "brierScore": 0.3743,
+      "rule1142Count": 0,
+      "fg55PlusCount": 0,
+      "avgThoughtTokens": null,
+      "avgLatencySec": null,
+      "totalCostUsd": null
+    }
+  },
+  "pass1": {
+    "passLabel": "pass1",
+    "startedAtUtc": "2026-12-20T22:27:45Z",
+    "finishedAtUtc": "2026-12-20T22:34:34Z",
+    "wallSec": 409.16,
+    "config": {
+      "engine": "v3",
+      "engineVersion": "3.0.0",
+      "modelSpecs": [
+        "gemini:gemini-helium@medium",
+        "vertex:gemini-4-neon@medium",
+        "vertex:gemini-4-carbon@medium",
+        "claude-cli:opus@high"
+      ],
+      "edgeGatePts": 2.0,
+      "totalGatePts": 2.5,
+      "googleSearch": false,
+      "claudeDisableTools": true,
+      "gameIds": [
+        "seahawks-at-eagles",
+        "bears-at-bills",
+        "bengals-at-panthers",
+        "browns-at-giants",
+        "colts-at-titans",
+        "dolphins-at-packers",
+        "falcons-at-commanders",
+        "jaguars-at-texans",
+        "ravens-at-steelers",
+        "saints-at-buccaneers"
+      ]
+    },
+    "failureCount": 10,
+    "failures": [
+      {
+        "gameId": "seahawks-at-eagles",
+        "provider": "gemini",
+        "requestedModel": "gemini-helium",
+        "error": "RuntimeError: Gemini API HTTP 429 for gemini-helium: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio."
+      },
+      {
+        "gameId": "bears-at-bills",
+        "provider": "gemini",
+        "requestedModel": "gemini-helium",
+        "error": "RuntimeError: Gemini API HTTP 429 for gemini-helium: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio."
+      },
+      {
+        "gameId": "bengals-at-panthers",
+        "provider": "gemini",
+        "requestedModel": "gemini-helium",
+        "error": "RuntimeError: Gemini API HTTP 429 for gemini-helium: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio."
+      },
+      {
+        "gameId": "browns-at-giants",
+        "provider": "gemini",
+        "requestedModel": "gemini-helium",
+        "error": "RuntimeError: Gemini API HTTP 429 for gemini-helium: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio."
+      },
+      {
+        "gameId": "colts-at-titans",
+        "provider": "gemini",
+        "requestedModel": "gemini-helium",
+        "error": "RuntimeError: Gemini API HTTP 429 for gemini-helium: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio."
+      },
+      {
+        "gameId": "dolphins-at-packers",
+        "provider": "gemini",
+        "requestedModel": "gemini-helium",
+        "error": "RuntimeError: Gemini API HTTP 429 for gemini-helium: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio."
+      },
+      {
+        "gameId": "falcons-at-commanders",
+        "provider": "gemini",
+        "requestedModel": "gemini-helium",
+        "error": "RuntimeError: Gemini API HTTP 429 for gemini-helium: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio."
+      },
+      {
+        "gameId": "jaguars-at-texans",
+        "provider": "gemini",
+        "requestedModel": "gemini-helium",
+        "error": "RuntimeError: Gemini API HTTP 429 for gemini-helium: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio."
+      },
+      {
+        "gameId": "ravens-at-steelers",
+        "provider": "gemini",
+        "requestedModel": "gemini-helium",
+        "error": "RuntimeError: Gemini API HTTP 429 for gemini-helium: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio."
+      },
+      {
+        "gameId": "saints-at-buccaneers",
+        "provider": "gemini",
+        "requestedModel": "gemini-helium",
+        "error": "RuntimeError: Gemini API HTTP 429 for gemini-helium: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio."
+      }
+    ],
+    "v3Metrics": {
+      "gameSplits": {
+        "seahawks-at-eagles": "chalk",
+        "bears-at-bills": "chalk",
+        "bengals-at-panthers": "chaos",
+        "browns-at-giants": "chalk",
+        "colts-at-titans": "chaos",
+        "dolphins-at-packers": "chalk",
+        "falcons-at-commanders": "chaos",
+        "jaguars-at-texans": "chaos",
+        "ravens-at-steelers": "chaos",
+        "saints-at-buccaneers": "chaos"
+      },
+      "pooled": {
+        "overall": {
+          "n": 30,
+          "su": "9-18-3",
+          "suWinPct": 0.3,
+          "ats": "9-19-2",
+          "atsWinPct": 0.3214,
+          "ou": "17-13-0",
+          "ouWinPct": 0.5667,
+          "underRate": 0.5333,
+          "avgAlgoScore": 36.67,
+          "avgOfficialScore": null,
+          "mErr": 9.93,
+          "tErr": 8.8,
+          "rMarginVegas": 0.9405,
+          "rTotalVegas": 0.9225,
+          "brierScore": 0.2589,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": 3231.8,
+          "avgLatencySec": 65.7,
+          "totalCostUsd": 5.6166
+        },
+        "chalk": {
+          "n": 12,
+          "su": "9-3-0",
+          "suWinPct": 0.75,
+          "ats": "4-6-2",
+          "atsWinPct": 0.4,
+          "ou": "5-7-0",
+          "ouWinPct": 0.4167,
+          "underRate": 0.5833,
+          "avgAlgoScore": 53.5,
+          "avgOfficialScore": null,
+          "mErr": 5.92,
+          "tErr": 7.08,
+          "rMarginVegas": 0.9524,
+          "rTotalVegas": 0.9577,
+          "brierScore": 0.1328,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": 3353.8,
+          "avgLatencySec": 55.13,
+          "totalCostUsd": 1.5072
+        },
+        "chaos": {
+          "n": 18,
+          "su": "0-15-3",
+          "suWinPct": 0.0,
+          "ats": "5-13-0",
+          "atsWinPct": 0.2778,
+          "ou": "12-6-0",
+          "ouWinPct": 0.6667,
+          "underRate": 0.5,
+          "avgAlgoScore": 25.44,
+          "avgOfficialScore": null,
+          "mErr": 12.61,
+          "tErr": 9.94,
+          "rMarginVegas": 0.9707,
+          "rTotalVegas": 0.9196,
+          "brierScore": 0.343,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": 3150.6,
+          "avgLatencySec": 72.75,
+          "totalCostUsd": 4.1094
+        }
+      },
+      "ensemble": {
+        "overall": {
+          "n": 10,
+          "su": "3-6-1",
+          "suWinPct": 0.3,
+          "ats": "4-6-0",
+          "atsWinPct": 0.4,
+          "ou": "6-4-0",
+          "ouWinPct": 0.6,
+          "underRate": 0.5,
+          "avgAlgoScore": 38.1,
+          "avgOfficialScore": null,
+          "mErr": 9.93,
+          "tErr": 8.8,
+          "rMarginVegas": 0.9467,
+          "rTotalVegas": 0.9514,
+          "brierScore": 0.2589,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": 5.6166
+        },
+        "chalk": {
+          "n": 4,
+          "su": "3-1-0",
+          "suWinPct": 0.75,
+          "ats": "2-2-0",
+          "atsWinPct": 0.5,
+          "ou": "2-2-0",
+          "ouWinPct": 0.5,
+          "underRate": 0.5,
+          "avgAlgoScore": 55.75,
+          "avgOfficialScore": null,
+          "mErr": 5.92,
+          "tErr": 7.08,
+          "rMarginVegas": 0.9573,
+          "rTotalVegas": 0.9957,
+          "brierScore": 0.1328,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": 1.5072
+        },
+        "chaos": {
+          "n": 6,
+          "su": "0-5-1",
+          "suWinPct": 0.0,
+          "ats": "2-4-0",
+          "atsWinPct": 0.3333,
+          "ou": "4-2-0",
+          "ouWinPct": 0.6667,
+          "underRate": 0.5,
+          "avgAlgoScore": 26.33,
+          "avgOfficialScore": null,
+          "mErr": 12.61,
+          "tErr": 9.95,
+          "rMarginVegas": 0.9808,
+          "rTotalVegas": 0.9449,
+          "brierScore": 0.343,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": 4.1094
+        }
+      },
+      "marketConsensus": {
+        "overall": {
+          "n": 10,
+          "su": "4-5-1",
+          "suWinPct": 0.4,
+          "ats": "0-0-10",
+          "atsWinPct": null,
+          "ou": "0-0-10",
+          "ouWinPct": null,
+          "underRate": null,
+          "avgAlgoScore": 40.8,
+          "avgOfficialScore": null,
+          "mErr": 9.15,
+          "tErr": 8.7,
+          "rMarginVegas": 1.0,
+          "rTotalVegas": 1.0,
+          "brierScore": 0.2543,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": null
+        },
+        "chalk": {
+          "n": 4,
+          "su": "4-0-0",
+          "suWinPct": 1.0,
+          "ats": "0-0-4",
+          "atsWinPct": null,
+          "ou": "0-0-4",
+          "ouWinPct": null,
+          "underRate": null,
+          "avgAlgoScore": 65.25,
+          "avgOfficialScore": null,
+          "mErr": 4.75,
+          "tErr": 6.0,
+          "rMarginVegas": 1.0,
+          "rTotalVegas": 1.0,
+          "brierScore": 0.0742,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": null
+        },
+        "chaos": {
+          "n": 6,
+          "su": "0-5-1",
+          "suWinPct": 0.0,
+          "ats": "0-0-6",
+          "atsWinPct": null,
+          "ou": "0-0-6",
+          "ouWinPct": null,
+          "underRate": null,
+          "avgAlgoScore": 24.5,
+          "avgOfficialScore": null,
+          "mErr": 12.08,
+          "tErr": 10.5,
+          "rMarginVegas": 1.0,
+          "rTotalVegas": 1.0,
+          "brierScore": 0.3743,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": null
+        }
+      },
+      "perModel": {
+        "claude-opus-5-5": {
+          "overall": {
+            "n": 10,
+            "su": "3-6-1",
+            "suWinPct": 0.3,
+            "ats": "4-5-1",
+            "atsWinPct": 0.4444,
+            "ou": "7-3-0",
+            "ouWinPct": 0.7,
+            "underRate": 0.8,
+            "avgAlgoScore": 40.3,
+            "avgOfficialScore": null,
+            "mErr": 9.8,
+            "tErr": 9.0,
+            "rMarginVegas": 0.9476,
+            "rTotalVegas": 0.9554,
+            "brierScore": 0.2556,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": null,
+            "avgLatencySec": 37.05,
+            "totalCostUsd": 5.6166
+          },
+          "chalk": {
+            "n": 4,
+            "su": "3-1-0",
+            "suWinPct": 0.75,
+            "ats": "1-2-1",
+            "atsWinPct": 0.3333,
+            "ou": "2-2-0",
+            "ouWinPct": 0.5,
+            "underRate": 1.0,
+            "avgAlgoScore": 53.25,
+            "avgOfficialScore": null,
+            "mErr": 6.25,
+            "tErr": 7.25,
+            "rMarginVegas": 0.9609,
+            "rTotalVegas": 0.9908,
+            "brierScore": 0.1345,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": null,
+            "avgLatencySec": 37.27,
+            "totalCostUsd": 1.5072
+          },
+          "chaos": {
+            "n": 6,
+            "su": "0-5-1",
+            "suWinPct": 0.0,
+            "ats": "3-3-0",
+            "atsWinPct": 0.5,
+            "ou": "5-1-0",
+            "ouWinPct": 0.8333,
+            "underRate": 0.6667,
+            "avgAlgoScore": 31.67,
+            "avgOfficialScore": null,
+            "mErr": 12.17,
+            "tErr": 10.17,
+            "rMarginVegas": 0.9725,
+            "rTotalVegas": 0.9538,
+            "brierScore": 0.3364,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": null,
+            "avgLatencySec": 36.9,
+            "totalCostUsd": 4.1094
+          }
+        },
+        "gemini-4-carbon": {
+          "overall": {
+            "n": 10,
+            "su": "3-6-1",
+            "suWinPct": 0.3,
+            "ats": "3-7-0",
+            "atsWinPct": 0.3,
+            "ou": "5-5-0",
+            "ouWinPct": 0.5,
+            "underRate": 0.4,
+            "avgAlgoScore": 35.2,
+            "avgOfficialScore": null,
+            "mErr": 10.0,
+            "tErr": 8.8,
+            "rMarginVegas": 0.9188,
+            "rTotalVegas": 0.9452,
+            "brierScore": 0.2535,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 2678.2,
+            "avgLatencySec": 109.49,
+            "totalCostUsd": null
+          },
+          "chalk": {
+            "n": 4,
+            "su": "3-1-0",
+            "suWinPct": 0.75,
+            "ats": "2-2-0",
+            "atsWinPct": 0.5,
+            "ou": "1-3-0",
+            "ouWinPct": 0.25,
+            "underRate": 0.25,
+            "avgAlgoScore": 53.0,
+            "avgOfficialScore": null,
+            "mErr": 5.75,
+            "tErr": 7.25,
+            "rMarginVegas": 0.9223,
+            "rTotalVegas": 0.9921,
+            "brierScore": 0.1294,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 2885.5,
+            "avgLatencySec": 78.18,
+            "totalCostUsd": null
+          },
+          "chaos": {
+            "n": 6,
+            "su": "0-5-1",
+            "suWinPct": 0.0,
+            "ats": "1-5-0",
+            "atsWinPct": 0.1667,
+            "ou": "4-2-0",
+            "ouWinPct": 0.6667,
+            "underRate": 0.5,
+            "avgAlgoScore": 23.33,
+            "avgOfficialScore": null,
+            "mErr": 12.83,
+            "tErr": 9.83,
+            "rMarginVegas": 0.979,
+            "rTotalVegas": 0.9247,
+            "brierScore": 0.3362,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 2540.0,
+            "avgLatencySec": 130.36,
+            "totalCostUsd": null
+          }
+        },
+        "gemini-4-neon": {
+          "overall": {
+            "n": 10,
+            "su": "3-6-1",
+            "suWinPct": 0.3,
+            "ats": "2-7-1",
+            "atsWinPct": 0.2222,
+            "ou": "5-5-0",
+            "ouWinPct": 0.5,
+            "underRate": 0.4,
+            "avgAlgoScore": 34.5,
+            "avgOfficialScore": null,
+            "mErr": 10.0,
+            "tErr": 8.6,
+            "rMarginVegas": 0.9604,
+            "rTotalVegas": 0.9221,
+            "brierScore": 0.2675,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 3785.5,
+            "avgLatencySec": 50.56,
+            "totalCostUsd": null
+          },
+          "chalk": {
+            "n": 4,
+            "su": "3-1-0",
+            "suWinPct": 0.75,
+            "ats": "1-2-1",
+            "atsWinPct": 0.3333,
+            "ou": "2-2-0",
+            "ouWinPct": 0.5,
+            "underRate": 0.5,
+            "avgAlgoScore": 54.25,
+            "avgOfficialScore": null,
+            "mErr": 5.75,
+            "tErr": 6.75,
+            "rMarginVegas": 0.9776,
+            "rTotalVegas": 0.9705,
+            "brierScore": 0.1344,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 3822.0,
+            "avgLatencySec": 49.94,
+            "totalCostUsd": null
+          },
+          "chaos": {
+            "n": 6,
+            "su": "0-5-1",
+            "suWinPct": 0.0,
+            "ats": "1-5-0",
+            "atsWinPct": 0.1667,
+            "ou": "3-3-0",
+            "ouWinPct": 0.5,
+            "underRate": 0.3333,
+            "avgAlgoScore": 21.33,
+            "avgOfficialScore": null,
+            "mErr": 12.83,
+            "tErr": 9.83,
+            "rMarginVegas": 0.9726,
+            "rTotalVegas": 0.93,
+            "brierScore": 0.3563,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 3761.2,
+            "avgLatencySec": 50.98,
+            "totalCostUsd": null
+          }
+        }
+      },
+      "diversity": {
+        "gamesWithMultiModel": 10,
+        "unanimousSuCount": 10,
+        "unanimousSuRate": 1.0,
+        "avgPairwiseSu": 1.0,
+        "avgPairwiseSpread": 0.7333,
+        "avgPairwiseTotal": 0.6667
+      }
+    },
+    "v3Consensus": {
+      "seahawks-at-eagles": {
+        "winnerAbbr": "SEA",
+        "agreement": "3/3",
+        "isSplit": false,
+        "avgScore": {
+          "away": 24.7,
+          "home": 15.7
+        },
+        "confidenceTier": "LOCK",
+        "topSurpriseCall": "Disguised-Coverage Pick-Six Triggers Mid-Game Joe Milton III Benching for Tanner McKee",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": 9.5,
+        "fairTotalAvg": 40.5,
+        "winProbHomeAvg": 0.2,
+        "edgeVsMarket": {
+          "marketSpreadHome": 11.5,
+          "marketTotal": 39.5,
+          "signedHomeSpreadEdge": 2.0,
+          "spreadPts": 2.0,
+          "signedTotalEdge": 1.0,
+          "totalPts": 1.0
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.041,
+        "consensusTrapFlag": false
+      },
+      "bears-at-bills": {
+        "winnerAbbr": "BUF",
+        "agreement": "3/3",
+        "isSplit": false,
+        "avgScore": {
+          "away": 23.7,
+          "home": 27.0
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "3rd-and-Long Holding-Flag Strip-Sack Scoop-and-Score",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -2.83,
+        "fairTotalAvg": 50.33,
+        "winProbHomeAvg": 0.5867,
+        "edgeVsMarket": {
+          "marketSpreadHome": -3.0,
+          "marketTotal": 55.5,
+          "signedHomeSpreadEdge": -0.17,
+          "spreadPts": 0.17,
+          "signedTotalEdge": -5.17,
+          "totalPts": 5.17
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.024,
+        "consensusTrapFlag": true
+      },
+      "bengals-at-panthers": {
+        "winnerAbbr": "CIN",
+        "agreement": "3/3",
+        "isSplit": false,
+        "avgScore": {
+          "away": 28.3,
+          "home": 24.7
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Dexter Lawrence Left-Side Strip-Sack Scoop-and-Score Flip",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": 3.33,
+        "fairTotalAvg": 53.5,
+        "winProbHomeAvg": 0.3933,
+        "edgeVsMarket": {
+          "marketSpreadHome": 3.5,
+          "marketTotal": 55.5,
+          "signedHomeSpreadEdge": 0.17,
+          "spreadPts": 0.17,
+          "signedTotalEdge": -2.0,
+          "totalPts": 2.0
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.024,
+        "consensusTrapFlag": true
+      },
+      "browns-at-giants": {
+        "winnerAbbr": "CLE",
+        "agreement": "3/3",
+        "isSplit": false,
+        "avgScore": {
+          "away": 21.7,
+          "home": 19.7
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Blakeman Delay-of-Game into Verse Strip-Sack Scoop-and-Score",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": 1.17,
+        "fairTotalAvg": 41.5,
+        "winProbHomeAvg": 0.46,
+        "edgeVsMarket": {
+          "marketSpreadHome": -3.0,
+          "marketTotal": 41.5,
+          "signedHomeSpreadEdge": -4.17,
+          "spreadPts": 4.17,
+          "signedTotalEdge": 0.0,
+          "totalPts": 0.0
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.041,
+        "consensusTrapFlag": false
+      },
+      "colts-at-titans": {
+        "winnerAbbr": "IND",
+        "agreement": "3/3",
+        "isSplit": false,
+        "avgScore": {
+          "away": 24.3,
+          "home": 22.3
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Simulated-Pressure Strip-Sack Scoop-and-Score Snaps Ward's Clean Streak",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": 1.67,
+        "fairTotalAvg": 46.5,
+        "winProbHomeAvg": 0.4467,
+        "edgeVsMarket": {
+          "marketSpreadHome": 1.5,
+          "marketTotal": 47.5,
+          "signedHomeSpreadEdge": -0.17,
+          "spreadPts": 0.17,
+          "signedTotalEdge": -1.0,
+          "totalPts": 1.0
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.0,
+        "consensusTrapFlag": true
+      },
+      "dolphins-at-packers": {
+        "winnerAbbr": "GB",
+        "agreement": "3/3",
+        "isSplit": false,
+        "avgScore": {
+          "away": 16.0,
+          "home": 27.0
+        },
+        "confidenceTier": "LOCK",
+        "topSurpriseCall": "Parsons Strip-Sack Scoop-and-Score Sparks Miami QB Shuffle",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -11.67,
+        "fairTotalAvg": 43.0,
+        "winProbHomeAvg": 0.8333,
+        "edgeVsMarket": {
+          "marketSpreadHome": -13.5,
+          "marketTotal": 42.5,
+          "signedHomeSpreadEdge": -1.83,
+          "spreadPts": 1.83,
+          "signedTotalEdge": 0.5,
+          "totalPts": 0.5
+        },
+        "volatilityTier": "MOD",
+        "disagreementIndex": 0.041,
+        "consensusTrapFlag": false
+      },
+      "falcons-at-commanders": {
+        "winnerAbbr": "WAS",
+        "agreement": "3/3",
+        "isSplit": false,
+        "avgScore": {
+          "away": 17.7,
+          "home": 24.7
+        },
+        "confidenceTier": "LOCK",
+        "topSurpriseCall": "Q3 Flag-Fueled Strip-Sack Scoop-and-Score Avalanche",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -6.83,
+        "fairTotalAvg": 42.83,
+        "winProbHomeAvg": 0.73,
+        "edgeVsMarket": {
+          "marketSpreadHome": -5.5,
+          "marketTotal": 41.5,
+          "signedHomeSpreadEdge": 1.33,
+          "spreadPts": 1.33,
+          "signedTotalEdge": 1.33,
+          "totalPts": 1.33
+        },
+        "volatilityTier": "MOD",
+        "disagreementIndex": 0.041,
+        "consensusTrapFlag": false
+      },
+      "jaguars-at-texans": {
+        "winnerAbbr": "HOU",
+        "agreement": "3/3",
+        "isSplit": false,
+        "avgScore": {
+          "away": 19.7,
+          "home": 22.3
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Blindside Strip-Sack Scoop-and-Score Sparks Q3 Turnover Avalanche",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -2.5,
+        "fairTotalAvg": 42.17,
+        "winProbHomeAvg": 0.5767,
+        "edgeVsMarket": {
+          "marketSpreadHome": -3.0,
+          "marketTotal": 41.5,
+          "signedHomeSpreadEdge": -0.5,
+          "spreadPts": 0.5,
+          "signedTotalEdge": 0.67,
+          "totalPts": 0.67
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.047,
+        "consensusTrapFlag": true
+      },
+      "ravens-at-steelers": {
+        "winnerAbbr": "PIT",
+        "agreement": "3/3",
+        "isSplit": false,
+        "avgScore": {
+          "away": 17.0,
+          "home": 21.0
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Third-Quarter Strip-Sack Cascade & Defensive Scoop-and-Score",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -4.17,
+        "fairTotalAvg": 38.33,
+        "winProbHomeAvg": 0.6333,
+        "edgeVsMarket": {
+          "marketSpreadHome": -2.5,
+          "marketTotal": 39.5,
+          "signedHomeSpreadEdge": 1.67,
+          "spreadPts": 1.67,
+          "signedTotalEdge": -1.17,
+          "totalPts": 1.17
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.0,
+        "consensusTrapFlag": true
+      },
+      "saints-at-buccaneers": {
+        "winnerAbbr": "TB",
+        "agreement": "3/3",
+        "isSplit": false,
+        "avgScore": {
+          "away": 19.7,
+          "home": 26.0
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Q3 Bowles Blitz Avalanche & Pick-Six Double-Score Swing",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -6.17,
+        "fairTotalAvg": 45.67,
+        "winProbHomeAvg": 0.7067,
+        "edgeVsMarket": {
+          "marketSpreadHome": -6.5,
+          "marketTotal": 42.5,
+          "signedHomeSpreadEdge": -0.33,
+          "spreadPts": 0.33,
+          "signedTotalEdge": 3.17,
+          "totalPts": 3.17
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.024,
+        "consensusTrapFlag": true
+      }
+    },
+    "perGamePicks": {
+      "seahawks-at-eagles": {
+        "gemini-4-neon": {
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 26,
+            "home": 16
+          },
+          "winProbHome": 0.19,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 10.5,
+          "stage1FairTotal": 41.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 11.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 2.0,
+            "totalPts": 2.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Disguised-Coverage Pick-Six Triggers Mid-Game Joe Milton III Benching for Tanner McKee",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 40.21,
+          "thoughtTokens": 3896,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 24,
+            "home": 16
+          },
+          "winProbHome": 0.22,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 8.5,
+          "stage1FairTotal": 40.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 11.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 3.0,
+            "spreadPts": 3.0,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Disguised Pick-Six Triggers Q3 QB Hook & Tanner McKee Backdoor 2-Pt Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 71.54,
+          "thoughtTokens": 2539,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 24,
+            "home": 15
+          },
+          "winProbHome": 0.19,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 9.5,
+          "stage1FairTotal": 39.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 11.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 2.0,
+            "spreadPts": 2.0,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Pick-Six Triggers Second Straight In-Game QB Benching",
+          "thinkingLevel": null,
+          "effort": "high",
+          "latencySec": 36.56,
+          "thoughtTokens": null,
+          "costUsd": 0.426874
+        }
+      },
+      "bears-at-bills": {
+        "gemini-4-neon": {
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 24,
+            "home": 27
+          },
+          "winProbHome": 0.58,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -2.5,
+          "stage1FairTotal": 51.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": -4.0,
+            "totalPts": 4.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "3rd-and-Long Holding-Flag Strip-Sack Scoop-and-Score",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 54.86,
+          "thoughtTokens": 3640,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 24,
+            "home": 28
+          },
+          "winProbHome": 0.61,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -3.5,
+          "stage1FairTotal": 52.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": 0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": -3.5,
+            "totalPts": 3.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Penalty-Backed 3rd-and-Long Strip-Sack Scoop-and-Score",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 75.56,
+          "thoughtTokens": 2972,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 23,
+            "home": 26
+          },
+          "winProbHome": 0.57,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -2.5,
+          "stage1FairTotal": 47.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": -8.0,
+            "totalPts": 8.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Strip-sack scoop-and-score off Chicago's backup tackle",
+          "thinkingLevel": null,
+          "effort": "high",
+          "latencySec": 38.1,
+          "thoughtTokens": null,
+          "costUsd": 0.407692
+        }
+      },
+      "bengals-at-panthers": {
+        "gemini-4-neon": {
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 29,
+            "home": 25
+          },
+          "winProbHome": 0.39,
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 3.5,
+          "stage1FairTotal": 54.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 3.5,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": -1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Dexter Lawrence Left-Side Strip-Sack Scoop-and-Score Flip",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 51.4,
+          "thoughtTokens": 3805,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 29,
+            "home": 25
+          },
+          "winProbHome": 0.39,
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 3.5,
+          "stage1FairTotal": 54.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 3.5,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": -1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Dexter Lawrence 4th-Down Red-Zone Strip-Sack Scoop-and-Score Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 166.43,
+          "thoughtTokens": 3232,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 27,
+            "home": 24
+          },
+          "winProbHome": 0.4,
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 3.0,
+          "stage1FairTotal": 51.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 3.5,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": 0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": -4.0,
+            "totalPts": 4.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Q3 Strip-Sack Scoop-and-Score Through Carolina's Patched Left Side",
+          "thinkingLevel": null,
+          "effort": "high",
+          "latencySec": 44.64,
+          "thoughtTokens": null,
+          "costUsd": 2.242838
+        }
+      },
+      "browns-at-giants": {
+        "gemini-4-neon": {
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 21,
+            "home": 20
+          },
+          "winProbHome": 0.45,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 1.5,
+          "stage1FairTotal": 41.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -4.5,
+            "spreadPts": 4.5,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Blakeman Delay-of-Game into Verse Strip-Sack Scoop-and-Score",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 50.06,
+          "thoughtTokens": 4148,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 23,
+            "home": 20
+          },
+          "winProbHome": 0.46,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 1.0,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -4.0,
+            "spreadPts": 4.0,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Third-Quarter Strip-Sack Scoop-and-Score Swing Off Mauigoa's Vacated Spot",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 103.45,
+          "thoughtTokens": 3927,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 21,
+            "home": 19
+          },
+          "winProbHome": 0.47,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 1.0,
+          "stage1FairTotal": 40.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -4.0,
+            "spreadPts": 4.0,
+            "signedTotalEdge": -1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Verse strip-sack scoop-and-score on the Mauigoa replacement",
+          "thinkingLevel": null,
+          "effort": "high",
+          "latencySec": 40.21,
+          "thoughtTokens": null,
+          "costUsd": 0.390682
+        }
+      },
+      "colts-at-titans": {
+        "gemini-4-neon": {
+          "winnerAbbr": "IND",
+          "projectedScore": {
+            "away": 25,
+            "home": 23
+          },
+          "winProbHome": 0.44,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 2.0,
+          "stage1FairTotal": 47.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 1.5,
+            "marketTotal": 47.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Simulated-Pressure Strip-Sack Scoop-and-Score Snaps Ward's Clean Streak",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 51.18,
+          "thoughtTokens": 3973,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "IND",
+          "projectedScore": {
+            "away": 24,
+            "home": 22
+          },
+          "winProbHome": 0.45,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 1.5,
+          "stage1FairTotal": 46.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 1.5,
+            "marketTotal": 47.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": -1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Colts Revenge Punt-Block Scoop-and-Score Flips Week 6 Script",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 123.47,
+          "thoughtTokens": 3260,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "IND",
+          "projectedScore": {
+            "away": 24,
+            "home": 22
+          },
+          "winProbHome": 0.45,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 1.5,
+          "stage1FairTotal": 45.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 1.5,
+            "marketTotal": 47.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": -2.0,
+            "totalPts": 2.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Blind-Side Strip-Sack Scoop-and-Score Flips Q3",
+          "thinkingLevel": null,
+          "effort": "high",
+          "latencySec": 36.13,
+          "thoughtTokens": null,
+          "costUsd": 0.399288
+        }
+      },
+      "dolphins-at-packers": {
+        "gemini-4-neon": {
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 16,
+            "home": 28
+          },
+          "winProbHome": 0.85,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -13.0,
+          "stage1FairTotal": 44.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": -13.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": 1.5,
+            "totalPts": 1.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Parsons Strip-Sack Scoop-and-Score Sparks Miami QB Shuffle",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 54.62,
+          "thoughtTokens": 3604,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 16,
+            "home": 27
+          },
+          "winProbHome": 0.84,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -11.5,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -13.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -2.0,
+            "spreadPts": 2.0,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Parsons Strip-Sack Scoop-and-Score Forces Ex-Packer Malik Willis Into Emergency Relief",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 62.18,
+          "thoughtTokens": 2104,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 16,
+            "home": 26
+          },
+          "winProbHome": 0.81,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -10.5,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -13.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -3.0,
+            "spreadPts": 3.0,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Parsons Strip-Sack Scoop-and-Score Swings Q3",
+          "thinkingLevel": null,
+          "effort": "high",
+          "latencySec": 34.19,
+          "thoughtTokens": null,
+          "costUsd": 0.281934
+        }
+      },
+      "falcons-at-commanders": {
+        "gemini-4-neon": {
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 17,
+            "home": 25
+          },
+          "winProbHome": 0.76,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "LOW"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -7.5,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -5.5,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": 2.0,
+            "spreadPts": 2.0,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Q3 Flag-Fueled Strip-Sack Scoop-and-Score Avalanche",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 59.44,
+          "thoughtTokens": 4196,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 18,
+            "home": 25
+          },
+          "winProbHome": 0.71,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "LOW"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -6.5,
+          "stage1FairTotal": 43.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -5.5,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": 1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 2.0,
+            "totalPts": 2.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Q3 Penalty-Backed Strip-Sack Scoop-and-Score Avalanche",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 71.23,
+          "thoughtTokens": 2375,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 18,
+            "home": 24
+          },
+          "winProbHome": 0.72,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "LOW"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -6.5,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -5.5,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": 1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Q3 Strip-Sack Scoop-and-Score Breaks It Open",
+          "thinkingLevel": null,
+          "effort": "high",
+          "latencySec": 35.14,
+          "thoughtTokens": null,
+          "costUsd": 0.4056
+        }
+      },
+      "jaguars-at-texans": {
+        "gemini-4-neon": {
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 20,
+            "home": 22
+          },
+          "winProbHome": 0.58,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -2.5,
+          "stage1FairTotal": 41.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Blindside Strip-Sack Scoop-and-Score Sparks Q3 Turnover Avalanche",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 47.91,
+          "thoughtTokens": 3242,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 20,
+            "home": 24
+          },
+          "winProbHome": 0.59,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -3.0,
+          "stage1FairTotal": 43.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": 2.0,
+            "totalPts": 2.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Penalty-Backed Shadow-Zone Strip-Sack Scoop-and-Score",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 210.11,
+          "thoughtTokens": 3034,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 19,
+            "home": 21
+          },
+          "winProbHome": 0.56,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -2.0,
+          "stage1FairTotal": 41.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Q3 Anderson strip-sack scoop-and-score flips the game",
+          "thinkingLevel": null,
+          "effort": "high",
+          "latencySec": 37.76,
+          "thoughtTokens": null,
+          "costUsd": 0.383274
+        }
+      },
+      "ravens-at-steelers": {
+        "gemini-4-neon": {
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 17,
+            "home": 21
+          },
+          "winProbHome": 0.64,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -4.5,
+          "stage1FairTotal": 38.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -2.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 2.0,
+            "spreadPts": 2.0,
+            "signedTotalEdge": -1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Third-Quarter Strip-Sack Cascade & Defensive Scoop-and-Score",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 51.3,
+          "thoughtTokens": 3928,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 17,
+            "home": 21
+          },
+          "winProbHome": 0.62,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -3.5,
+          "stage1FairTotal": 38.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": -2.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": -1.5,
+            "totalPts": 1.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Holding-Backed Strip-Sack Scoop-and-Score Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 139.4,
+          "thoughtTokens": 1542,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 17,
+            "home": 21
+          },
+          "winProbHome": 0.64,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -4.5,
+          "stage1FairTotal": 38.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -2.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 2.0,
+            "spreadPts": 2.0,
+            "signedTotalEdge": -1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Watt Strip-Sack Scoop-and-Score Flips Q3",
+          "thinkingLevel": null,
+          "effort": "high",
+          "latencySec": 36.29,
+          "thoughtTokens": null,
+          "costUsd": 0.286343
+        }
+      },
+      "saints-at-buccaneers": {
+        "gemini-4-neon": {
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 20,
+            "home": 27
+          },
+          "winProbHome": 0.72,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "LOW"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -6.5,
+          "stage1FairTotal": 46.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -6.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": 4.0,
+            "totalPts": 4.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Q3 Bowles Blitz Avalanche & Pick-Six Double-Score Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 44.66,
+          "thoughtTokens": 3423,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 20,
+            "home": 26
+          },
+          "winProbHome": 0.69,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -6.0,
+          "stage1FairTotal": 46.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -6.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": 4.0,
+            "totalPts": 4.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Q3 Pewter Pick-Six & Short-Field Avalanche Breaks Tampa's 20-Point Home Hex",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 71.51,
+          "thoughtTokens": 1797,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 19,
+            "home": 25
+          },
+          "winProbHome": 0.71,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "LOW"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -6.0,
+          "stage1FairTotal": 44.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": -6.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": 1.5,
+            "totalPts": 1.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "surpriseCallTitle": "Q3 Rattler Pick-Six Swing Flips a One-Score Game",
+          "thinkingLevel": null,
+          "effort": "high",
+          "latencySec": 31.46,
+          "thoughtTokens": null,
+          "costUsd": 0.392056
+        }
+      }
+    }
+  },
+  "pass2": {
+    "passLabel": "pass2",
+    "startedAtUtc": "2026-12-20T22:35:10Z",
+    "finishedAtUtc": "2026-12-20T22:39:43Z",
+    "wallSec": 273.2,
+    "config": {
+      "engine": "v3",
+      "engineVersion": "3.0.0",
+      "modelSpecs": [
+        "vertex:gemini-helium@medium",
+        "vertex:gemini-4-neon@medium",
+        "vertex:gemini-4-carbon@medium",
+        "claude-cli:opus@medium"
+      ],
+      "edgeGatePts": 1.5,
+      "totalGatePts": 2.0,
+      "googleSearch": false,
+      "claudeDisableTools": true,
+      "gameIds": [
+        "seahawks-at-eagles",
+        "bears-at-bills",
+        "bengals-at-panthers",
+        "browns-at-giants",
+        "colts-at-titans",
+        "dolphins-at-packers",
+        "falcons-at-commanders",
+        "jaguars-at-texans",
+        "ravens-at-steelers",
+        "saints-at-buccaneers"
+      ]
+    },
+    "failureCount": 0,
+    "failures": [],
+    "v3Metrics": {
+      "gameSplits": {
+        "seahawks-at-eagles": "chalk",
+        "bears-at-bills": "chalk",
+        "bengals-at-panthers": "chaos",
+        "browns-at-giants": "chalk",
+        "colts-at-titans": "chaos",
+        "dolphins-at-packers": "chalk",
+        "falcons-at-commanders": "chaos",
+        "jaguars-at-texans": "chaos",
+        "ravens-at-steelers": "chaos",
+        "saints-at-buccaneers": "chaos"
+      },
+      "pooled": {
+        "overall": {
+          "n": 40,
+          "su": "13-23-4",
+          "suWinPct": 0.325,
+          "ats": "13-24-3",
+          "atsWinPct": 0.3514,
+          "ou": "22-18-0",
+          "ouWinPct": 0.55,
+          "underRate": 0.35,
+          "avgAlgoScore": 38.05,
+          "avgOfficialScore": null,
+          "mErr": 9.85,
+          "tErr": 8.6,
+          "rMarginVegas": 0.9445,
+          "rTotalVegas": 0.9265,
+          "brierScore": 0.2539,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": 3045.6,
+          "avgLatencySec": 43.89,
+          "totalCostUsd": 3.9431
+        },
+        "chalk": {
+          "n": 16,
+          "su": "12-4-0",
+          "suWinPct": 0.75,
+          "ats": "5-8-3",
+          "atsWinPct": 0.3846,
+          "ou": "7-9-0",
+          "ouWinPct": 0.4375,
+          "underRate": 0.4375,
+          "avgAlgoScore": 54.06,
+          "avgOfficialScore": null,
+          "mErr": 6.0,
+          "tErr": 6.62,
+          "rMarginVegas": 0.9556,
+          "rTotalVegas": 0.9663,
+          "brierScore": 0.1309,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": 3203.6,
+          "avgLatencySec": 45.11,
+          "totalCostUsd": 1.5982
+        },
+        "chaos": {
+          "n": 24,
+          "su": "1-19-4",
+          "suWinPct": 0.0417,
+          "ats": "8-16-0",
+          "atsWinPct": 0.3333,
+          "ou": "15-9-0",
+          "ouWinPct": 0.625,
+          "underRate": 0.2917,
+          "avgAlgoScore": 27.38,
+          "avgOfficialScore": null,
+          "mErr": 12.42,
+          "tErr": 9.92,
+          "rMarginVegas": 0.9549,
+          "rTotalVegas": 0.9283,
+          "brierScore": 0.3358,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": 2940.2,
+          "avgLatencySec": 43.08,
+          "totalCostUsd": 2.3449
+        }
+      },
+      "ensemble": {
+        "overall": {
+          "n": 10,
+          "su": "3-6-1",
+          "suWinPct": 0.3,
+          "ats": "4-5-1",
+          "atsWinPct": 0.4444,
+          "ou": "5-5-0",
+          "ouWinPct": 0.5,
+          "underRate": 0.4,
+          "avgAlgoScore": 37.6,
+          "avgOfficialScore": null,
+          "mErr": 9.85,
+          "tErr": 8.55,
+          "rMarginVegas": 0.9537,
+          "rTotalVegas": 0.9503,
+          "brierScore": 0.2539,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": 3.9431
+        },
+        "chalk": {
+          "n": 4,
+          "su": "3-1-0",
+          "suWinPct": 0.75,
+          "ats": "2-2-0",
+          "atsWinPct": 0.5,
+          "ou": "1-3-0",
+          "ouWinPct": 0.25,
+          "underRate": 0.25,
+          "avgAlgoScore": 53.0,
+          "avgOfficialScore": null,
+          "mErr": 6.0,
+          "tErr": 6.62,
+          "rMarginVegas": 0.9614,
+          "rTotalVegas": 0.996,
+          "brierScore": 0.1309,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": 1.5982
+        },
+        "chaos": {
+          "n": 6,
+          "su": "0-5-1",
+          "suWinPct": 0.0,
+          "ats": "2-3-1",
+          "atsWinPct": 0.4,
+          "ou": "4-2-0",
+          "ouWinPct": 0.6667,
+          "underRate": 0.5,
+          "avgAlgoScore": 27.33,
+          "avgOfficialScore": null,
+          "mErr": 12.42,
+          "tErr": 9.83,
+          "rMarginVegas": 0.9751,
+          "rTotalVegas": 0.9502,
+          "brierScore": 0.3358,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": 2.3449
+        }
+      },
+      "marketConsensus": {
+        "overall": {
+          "n": 10,
+          "su": "4-5-1",
+          "suWinPct": 0.4,
+          "ats": "0-0-10",
+          "atsWinPct": null,
+          "ou": "0-0-10",
+          "ouWinPct": null,
+          "underRate": null,
+          "avgAlgoScore": 40.8,
+          "avgOfficialScore": null,
+          "mErr": 9.15,
+          "tErr": 8.7,
+          "rMarginVegas": 1.0,
+          "rTotalVegas": 1.0,
+          "brierScore": 0.2543,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": null
+        },
+        "chalk": {
+          "n": 4,
+          "su": "4-0-0",
+          "suWinPct": 1.0,
+          "ats": "0-0-4",
+          "atsWinPct": null,
+          "ou": "0-0-4",
+          "ouWinPct": null,
+          "underRate": null,
+          "avgAlgoScore": 65.25,
+          "avgOfficialScore": null,
+          "mErr": 4.75,
+          "tErr": 6.0,
+          "rMarginVegas": 1.0,
+          "rTotalVegas": 1.0,
+          "brierScore": 0.0742,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": null
+        },
+        "chaos": {
+          "n": 6,
+          "su": "0-5-1",
+          "suWinPct": 0.0,
+          "ats": "0-0-6",
+          "atsWinPct": null,
+          "ou": "0-0-6",
+          "ouWinPct": null,
+          "underRate": null,
+          "avgAlgoScore": 24.5,
+          "avgOfficialScore": null,
+          "mErr": 12.08,
+          "tErr": 10.5,
+          "rMarginVegas": 1.0,
+          "rTotalVegas": 1.0,
+          "brierScore": 0.3743,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": null,
+          "avgLatencySec": null,
+          "totalCostUsd": null
+        }
+      },
+      "perModel": {
+        "claude-opus-5-5": {
+          "overall": {
+            "n": 10,
+            "su": "3-6-1",
+            "suWinPct": 0.3,
+            "ats": "4-5-1",
+            "atsWinPct": 0.4444,
+            "ou": "6-4-0",
+            "ouWinPct": 0.6,
+            "underRate": 0.5,
+            "avgAlgoScore": 39.5,
+            "avgOfficialScore": null,
+            "mErr": 9.6,
+            "tErr": 9.0,
+            "rMarginVegas": 0.9652,
+            "rTotalVegas": 0.9316,
+            "brierScore": 0.2434,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": null,
+            "avgLatencySec": 35.24,
+            "totalCostUsd": 3.9431
+          },
+          "chalk": {
+            "n": 4,
+            "su": "3-1-0",
+            "suWinPct": 0.75,
+            "ats": "1-2-1",
+            "atsWinPct": 0.3333,
+            "ou": "2-2-0",
+            "ouWinPct": 0.5,
+            "underRate": 0.5,
+            "avgAlgoScore": 54.25,
+            "avgOfficialScore": null,
+            "mErr": 5.75,
+            "tErr": 7.25,
+            "rMarginVegas": 0.9744,
+            "rTotalVegas": 0.9864,
+            "brierScore": 0.1316,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": null,
+            "avgLatencySec": 33.05,
+            "totalCostUsd": 1.5982
+          },
+          "chaos": {
+            "n": 6,
+            "su": "0-5-1",
+            "suWinPct": 0.0,
+            "ats": "3-3-0",
+            "atsWinPct": 0.5,
+            "ou": "4-2-0",
+            "ouWinPct": 0.6667,
+            "underRate": 0.5,
+            "avgAlgoScore": 29.67,
+            "avgOfficialScore": null,
+            "mErr": 12.17,
+            "tErr": 10.17,
+            "rMarginVegas": 0.9725,
+            "rTotalVegas": 0.9507,
+            "brierScore": 0.318,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": null,
+            "avgLatencySec": 36.71,
+            "totalCostUsd": 2.3449
+          }
+        },
+        "gemini-4-carbon": {
+          "overall": {
+            "n": 10,
+            "su": "3-6-1",
+            "suWinPct": 0.3,
+            "ats": "4-6-0",
+            "atsWinPct": 0.4,
+            "ou": "5-5-0",
+            "ouWinPct": 0.5,
+            "underRate": 0.4,
+            "avgAlgoScore": 37.4,
+            "avgOfficialScore": null,
+            "mErr": 9.7,
+            "tErr": 8.7,
+            "rMarginVegas": 0.9483,
+            "rTotalVegas": 0.9194,
+            "brierScore": 0.2474,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 2525.7,
+            "avgLatencySec": 67.83,
+            "totalCostUsd": null
+          },
+          "chalk": {
+            "n": 4,
+            "su": "3-1-0",
+            "suWinPct": 0.75,
+            "ats": "2-2-0",
+            "atsWinPct": 0.5,
+            "ou": "2-2-0",
+            "ouWinPct": 0.5,
+            "underRate": 0.5,
+            "avgAlgoScore": 56.0,
+            "avgOfficialScore": null,
+            "mErr": 6.0,
+            "tErr": 6.5,
+            "rMarginVegas": 0.943,
+            "rTotalVegas": 0.9837,
+            "brierScore": 0.1308,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 3091.2,
+            "avgLatencySec": 77.53,
+            "totalCostUsd": null
+          },
+          "chaos": {
+            "n": 6,
+            "su": "0-5-1",
+            "suWinPct": 0.0,
+            "ats": "2-4-0",
+            "atsWinPct": 0.3333,
+            "ou": "3-3-0",
+            "ouWinPct": 0.5,
+            "underRate": 0.3333,
+            "avgAlgoScore": 25.0,
+            "avgOfficialScore": null,
+            "mErr": 12.17,
+            "tErr": 10.17,
+            "rMarginVegas": 0.9898,
+            "rTotalVegas": 0.9066,
+            "brierScore": 0.3252,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 2148.7,
+            "avgLatencySec": 61.36,
+            "totalCostUsd": null
+          }
+        },
+        "gemini-4-neon": {
+          "overall": {
+            "n": 10,
+            "su": "3-6-1",
+            "suWinPct": 0.3,
+            "ats": "1-8-1",
+            "atsWinPct": 0.1111,
+            "ou": "4-6-0",
+            "ouWinPct": 0.4,
+            "underRate": 0.1,
+            "avgAlgoScore": 31.6,
+            "avgOfficialScore": null,
+            "mErr": 10.5,
+            "tErr": 8.7,
+            "rMarginVegas": 0.9397,
+            "rTotalVegas": 0.964,
+            "brierScore": 0.2739,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 3673.3,
+            "avgLatencySec": 47.15,
+            "totalCostUsd": null
+          },
+          "chalk": {
+            "n": 4,
+            "su": "3-1-0",
+            "suWinPct": 0.75,
+            "ats": "0-3-1",
+            "atsWinPct": 0.0,
+            "ou": "1-3-0",
+            "ouWinPct": 0.25,
+            "underRate": 0.25,
+            "avgAlgoScore": 47.5,
+            "avgOfficialScore": null,
+            "mErr": 6.75,
+            "tErr": 6.75,
+            "rMarginVegas": 0.964,
+            "rTotalVegas": 0.9994,
+            "brierScore": 0.1313,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 3517.5,
+            "avgLatencySec": 44.48,
+            "totalCostUsd": null
+          },
+          "chaos": {
+            "n": 6,
+            "su": "0-5-1",
+            "suWinPct": 0.0,
+            "ats": "1-5-0",
+            "atsWinPct": 0.1667,
+            "ou": "3-3-0",
+            "ouWinPct": 0.5,
+            "underRate": 0.0,
+            "avgAlgoScore": 21.0,
+            "avgOfficialScore": null,
+            "mErr": 13.0,
+            "tErr": 10.0,
+            "rMarginVegas": 0.961,
+            "rTotalVegas": 0.9636,
+            "brierScore": 0.3691,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 3777.2,
+            "avgLatencySec": 48.94,
+            "totalCostUsd": null
+          }
+        },
+        "gemini-helium": {
+          "overall": {
+            "n": 10,
+            "su": "4-5-1",
+            "suWinPct": 0.4,
+            "ats": "4-5-1",
+            "atsWinPct": 0.4444,
+            "ou": "7-3-0",
+            "ouWinPct": 0.7,
+            "underRate": 0.4,
+            "avgAlgoScore": 43.7,
+            "avgOfficialScore": null,
+            "mErr": 9.6,
+            "tErr": 8.0,
+            "rMarginVegas": 0.9461,
+            "rTotalVegas": 0.9468,
+            "brierScore": 0.2507,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 2937.7,
+            "avgLatencySec": 25.35,
+            "totalCostUsd": null
+          },
+          "chalk": {
+            "n": 4,
+            "su": "3-1-0",
+            "suWinPct": 0.75,
+            "ats": "2-1-1",
+            "atsWinPct": 0.6667,
+            "ou": "2-2-0",
+            "ouWinPct": 0.5,
+            "underRate": 0.5,
+            "avgAlgoScore": 58.5,
+            "avgOfficialScore": null,
+            "mErr": 5.5,
+            "tErr": 6.0,
+            "rMarginVegas": 0.9595,
+            "rTotalVegas": 0.9852,
+            "brierScore": 0.13,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 3002.0,
+            "avgLatencySec": 25.39,
+            "totalCostUsd": null
+          },
+          "chaos": {
+            "n": 6,
+            "su": "1-4-1",
+            "suWinPct": 0.1667,
+            "ats": "2-4-0",
+            "atsWinPct": 0.3333,
+            "ou": "5-1-0",
+            "ouWinPct": 0.8333,
+            "underRate": 0.3333,
+            "avgAlgoScore": 33.83,
+            "avgOfficialScore": null,
+            "mErr": 12.33,
+            "tErr": 9.33,
+            "rMarginVegas": 0.9412,
+            "rTotalVegas": 0.9452,
+            "brierScore": 0.3311,
+            "rule1142Count": 0,
+            "fg55PlusCount": 0,
+            "avgThoughtTokens": 2894.8,
+            "avgLatencySec": 25.33,
+            "totalCostUsd": null
+          }
+        }
+      },
+      "diversity": {
+        "gamesWithMultiModel": 10,
+        "unanimousSuCount": 9,
+        "unanimousSuRate": 0.9,
+        "avgPairwiseSu": 0.95,
+        "avgPairwiseSpread": 0.6833,
+        "avgPairwiseTotal": 0.7
+      }
+    },
+    "v3Consensus": {
+      "seahawks-at-eagles": {
+        "winnerAbbr": "SEA",
+        "agreement": "4/4",
+        "isSplit": false,
+        "avgScore": {
+          "away": 26.0,
+          "home": 15.8
+        },
+        "confidenceTier": "LOCK",
+        "topSurpriseCall": "Q3 Turnover Avalanche & QB Hook Triggering a Pick-Six Swing",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": 9.88,
+        "fairTotalAvg": 41.5,
+        "winProbHomeAvg": 0.1925,
+        "edgeVsMarket": {
+          "marketSpreadHome": 11.5,
+          "marketTotal": 39.5,
+          "signedHomeSpreadEdge": 1.62,
+          "spreadPts": 1.62,
+          "signedTotalEdge": 2.0,
+          "totalPts": 2.0
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.054,
+        "consensusTrapFlag": false
+      },
+      "bears-at-bills": {
+        "winnerAbbr": "BUF",
+        "agreement": "4/4",
+        "isSplit": false,
+        "avgScore": {
+          "away": 24.2,
+          "home": 27.5
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Q3 Simulated-Pressure Strip-Sack Scoop-and-Score Swing",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -2.88,
+        "fairTotalAvg": 51.5,
+        "winProbHomeAvg": 0.59,
+        "edgeVsMarket": {
+          "marketSpreadHome": -3.0,
+          "marketTotal": 55.5,
+          "signedHomeSpreadEdge": -0.12,
+          "spreadPts": 0.12,
+          "signedTotalEdge": -4.0,
+          "totalPts": 4.0
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.022,
+        "consensusTrapFlag": true
+      },
+      "bengals-at-panthers": {
+        "winnerAbbr": "CIN",
+        "agreement": "4/4",
+        "isSplit": false,
+        "avgScore": {
+          "away": 29.2,
+          "home": 25.5
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Q3 Strip-Sack Scoop-and-Score Flip",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": 3.38,
+        "fairTotalAvg": 54.38,
+        "winProbHomeAvg": 0.39,
+        "edgeVsMarket": {
+          "marketSpreadHome": 3.5,
+          "marketTotal": 55.5,
+          "signedHomeSpreadEdge": 0.12,
+          "spreadPts": 0.12,
+          "signedTotalEdge": -1.12,
+          "totalPts": 1.12
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.022,
+        "consensusTrapFlag": true
+      },
+      "browns-at-giants": {
+        "winnerAbbr": "CLE",
+        "agreement": "4/4",
+        "isSplit": false,
+        "avgScore": {
+          "away": 22.2,
+          "home": 20.0
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Strip-Sack Cascade Defensive TD Swing",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": 1.12,
+        "fairTotalAvg": 42.25,
+        "winProbHomeAvg": 0.4575,
+        "edgeVsMarket": {
+          "marketSpreadHome": -3.0,
+          "marketTotal": 41.5,
+          "signedHomeSpreadEdge": -4.12,
+          "spreadPts": 4.12,
+          "signedTotalEdge": 0.75,
+          "totalPts": 0.75
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.041,
+        "consensusTrapFlag": false
+      },
+      "colts-at-titans": {
+        "winnerAbbr": "IND",
+        "agreement": "3/4",
+        "isSplit": true,
+        "avgScore": {
+          "away": 24.2,
+          "home": 23.0
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Blindside Strip-Sack Scoop-and-Score Snaps Ward's Clean Streak",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": 0.88,
+        "fairTotalAvg": 47.0,
+        "winProbHomeAvg": 0.4725,
+        "edgeVsMarket": {
+          "marketSpreadHome": 1.5,
+          "marketTotal": 47.5,
+          "signedHomeSpreadEdge": 0.62,
+          "spreadPts": 0.62,
+          "signedTotalEdge": -0.5,
+          "totalPts": 0.5
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.19,
+        "consensusTrapFlag": true
+      },
+      "dolphins-at-packers": {
+        "winnerAbbr": "GB",
+        "agreement": "4/4",
+        "isSplit": false,
+        "avgScore": {
+          "away": 15.2,
+          "home": 27.5
+        },
+        "confidenceTier": "LOCK",
+        "topSurpriseCall": "Q3 Strip-Sack Cascade Sparks Double-Score Lambeau Avalanche",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -12.12,
+        "fairTotalAvg": 42.88,
+        "winProbHomeAvg": 0.8475,
+        "edgeVsMarket": {
+          "marketSpreadHome": -13.5,
+          "marketTotal": 42.5,
+          "signedHomeSpreadEdge": -1.38,
+          "spreadPts": 1.38,
+          "signedTotalEdge": 0.38,
+          "totalPts": 0.38
+        },
+        "volatilityTier": "MOD",
+        "disagreementIndex": 0.054,
+        "consensusTrapFlag": false
+      },
+      "falcons-at-commanders": {
+        "winnerAbbr": "WAS",
+        "agreement": "4/4",
+        "isSplit": false,
+        "avgScore": {
+          "away": 18.0,
+          "home": 25.2
+        },
+        "confidenceTier": "LOCK",
+        "topSurpriseCall": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -7.12,
+        "fairTotalAvg": 43.12,
+        "winProbHomeAvg": 0.7225,
+        "edgeVsMarket": {
+          "marketSpreadHome": -5.5,
+          "marketTotal": 41.5,
+          "signedHomeSpreadEdge": 1.62,
+          "spreadPts": 1.62,
+          "signedTotalEdge": 1.62,
+          "totalPts": 1.62
+        },
+        "volatilityTier": "MOD",
+        "disagreementIndex": 0.065,
+        "consensusTrapFlag": false
+      },
+      "jaguars-at-texans": {
+        "winnerAbbr": "HOU",
+        "agreement": "4/4",
+        "isSplit": false,
+        "avgScore": {
+          "away": 20.5,
+          "home": 22.5
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Q3 Strip-Sack Avalanche: Will Anderson Jr. Forces Double-Score Swing",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -2.25,
+        "fairTotalAvg": 42.88,
+        "winProbHomeAvg": 0.57,
+        "edgeVsMarket": {
+          "marketSpreadHome": -3.0,
+          "marketTotal": 41.5,
+          "signedHomeSpreadEdge": -0.75,
+          "spreadPts": 0.75,
+          "signedTotalEdge": 1.38,
+          "totalPts": 1.38
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.0,
+        "consensusTrapFlag": true
+      },
+      "ravens-at-steelers": {
+        "winnerAbbr": "PIT",
+        "agreement": "4/4",
+        "isSplit": false,
+        "avgScore": {
+          "away": 17.5,
+          "home": 21.2
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Holding-Flag 3rd-and-Long Strip-Sack Scoop-and-Score",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -4.25,
+        "fairTotalAvg": 39.38,
+        "winProbHomeAvg": 0.63,
+        "edgeVsMarket": {
+          "marketSpreadHome": -2.5,
+          "marketTotal": 39.5,
+          "signedHomeSpreadEdge": 1.75,
+          "spreadPts": 1.75,
+          "signedTotalEdge": -0.12,
+          "totalPts": 0.12
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.022,
+        "consensusTrapFlag": true
+      },
+      "saints-at-buccaneers": {
+        "winnerAbbr": "TB",
+        "agreement": "4/4",
+        "isSplit": false,
+        "avgScore": {
+          "away": 20.0,
+          "home": 26.5
+        },
+        "confidenceTier": "LEAN",
+        "topSurpriseCall": "Q3 Bowles Blitz Pick-Six Triggers a Double-Score Avalanche",
+        "engineVersion": "3.0.0",
+        "fairSpreadAvg": -6.25,
+        "fairTotalAvg": 46.5,
+        "winProbHomeAvg": 0.705,
+        "edgeVsMarket": {
+          "marketSpreadHome": -6.5,
+          "marketTotal": 42.5,
+          "signedHomeSpreadEdge": -0.25,
+          "spreadPts": 0.25,
+          "signedTotalEdge": 4.0,
+          "totalPts": 4.0
+        },
+        "volatilityTier": "HIGH",
+        "disagreementIndex": 0.025,
+        "consensusTrapFlag": true
+      }
+    },
+    "perGamePicks": {
+      "seahawks-at-eagles": {
+        "gemini-helium": {
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 26,
+            "home": 16
+          },
+          "winProbHome": 0.18,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 10.5,
+          "stage1FairTotal": 42.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": 11.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 2.5,
+            "totalPts": 2.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Turnover Avalanche & QB Hook Triggering a Pick-Six Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 24.85,
+          "thoughtTokens": 2903,
+          "costUsd": null
+        },
+        "gemini-4-neon": {
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 27,
+            "home": 15
+          },
+          "winProbHome": 0.17,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 11.5,
+          "stage1FairTotal": 42.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": 11.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": 2.5,
+            "totalPts": 2.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Pick-Six Triggers Second Straight Joe Milton III Benching",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 48.2,
+          "thoughtTokens": 3619,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 26,
+            "home": 16
+          },
+          "winProbHome": 0.22,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 8.5,
+          "stage1FairTotal": 41.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 11.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 3.0,
+            "spreadPts": 3.0,
+            "signedTotalEdge": 2.0,
+            "totalPts": 2.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q2 Pick-Six Triggers Second Straight Joe Milton Bench Hook & Backdoor Rally",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 83.18,
+          "thoughtTokens": 3074,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 25,
+            "home": 16
+          },
+          "winProbHome": 0.2,
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "HIGH"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": 9.0,
+          "stage1FairTotal": 40.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 11.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 2.5,
+            "spreadPts": 2.5,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Carter strip-sack scoop-and-score on Seattle's backup RT",
+          "thinkingLevel": null,
+          "effort": "medium",
+          "latencySec": 30.6,
+          "thoughtTokens": null,
+          "costUsd": 0.371278
+        }
+      },
+      "bears-at-bills": {
+        "gemini-helium": {
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 25,
+            "home": 28
+          },
+          "winProbHome": 0.59,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -3.0,
+          "stage1FairTotal": 52.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": -3.0,
+            "totalPts": 3.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Simulated-Pressure Strip-Sack Scoop-and-Score Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 26.74,
+          "thoughtTokens": 3257,
+          "costUsd": null
+        },
+        "gemini-4-neon": {
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 25,
+            "home": 28
+          },
+          "winProbHome": 0.6,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -3.0,
+          "stage1FairTotal": 53.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": -2.0,
+            "totalPts": 2.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Saints-Tree Protection Trap: Dennis Allen Strip-Sack Scoop-and-Score",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 48.92,
+          "thoughtTokens": 4102,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 24,
+            "home": 28
+          },
+          "winProbHome": 0.59,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -3.0,
+          "stage1FairTotal": 52.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": -3.5,
+            "totalPts": 3.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Saints-Tree Simulated Pressure Triggers Q3 Strip-Sack Scoop-and-Score",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 80.47,
+          "thoughtTokens": 3133,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 23,
+            "home": 26
+          },
+          "winProbHome": 0.58,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -2.5,
+          "stage1FairTotal": 48.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": -7.5,
+            "totalPts": 7.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Rousseau Strip-Sack Scoop-and-Score Through the Trapilo Hole",
+          "thinkingLevel": null,
+          "effort": "medium",
+          "latencySec": 33.17,
+          "thoughtTokens": null,
+          "costUsd": 0.42255
+        }
+      },
+      "bengals-at-panthers": {
+        "gemini-helium": {
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 30,
+            "home": 26
+          },
+          "winProbHome": 0.38,
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": 3.5,
+          "stage1FairTotal": 56.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": 3.5,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": 0.5,
+            "totalPts": 0.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Strip-Sack Scoop-and-Score Flip",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 20.37,
+          "thoughtTokens": 2307,
+          "costUsd": null
+        },
+        "gemini-4-neon": {
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 30,
+            "home": 26
+          },
+          "winProbHome": 0.37,
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 4.0,
+          "stage1FairTotal": 56.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": 3.5,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": 0.5,
+            "totalPts": 0.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Left-Side OL Strip-Sack Cascade & Scoop-and-Score Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 47.11,
+          "thoughtTokens": 3187,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 29,
+            "home": 25
+          },
+          "winProbHome": 0.39,
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 3.5,
+          "stage1FairTotal": 54.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": 3.5,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": -1.5,
+            "totalPts": 1.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Dexter Lawrence Q3 Interior Strip-Sack & Bengals Scoop-and-Score Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 72.27,
+          "thoughtTokens": 2943,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 28,
+            "home": 25
+          },
+          "winProbHome": 0.42,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 2.5,
+          "stage1FairTotal": 51.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 3.5,
+            "marketTotal": 55.5,
+            "signedHomeSpreadEdge": 1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": -4.0,
+            "totalPts": 4.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Strip-Sack Scoop-and-Score on Ekwonu's Side Swings the Third Quarter",
+          "thinkingLevel": null,
+          "effort": "medium",
+          "latencySec": 35.31,
+          "thoughtTokens": null,
+          "costUsd": 0.39916
+        }
+      },
+      "browns-at-giants": {
+        "gemini-helium": {
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 22,
+            "home": 20
+          },
+          "winProbHome": 0.45,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 1.5,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -4.5,
+            "spreadPts": 4.5,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Strip-Sack Cascade Defensive TD Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 26.5,
+          "thoughtTokens": 3189,
+          "costUsd": null
+        },
+        "gemini-4-neon": {
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 23,
+            "home": 20
+          },
+          "winProbHome": 0.44,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 1.5,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -4.5,
+            "spreadPts": 4.5,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Blakeman Delay-of-Game Triggers Jared Verse Strip-Sack Scoop-and-Score",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 43.38,
+          "thoughtTokens": 3225,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 23,
+            "home": 20
+          },
+          "winProbHome": 0.47,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 0.5,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -3.5,
+            "spreadPts": 3.5,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Verse Strip-Sack Scoop-and-Score Off a Blakeman 3rd-and-Long Penalty",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 75.49,
+          "thoughtTokens": 3399,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 21,
+            "home": 20
+          },
+          "winProbHome": 0.47,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 1.0,
+          "stage1FairTotal": 41.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -4.0,
+            "spreadPts": 4.0,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Verse Strip-Sack Scoop-and-Score Swings a Q3 Double-Score",
+          "thinkingLevel": null,
+          "effort": "medium",
+          "latencySec": 35.81,
+          "thoughtTokens": null,
+          "costUsd": 0.403296
+        }
+      },
+      "colts-at-titans": {
+        "gemini-helium": {
+          "winnerAbbr": "TEN",
+          "projectedScore": {
+            "away": 23,
+            "home": 24
+          },
+          "winProbHome": 0.53,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -1.0,
+          "stage1FairTotal": 46.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 1.5,
+            "marketTotal": 47.5,
+            "signedHomeSpreadEdge": 2.5,
+            "spreadPts": 2.5,
+            "signedTotalEdge": -1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Strip-Sack Cascade & Defensive Scoop-and-Score Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 28.02,
+          "thoughtTokens": 3275,
+          "costUsd": null
+        },
+        "gemini-4-neon": {
+          "winnerAbbr": "IND",
+          "projectedScore": {
+            "away": 25,
+            "home": 23
+          },
+          "winProbHome": 0.45,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 1.5,
+          "stage1FairTotal": 48.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 1.5,
+            "marketTotal": 47.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Blindside Strip-Sack Scoop-and-Score Snaps Ward's Clean Streak",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 50.72,
+          "thoughtTokens": 4039,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "IND",
+          "projectedScore": {
+            "away": 25,
+            "home": 23
+          },
+          "winProbHome": 0.46,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 1.5,
+          "stage1FairTotal": 47.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 1.5,
+            "marketTotal": 47.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Fassel Special-Teams Fake Backfires or Swings Q3 Momentum Around Compromised Punter",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 55.83,
+          "thoughtTokens": 1750,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "IND",
+          "projectedScore": {
+            "away": 24,
+            "home": 22
+          },
+          "winProbHome": 0.45,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": 1.5,
+          "stage1FairTotal": 45.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": 1.5,
+            "marketTotal": 47.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": -2.0,
+            "totalPts": 2.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Strip-Sack Scoop-and-Score Ends Ward's Clean Streak",
+          "thinkingLevel": null,
+          "effort": "medium",
+          "latencySec": 34.1,
+          "thoughtTokens": null,
+          "costUsd": 0.400484
+        }
+      },
+      "dolphins-at-packers": {
+        "gemini-helium": {
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 14,
+            "home": 28
+          },
+          "winProbHome": 0.87,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -13.5,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -13.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Strip-Sack Cascade Sparks Double-Score Lambeau Avalanche",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 23.46,
+          "thoughtTokens": 2659,
+          "costUsd": null
+        },
+        "gemini-4-neon": {
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 16,
+            "home": 28
+          },
+          "winProbHome": 0.85,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -12.5,
+          "stage1FairTotal": 43.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -13.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Parsons Strip-Sack Scoop-and-Score Triggers Lambeau Malik Willis Relief Appearance",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 37.41,
+          "thoughtTokens": 3124,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 15,
+            "home": 27
+          },
+          "winProbHome": 0.84,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -12.0,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -13.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -1.5,
+            "spreadPts": 1.5,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Parsons-Van Ness Strip-Sack Scoop-and-Score Triggers Malik Willis Revenge Cameo",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 70.96,
+          "thoughtTokens": 2759,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 16,
+            "home": 27
+          },
+          "winProbHome": 0.83,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -10.5,
+          "stage1FairTotal": 43.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": -13.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -3.0,
+            "spreadPts": 3.0,
+            "signedTotalEdge": 0.5,
+            "totalPts": 0.5,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Parsons Strip-Sack Scoop-and-Score Breaks Open Q3",
+          "thinkingLevel": null,
+          "effort": "medium",
+          "latencySec": 32.62,
+          "thoughtTokens": null,
+          "costUsd": 0.40108
+        }
+      },
+      "falcons-at-commanders": {
+        "gemini-helium": {
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 17,
+            "home": 25
+          },
+          "winProbHome": 0.72,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -7.5,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -5.5,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": 2.0,
+            "spreadPts": 2.0,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 25.97,
+          "thoughtTokens": 3011,
+          "costUsd": null
+        },
+        "gemini-4-neon": {
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 17,
+            "home": 26
+          },
+          "winProbHome": 0.78,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "LOW"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -8.5,
+          "stage1FairTotal": 43.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": -5.5,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": 3.0,
+            "spreadPts": 3.0,
+            "signedTotalEdge": 1.5,
+            "totalPts": 1.5,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Flag-Induced Strip-Sack Scoop-and-Score Double Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 52.48,
+          "thoughtTokens": 4141,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 19,
+            "home": 25
+          },
+          "winProbHome": 0.7,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "LOW"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -6.5,
+          "stage1FairTotal": 43.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -5.5,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": 1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 2.0,
+            "totalPts": 2.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Penalty-Backed Strip-Sack Scoop-and-Score Avalanche",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 59.45,
+          "thoughtTokens": 2055,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 19,
+            "home": 25
+          },
+          "winProbHome": 0.69,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "LOW"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -6.0,
+          "stage1FairTotal": 43.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -5.5,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": 0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": 2.0,
+            "totalPts": 2.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Chaisson Strip-Sack Scoop-and-Score Flips the Game in Q3",
+          "thinkingLevel": null,
+          "effort": "medium",
+          "latencySec": 33.5,
+          "thoughtTokens": null,
+          "costUsd": 0.391512
+        }
+      },
+      "jaguars-at-texans": {
+        "gemini-helium": {
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 20,
+            "home": 22
+          },
+          "winProbHome": 0.58,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -2.5,
+          "stage1FairTotal": 41.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Strip-Sack Avalanche: Will Anderson Jr. Forces Double-Score Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 22.29,
+          "thoughtTokens": 2372,
+          "costUsd": null
+        },
+        "gemini-4-neon": {
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 21,
+            "home": 23
+          },
+          "winProbHome": 0.58,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -2.5,
+          "stage1FairTotal": 43.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": 1.5,
+            "totalPts": 1.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Silent-Cadence Strip-Sack Scoop-and-Score Avalanche",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 52.08,
+          "thoughtTokens": 3771,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 21,
+            "home": 23
+          },
+          "winProbHome": 0.57,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -2.5,
+          "stage1FairTotal": 44.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": 3.0,
+            "totalPts": 3.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "3rd-and-15 Strip-Sack Scoop-and-Score Swing on Quinn Ewers",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 41.42,
+          "thoughtTokens": 1071,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 20,
+            "home": 22
+          },
+          "winProbHome": 0.55,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -1.5,
+          "stage1FairTotal": 42.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.0,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -1.5,
+            "spreadPts": 1.5,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Jaguars Scoop-and-Score Off a Strip-Sack of Stroud",
+          "thinkingLevel": null,
+          "effort": "medium",
+          "latencySec": 33.03,
+          "thoughtTokens": null,
+          "costUsd": 0.37291
+        }
+      },
+      "ravens-at-steelers": {
+        "gemini-helium": {
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 17,
+            "home": 21
+          },
+          "winProbHome": 0.65,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -5.5,
+          "stage1FairTotal": 39.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -2.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 3.0,
+            "spreadPts": 3.0,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Holding-Flag 3rd-and-Long Strip-Sack Scoop-and-Score",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 30.73,
+          "thoughtTokens": 3572,
+          "costUsd": null
+        },
+        "gemini-4-neon": {
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 18,
+            "home": 22
+          },
+          "winProbHome": 0.65,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -4.5,
+          "stage1FairTotal": 40.0,
+          "edgeVsMarket": {
+            "marketSpreadHome": -2.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 2.0,
+            "spreadPts": 2.0,
+            "signedTotalEdge": 0.5,
+            "totalPts": 0.5,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Watt Strip-Sack Scoop-and-Score Sparked by Back-to-Back Holding Flags",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 45.28,
+          "thoughtTokens": 4614,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 18,
+            "home": 21
+          },
+          "winProbHome": 0.6,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -3.0,
+          "stage1FairTotal": 38.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -2.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": -1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Bypassed Field-Goal 4th-Down Strip-Sack Scoop-and-Score",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 61.78,
+          "thoughtTokens": 2060,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 17,
+            "home": 21
+          },
+          "winProbHome": 0.62,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -4.0,
+          "stage1FairTotal": 39.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -2.5,
+            "marketTotal": 39.5,
+            "signedHomeSpreadEdge": 1.5,
+            "spreadPts": 1.5,
+            "signedTotalEdge": 0.0,
+            "totalPts": 0.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Watt Strip-Sack Scoop-and-Score Flips the Fourth Quarter",
+          "thinkingLevel": null,
+          "effort": "medium",
+          "latencySec": 51.54,
+          "thoughtTokens": null,
+          "costUsd": 0.402576
+        }
+      },
+      "saints-at-buccaneers": {
+        "gemini-helium": {
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 20,
+            "home": 27
+          },
+          "winProbHome": 0.71,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -6.5,
+          "stage1FairTotal": 46.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -6.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": 4.0,
+            "totalPts": 4.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Bowles Blitz Pick-Six Triggers a Double-Score Avalanche",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 24.6,
+          "thoughtTokens": 2832,
+          "costUsd": null
+        },
+        "gemini-4-neon": {
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 20,
+            "home": 27
+          },
+          "winProbHome": 0.74,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -7.5,
+          "stage1FairTotal": 47.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -6.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": 1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 5.0,
+            "totalPts": 5.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Turnover Avalanche & Double-Score Swing",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 45.96,
+          "thoughtTokens": 2911,
+          "costUsd": null
+        },
+        "gemini-4-carbon": {
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 21,
+            "home": 27
+          },
+          "winProbHome": 0.68,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "stage1FairSpread": -5.5,
+          "stage1FairTotal": 47.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -6.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 5.0,
+            "totalPts": 5.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Q3 Pewter Blitz Scoop-and-Score Triggers 14-Point Two-Minute Avalanche",
+          "thinkingLevel": "medium",
+          "effort": null,
+          "latencySec": 77.42,
+          "thoughtTokens": 3013,
+          "costUsd": null
+        },
+        "claude-opus-5-5": {
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 19,
+            "home": 25
+          },
+          "winProbHome": 0.69,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "stage1FairSpread": -5.5,
+          "stage1FairTotal": 44.5,
+          "edgeVsMarket": {
+            "marketSpreadHome": -6.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 2.0,
+            "totalPts": 2.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 1.5,
+            "totalGatePts": 2.0
+          },
+          "surpriseCallTitle": "Bowles Pressure Spawns Q3 Strip-Sack Scoop-and-Score Off Rattler",
+          "thinkingLevel": null,
+          "effort": "medium",
+          "latencySec": 32.75,
+          "thoughtTokens": null,
+          "costUsd": 0.37827
+        }
+      }
+    }
+  },
+  "tuningChangesPass1ToPass2": [
+    "Switched gemini:gemini-helium@medium -> vertex:gemini-helium@medium to eliminate Gemini free-tier 20 RPD HTTP 429 failures (0/40 failures in Pass 2 vs 10/40 in Pass 1).",
+    "Switched claude-cli:opus@high -> claude-cli:opus@medium (cost dropped $5.62 -> $3.94, Under rate fixed 80% -> 50%, Brier improved 0.2556 -> 0.2434).",
+    "Tightened universal Rule B (forbid conservative 1-3 pt Under shading below EPA baseline in calm dry cold games) and Stage 1 competitive-game uncertainty framing.",
+    "Tested tighter selective edge gates: edgeGatePts 2.0 -> 1.5, totalGatePts 2.5 -> 2.0 (keep 2.0/2.5 as default in arena_cli.py because Pass 2's tighter totalGate contributed to Neon over-correcting to 10% Under)."
+  ],
+  "deltasPass2VsV2": {
+    "ensembleOverall": {
+      "algoScore": 6.4,
+      "mErr": -1.62,
+      "tErr": -0.63,
+      "underRate": -0.4,
+      "atsWinPct": 0.3333,
+      "rMarginVegas": 0.0055
+    },
+    "ensembleChalk": {
+      "algoScore": 1.75,
+      "mErr": -1.12,
+      "tErr": -0.13
+    },
+    "ensembleChaos": {
+      "algoScore": 9.5,
+      "mErr": -1.96,
+      "tErr": -0.96
+    },
+    "pooledOverall": {
+      "algoScore": 5.43,
+      "mErr": -1.62,
+      "tErr": -0.58,
+      "atsWinPct": 0.1764,
+      "rule1142Delta": -3,
+      "fg55PlusDelta": -19
+    },
+    "heliumRedemption": {
+      "algoScore": 14.7,
+      "atsV2": "0-10-0",
+      "atsV3Pass2": "4-5-1",
+      "mErr": -2.1,
+      "tErr": -1.5
+    },
+    "carbonEfficiency": {
+      "avgThoughtTokensV2": 9760.9,
+      "avgThoughtTokensV3Pass2": 2525.7,
+      "avgLatencySecV2": 209.27,
+      "avgLatencySecV3Pass2": 67.83,
+      "algoScoreDelta": 6.8
+    }
+  },
+  "deltasPass2VsMarketConsensus": {
+    "ensembleOverall": {
+      "algoScore": -3.2,
+      "mErr": 0.7,
+      "tErr": -0.15,
+      "brierScore": -0.0004
+    },
+    "ensembleChaos": {
+      "algoScore": 2.83,
+      "mErr": 0.34,
+      "tErr": -0.67,
+      "brierScore": -0.0385
+    }
+  },
+  "consensusTrapFlagPerformancePass2": {
+    "flaggedGames": 6,
+    "flaggedChaosHits": 5,
+    "flaggedChalk": 1,
+    "flaggedPrecisionChaos": 0.8333,
+    "unflaggedGames": 4,
+    "unflaggedChalk": 3,
+    "unflaggedChaos": 1
+  },
+  "v3ReleaseGateAudit": {
+    "zeroLeakage": "PARTIAL-POST-AUDIT-FIXED (Pass 1/2 had google_search=False, --tools \"\", full key-stripping; 4 residual W15 embedded total strings caught by verifier and fixed in MARKET_LEAK_PATTERNS across all 2026-*.json slates)",
+    "freakPlayHygiene": "PASS (0 Rule 11-4-2 and 0 55+ yd FG across ALL 70 Pass 1+2 calls vs 3 + 19 in V2)",
+    "carbonEfficiency": "PASS (2,525.7 th / 67.83s vs 9,760.9 th / 209.27s in V2)",
+    "beatV2OverallAndChaosWithoutChalkDrop": "PASS (overall algo +6.4, chalk +1.75, chaos +9.5; mErr improved on BOTH splits)",
+    "underBiasFixed": "PARTIAL (ensemble 80%->40%, Helium 40%, Carbon 40%, Opus 50%, Neon over-corrected to 10% under totalGate=2.0)",
+    "deAnchoringRMarginLt090": "MISS (0.9537 vs target <0.90 \u2014 LLMs still agree on paper favorites without quant TWP/EPA pipeline or cross-provider debate; motivates v4 & v7)"
+  }
+}

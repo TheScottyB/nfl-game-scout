@@ -7,9 +7,11 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -43,9 +45,100 @@ PLACEHOLDER_PATTERNS = (
 )
 
 MAX_VALIDATION_RETRIES = 2
+ENGINE_V3_VERSION = "3.0.0"
+VALID_ENGINE_VERSIONS = ("v2", "v3")
 VALID_GAME_TIERS = {"national", "regional"}
 VALID_CONFIDENCE_TIERS = {"LOCK", "LEAN", "TOSS-UP"}
 VALID_THINKING_LEVELS = ("minimal", "low", "medium", "high", "xhigh")
+VALID_CLAUDE_EFFORTS = ("low", "medium", "high", "xhigh", "max")
+VALID_TURNOVER_RISKS = ("LOW", "MED", "HIGH")
+VALID_VOLATILITY_TIERS = ("LOW", "MOD", "HIGH", "CHAOS")
+VOLATILITY_RANK = {"LOW": 0, "MOD": 1, "HIGH": 2, "CHAOS": 3}
+DEFAULT_EDGE_GATE_PTS = 2.0
+DEFAULT_TOTAL_GATE_PTS = 2.5
+
+SENTIMENT_BLIND_KEYS = (
+    "awayScore",
+    "homeScore",
+    "awayTrajectory",
+    "homeTrajectory",
+    "awayVibe",
+    "homeVibe",
+    "awayBeat",
+    "homeBeat",
+)
+
+# Regex patterns to scrub embedded betting-line tokens inside prose strings for Stage 1.
+# Carefully guarded against false positives such as "Las Vegas" or referee yardage/penalty ranges.
+MARKET_LEAK_PATTERNS = (
+    re.compile(
+        r"\b\d+(?:\.\d+)?-point\s+(?:(?:home|road|heavy|slight|big|small)\s+)?(?:favorites?|underdogs?|spread|fav|dog)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b\d+(?:\.\d+)?-point\s+(?:offense\s+)?(?:shootout|number)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\bslate-high\s+\d+(?:\.\d+)?(?:\s+shootout)?\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b[3-6]\d(?:\.\d+)?[-\s]+total\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\btotal\s+(?:sits|opened|moved|closed|is)\s+(?:at\s+)?\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\btotal\s+[3-6]\d(?:\.\d+)?\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\bmargin\s+past\s+\d+(?:\.\d+)?\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\b(?:home|road|heavy|slight|big|small)\s+(?:favorites?|underdogs?)\b", re.IGNORECASE),
+    re.compile(r"\b(?:favor(?:ed|ite|ites)|underdogs?)\s+(?:by|at)\s+[+-]?\d+(?:\.\d+)?\b", re.IGNORECASE),
+    re.compile(r"\b(?:underdogs?)\b", re.IGNORECASE),
+    re.compile(r"\b(?:laying|getting)\s+\d+(?:\.\d+)?\s+(?:pts?|points?)\b", re.IGNORECASE),
+    re.compile(r"\bfrom\s+[+-]?\d+(?:\.\d+)?\s+to\s+[+-]?\d+(?:\.\d+)?\b", re.IGNORECASE),
+    re.compile(r"\b(?:opening|closing|consensus|betting)\s+line\b", re.IGNORECASE),
+    re.compile(r"\bline\s+move(?:ment)?\b", re.IGNORECASE),
+    re.compile(r"\bsteam(?:ed|ing)?\s+\d+(?:\.\d+)?\s*(?:pts?|points?)?", re.IGNORECASE),
+    re.compile(
+        r"\b(?:sharp\s+money|public\s+(?:spread\s+)?tickets?|moneyline|over/under|o/u|against\s+the\s+spread|"
+        r"ats|large-spread|sportsbooks?|oddsmakers?|implied\s+total|betting\s+market|point\s+spread)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\bmarket\s+(?:perception|expectations?|split|line|total|spread)\b", re.IGNORECASE),
+    re.compile(r"\bvegas\s+(?:line|lines|odds|spread|total|market|favors?|expects?|sets?|opened|closed|consensus|books?|money)\b", re.IGNORECASE),
+    re.compile(r"\b(?:beat|beats|beating|per|according\s+to|versus|vs\.?)\s+vegas\b", re.IGNORECASE),
+    re.compile(r"(?<![\w/])[+-][1-9]\d{2}(?:\b|$)"),
+    re.compile(
+        r"(?<![\d.\w])[+-]\d{1,2}\.5\b(?!\s*(?:yds?|yards?|mph|ft|%|deg|°|sec|min|accepted|penalt|ppg|epa))",
+        re.IGNORECASE,
+    ),
+)
+
+V3_ANTI_BIAS_RULES_COMMON = (
+    "ANTI-BIAS CALIBRATION RULES (Engine v3.0.0):\n"
+    "A. Turnover-Worthy-Play Risk: Explicitly evaluate ball security, INT-prone QBs, backup OL pressure leaks, "
+    "and defensive takeaway rates in turnoverRisk.away and turnoverRisk.home (LOW/MED/HIGH). "
+    "Vulnerable teams committing >=3 turnovers lose outright even with superior EPA.\n"
+    "B. Wind-vs-Temperature Total Separation: Cold dry air (25-45 F) with calm/light wind (<12 mph) trims only ~1-2 yds "
+    "of ball flight and does NOT suppress scoring materially (do NOT reflexively lean Under on thermometer alone, "
+    "and do NOT shade fairTotal 1-3 pts below your offensive+defensive EPA baseline just to be conservative). "
+    "Apply meaningful Under adjustments ONLY for sustained wind >=12-15 mph, gusts >=20 mph, active precip/snow, or degraded turf.\n"
+    "C. Non-Kicker Freak-Play Diversity: Do NOT recycle Rule 11-4-2, Rule 10-2-4, or generic fair-catch free-kick scripts. "
+    "Avoid defaulting to 55+ yd FG / record-kick scripts (only allow a long-FG surprise call with verified altitude >=4,500 ft "
+    "or extraordinary kicker/clock asymmetry). Prefer high-leverage chaos mechanics grounded in 3+ verified ingredients: "
+    "(1) backup QB exit/benching, (2) strip-sack cascade targeting injured OT, (3) defensive TD / pick-six / scoop-and-score, "
+    "(4) Q3 turnover avalanche / double-score swing, (5) 4th-down or 2-point walk-off aggression, "
+    "(6) blocked punt/FG return or muffed special-teams turnover.\n"
+)
+
 REQUIRED_PRED_TEXT_KEYS = (
     "spreadLean",
     "totalLean",
@@ -94,6 +187,273 @@ REQUIRED_GAME_KEYS = {
     "orgChart",
     "predictions",
 }
+
+
+def _is_number(val: Any) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+
+
+def _scrub_market_leakage(obj: Any) -> Any:
+    """Recursively redact embedded betting-line phrases from strings while preserving football stats."""
+    if isinstance(obj, str):
+        cleaned = obj
+        for pat in MARKET_LEAK_PATTERNS:
+            cleaned = pat.sub("[market-redacted]", cleaned)
+        return cleaned
+    if isinstance(obj, dict):
+        return {k: _scrub_market_leakage(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_scrub_market_leakage(item) for item in obj]
+    return obj
+
+
+def _team_match_tokens(team: dict[str, Any]) -> list[str]:
+    tokens: list[str] = []
+    abbr = str(team.get("abbr") or "").strip()
+    name = str(team.get("name") or "").strip()
+    if abbr:
+        tokens.append(abbr)
+    if name:
+        tokens.append(name)
+        parts = name.split()
+        if parts:
+            tokens.append(parts[-1])
+    # Longest first so full names match before mascots/abbrs.
+    dedup: list[str] = []
+    seen: set[str] = set()
+    for tok in sorted(tokens, key=len, reverse=True):
+        low = tok.lower()
+        if low not in seen:
+            seen.add(low)
+            dedup.append(tok)
+    return dedup
+
+
+def parse_market_lines(game: dict[str, Any]) -> dict[str, Any]:
+    """Parse canonical home-relative Vega market lines from a game's odds object.
+
+    Sign convention:
+      marketSpreadHome < 0 => HOME favored (e.g. BUF -3 -> -3.0)
+      marketSpreadHome > 0 => AWAY favored (e.g. SEA -11.5 at PHI -> +11.5)
+      marketMarginHome     => expected (home - away) = -marketSpreadHome
+    """
+    odds = game.get("odds")
+    if not isinstance(odds, dict):
+        return {
+            "marketFavAbbr": None,
+            "marketFavSpreadAbs": None,
+            "marketSpreadHome": None,
+            "marketMarginHome": None,
+            "marketTotal": None,
+        }
+
+    away = game.get("away") or {}
+    home = game.get("home") or {}
+    away_abbr = str(away.get("abbr") or "").strip().upper()
+    home_abbr = str(home.get("abbr") or "").strip().upper()
+
+    market_fav_abbr: str | None = None
+    market_fav_abs: float | None = None
+    market_spread_home: float | None = None
+    market_margin_home: float | None = None
+
+    raw_spread = str(odds.get("spread") or "").strip()
+    # Ignore trailing parenthetical notes like "(some books -3)" for the primary line.
+    primary_spread = raw_spread.split("(", 1)[0].strip()
+    if primary_spread:
+        if re.search(r"\b(?:pk|pick(?:'em)?|even)\b", primary_spread, re.IGNORECASE):
+            market_fav_abbr = "PK"
+            market_fav_abs = 0.0
+            market_spread_home = 0.0
+            market_margin_home = 0.0
+        else:
+            candidates = [(tok, "away") for tok in _team_match_tokens(away)] + [
+                (tok, "home") for tok in _team_match_tokens(home)
+            ]
+            candidates.sort(key=lambda pair: len(pair[0]), reverse=True)
+            for tok, side in candidates:
+                m = re.search(
+                    rf"(?<!\w){re.escape(tok)}\s*([+-]?\d+(?:\.\d+)?)\b",
+                    primary_spread,
+                    re.IGNORECASE,
+                )
+                if m:
+                    num = float(m.group(1))
+                    if num == 0.0:
+                        market_fav_abbr = "PK"
+                        market_fav_abs = 0.0
+                        market_spread_home = 0.0
+                        market_margin_home = 0.0
+                    elif num < 0:
+                        # Named team is favored by abs(num)
+                        market_fav_abs = round(abs(num), 2)
+                        if side == "home":
+                            market_fav_abbr = home_abbr or None
+                            market_spread_home = round(-market_fav_abs, 2)
+                        else:
+                            market_fav_abbr = away_abbr or None
+                            market_spread_home = round(market_fav_abs, 2)
+                        market_margin_home = round(-market_spread_home, 2)
+                    else:
+                        # Named team is underdog by num => opponent favored by num
+                        market_fav_abs = round(abs(num), 2)
+                        if side == "home":
+                            market_fav_abbr = away_abbr or None
+                            market_spread_home = round(market_fav_abs, 2)
+                        else:
+                            market_fav_abbr = home_abbr or None
+                            market_spread_home = round(-market_fav_abs, 2)
+                        market_margin_home = round(-market_spread_home, 2)
+                    break
+
+    market_total: float | None = None
+    raw_total = str(odds.get("total") or "").strip()
+    if raw_total:
+        m_tot = re.search(r"(\d{2}(?:\.\d+)?)", raw_total)
+        if m_tot:
+            market_total = round(float(m_tot.group(1)), 2)
+
+    return {
+        "marketFavAbbr": market_fav_abbr,
+        "marketFavSpreadAbs": market_fav_abs,
+        "marketSpreadHome": market_spread_home,
+        "marketMarginHome": market_margin_home,
+        "marketTotal": market_total,
+    }
+
+
+def compute_edge_vs_market(
+    game: dict[str, Any],
+    fair_spread: float,
+    fair_total: float,
+    edge_gate_pts: float = DEFAULT_EDGE_GATE_PTS,
+    total_gate_pts: float = DEFAULT_TOTAL_GATE_PTS,
+) -> dict[str, Any]:
+    """Compute deterministic Stage 1 edge vs. parsed market lines (home-relative Vega sign)."""
+    lines = parse_market_lines(game)
+    m_spread = lines["marketSpreadHome"]
+    m_total = lines["marketTotal"]
+
+    signed_home_spread_edge: float | None = None
+    spread_pts: float | None = None
+    spread_gate_open = False
+    if m_spread is not None:
+        # fairMarginHome - marketMarginHome = (-fair_spread) - (-m_spread) = m_spread - fair_spread
+        signed_home_spread_edge = round(m_spread - float(fair_spread), 2)
+        spread_pts = round(abs(signed_home_spread_edge), 2)
+        spread_gate_open = spread_pts >= float(edge_gate_pts)
+
+    signed_total_edge: float | None = None
+    total_pts: float | None = None
+    total_gate_open = False
+    if m_total is not None:
+        signed_total_edge = round(float(fair_total) - m_total, 2)
+        total_pts = round(abs(signed_total_edge), 2)
+        total_gate_open = total_pts >= float(total_gate_pts)
+
+    return {
+        "marketSpreadHome": m_spread,
+        "marketTotal": m_total,
+        "signedHomeSpreadEdge": signed_home_spread_edge,
+        "spreadPts": spread_pts,
+        "signedTotalEdge": signed_total_edge,
+        "totalPts": total_pts,
+        "spreadGateOpen": spread_gate_open,
+        "totalGateOpen": total_gate_open,
+        "edgeGatePts": round(float(edge_gate_pts), 2),
+        "totalGatePts": round(float(total_gate_pts), 2),
+    }
+
+
+def _validate_turnover_risk(val: Any, context: str) -> list[str]:
+    errs: list[str] = []
+    if not isinstance(val, dict) or set(val.keys()) != {"away", "home"}:
+        return [f"{context}: must be an object with exact keys 'away' and 'home'"]
+    for side in ("away", "home"):
+        if val.get(side) not in VALID_TURNOVER_RISKS:
+            errs.append(f"{context}.{side}: must be one of {VALID_TURNOVER_RISKS}, got {val.get(side)!r}")
+    return errs
+
+
+def _validate_stage1_prior_errors(prior: Any, context: str, min_factors: int = 2) -> list[str]:
+    errs: list[str] = []
+    if not isinstance(prior, dict):
+        return [f"{context}: must be an object"]
+    fs = prior.get("fairSpread")
+    if not _is_number(fs) or not (-35.0 <= float(fs) <= 35.0):
+        errs.append(f"{context}.fairSpread: must be numeric in [-35, 35], got {fs!r}")
+    ft = prior.get("fairTotal")
+    if not _is_number(ft) or not (20.0 <= float(ft) <= 80.0):
+        errs.append(f"{context}.fairTotal: must be numeric in [20, 80], got {ft!r}")
+    wp = prior.get("winProbHome")
+    if not _is_number(wp) or not (0.0 <= float(wp) <= 1.0):
+        errs.append(f"{context}.winProbHome: must be numeric in [0, 1], got {wp!r}")
+    errs.extend(_validate_turnover_risk(prior.get("turnoverRisk"), f"{context}.turnoverRisk"))
+    vt = prior.get("volatilityTier")
+    if vt not in VALID_VOLATILITY_TIERS:
+        errs.append(f"{context}.volatilityTier: must be one of {VALID_VOLATILITY_TIERS}, got {vt!r}")
+    factors = prior.get("rawEdgeFactors")
+    if (
+        not isinstance(factors, list)
+        or len(factors) < min_factors
+        or not all(isinstance(f, str) and f.strip() for f in factors)
+    ):
+        errs.append(f"{context}.rawEdgeFactors: must be a list of >= {min_factors} non-empty strings")
+    if "stage1Rationale" in prior and prior["stage1Rationale"] is not None:
+        if not isinstance(prior["stage1Rationale"], str):
+            errs.append(f"{context}.stage1Rationale: must be a string")
+    return errs
+
+
+def _validate_stage1_prior(prior: Any, exact_model: str) -> dict[str, Any]:
+    if not isinstance(prior, dict):
+        raise ValueError(f"{exact_model} Stage 1 returned non-object payload: {type(prior).__name__}")
+    placeholder_hits = _find_placeholder_echoes(prior)
+    if placeholder_hits:
+        raise ValueError(f"{exact_model} Stage 1 echoed prompt placeholder(s): {'; '.join(placeholder_hits[:4])}")
+    errs = _validate_stage1_prior_errors(prior, "stage1Prior", min_factors=2)
+    wp = prior.get("winProbHome")
+    if _is_number(wp) and not (0.01 <= float(wp) <= 0.99):
+        errs.append(f"stage1Prior.winProbHome: Stage 1 generator requires [0.01, 0.99], got {wp!r}")
+    if errs:
+        raise ValueError(f"{exact_model} Stage 1 invalid prior: {'; '.join(errs)}")
+    clean: dict[str, Any] = {
+        "fairSpread": round(float(prior["fairSpread"]), 2),
+        "fairTotal": round(float(prior["fairTotal"]), 2),
+        "winProbHome": round(float(prior["winProbHome"]), 4),
+        "turnoverRisk": {
+            "away": str(prior["turnoverRisk"]["away"]).upper(),
+            "home": str(prior["turnoverRisk"]["home"]).upper(),
+        },
+        "volatilityTier": str(prior["volatilityTier"]).upper(),
+        "rawEdgeFactors": [str(f).strip() for f in prior["rawEdgeFactors"]],
+    }
+    if isinstance(prior.get("stage1Rationale"), str) and prior["stage1Rationale"].strip():
+        clean["stage1Rationale"] = prior["stage1Rationale"].strip()
+    return clean
+
+
+def _merge_usage_dicts(u1: dict[str, Any], u2: dict[str, Any]) -> dict[str, Any]:
+    merged: dict[str, Any] = {}
+    for key in set(u1.keys()) | set(u2.keys()):
+        v1 = u1.get(key)
+        v2 = u2.get(key)
+        if key == "searchQueries":
+            sq = list(v1 or []) + list(v2 or [])
+            if sq:
+                merged[key] = sq[:20]
+        elif key == "costUsd":
+            c = (float(v1) if _is_number(v1) else 0.0) + (float(v2) if _is_number(v2) else 0.0)
+            merged[key] = round(c, 6)
+        elif isinstance(v1, int) and not isinstance(v1, bool) and isinstance(v2, int) and not isinstance(v2, bool):
+            merged[key] = v1 + v2
+        elif _is_number(v1) and _is_number(v2):
+            merged[key] = round(float(v1) + float(v2), 4)
+        elif v2 is not None:
+            merged[key] = v2
+        elif v1 is not None:
+            merged[key] = v1
+    return merged
 
 
 def _is_nonneg_int(val: Any) -> bool:
@@ -282,6 +642,31 @@ def validate_slate_dict(
                 top_sc = consensus.get("topSurpriseCall")
                 if top_sc is not None and not isinstance(top_sc, (str, dict)):
                     errors.append(f"{gid}.consensus.topSurpriseCall: must be a string, object, or null")
+                if "engineVersion" in consensus and consensus["engineVersion"] is not None:
+                    ev = consensus["engineVersion"]
+                    if not isinstance(ev, str) or not ev.strip():
+                        errors.append(f"{gid}.consensus.engineVersion: must be non-empty string")
+                if "consensusTrapFlag" in consensus and not isinstance(consensus["consensusTrapFlag"], bool):
+                    errors.append(f"{gid}.consensus.consensusTrapFlag: must be a boolean")
+                for ck in ("fairSpreadAvg", "fairTotalAvg"):
+                    if ck in consensus and consensus[ck] is not None and not _is_number(consensus[ck]):
+                        errors.append(f"{gid}.consensus.{ck}: must be numeric or null")
+                if "winProbHomeAvg" in consensus and consensus["winProbHomeAvg"] is not None:
+                    wpa = consensus["winProbHomeAvg"]
+                    if not _is_number(wpa) or not (0.0 <= float(wpa) <= 1.0):
+                        errors.append(f"{gid}.consensus.winProbHomeAvg: must be numeric in [0, 1]")
+                if "disagreementIndex" in consensus and consensus["disagreementIndex"] is not None:
+                    di = consensus["disagreementIndex"]
+                    if not _is_number(di) or not (0.0 <= float(di) <= 1.0):
+                        errors.append(f"{gid}.consensus.disagreementIndex: must be numeric in [0, 1]")
+                if "volatilityTier" in consensus and consensus["volatilityTier"] is not None:
+                    if consensus["volatilityTier"] not in VALID_VOLATILITY_TIERS:
+                        errors.append(
+                            f"{gid}.consensus.volatilityTier: must be one of {VALID_VOLATILITY_TIERS}, got {consensus['volatilityTier']!r}"
+                        )
+                if "edgeVsMarket" in consensus and consensus["edgeVsMarket"] is not None:
+                    if not isinstance(consensus["edgeVsMarket"], dict):
+                        errors.append(f"{gid}.consensus.edgeVsMarket: must be an object or null")
 
         preds = game.get("predictions", [])
         if not preds and not allow_empty_predictions:
@@ -333,6 +718,71 @@ def validate_slate_dict(
                         if not isinstance(er, str) or not er.strip():
                             errors.append(
                                 f"{gid}.predictions[{model_id}].modelMeta.exclusionReason: must be non-empty string"
+                            )
+                    if "thinkingLevel" in meta and meta["thinkingLevel"] is not None:
+                        if meta["thinkingLevel"] not in VALID_THINKING_LEVELS:
+                            errors.append(
+                                f"{gid}.predictions[{model_id}].modelMeta.thinkingLevel: must be one of {VALID_THINKING_LEVELS}, got {meta['thinkingLevel']!r}"
+                            )
+                    if "effort" in meta and meta["effort"] is not None:
+                        if meta["effort"] not in VALID_CLAUDE_EFFORTS:
+                            errors.append(
+                                f"{gid}.predictions[{model_id}].modelMeta.effort: must be one of {VALID_CLAUDE_EFFORTS}, got {meta['effort']!r}"
+                            )
+                    for msk in ("engineVersion", "requestedSpec"):
+                        if msk in meta and meta[msk] is not None:
+                            mv = meta[msk]
+                            if not isinstance(mv, str) or not mv.strip():
+                                errors.append(
+                                    f"{gid}.predictions[{model_id}].modelMeta.{msk}: must be non-empty string"
+                                )
+
+            # Optional Engine v3 fields on prediction
+            if "engineVersion" in pred and pred["engineVersion"] is not None:
+                pev = pred["engineVersion"]
+                if not isinstance(pev, str) or not pev.strip():
+                    errors.append(f"{gid}.predictions[{model_id}].engineVersion: must be non-empty string")
+            if "winProbHome" in pred and pred["winProbHome"] is not None:
+                pwp = pred["winProbHome"]
+                if not _is_number(pwp) or not (0.0 <= float(pwp) <= 1.0):
+                    errors.append(
+                        f"{gid}.predictions[{model_id}].winProbHome: must be numeric in [0, 1], got {pwp!r}"
+                    )
+            if "volatilityTier" in pred and pred["volatilityTier"] is not None:
+                if pred["volatilityTier"] not in VALID_VOLATILITY_TIERS:
+                    errors.append(
+                        f"{gid}.predictions[{model_id}].volatilityTier: must be one of {VALID_VOLATILITY_TIERS}, got {pred['volatilityTier']!r}"
+                    )
+            if "turnoverRisk" in pred and pred["turnoverRisk"] is not None:
+                errors.extend(
+                    _validate_turnover_risk(
+                        pred["turnoverRisk"], f"{gid}.predictions[{model_id}].turnoverRisk"
+                    )
+                )
+            if "stage1Prior" in pred and pred["stage1Prior"] is not None:
+                errors.extend(
+                    _validate_stage1_prior_errors(
+                        pred["stage1Prior"],
+                        f"{gid}.predictions[{model_id}].stage1Prior",
+                        min_factors=1,
+                    )
+                )
+            if "edgeVsMarket" in pred and pred["edgeVsMarket"] is not None:
+                evm = pred["edgeVsMarket"]
+                if not isinstance(evm, dict):
+                    errors.append(f"{gid}.predictions[{model_id}].edgeVsMarket: must be an object")
+                else:
+                    for nk in ("spreadPts", "totalPts"):
+                        if nk in evm and evm[nk] is not None:
+                            nv = evm[nk]
+                            if not _is_number(nv) or float(nv) < 0:
+                                errors.append(
+                                    f"{gid}.predictions[{model_id}].edgeVsMarket.{nk}: must be non-negative numeric"
+                                )
+                    for bk in ("spreadGateOpen", "totalGateOpen"):
+                        if bk in evm and not isinstance(evm[bk], bool):
+                            errors.append(
+                                f"{gid}.predictions[{model_id}].edgeVsMarket.{bk}: must be a boolean"
                             )
 
             receipt = pred.get("receiptUrl")
@@ -640,6 +1090,110 @@ def compute_game_consensus(game: dict[str, Any]) -> dict[str, Any] | None:
             top_surprise = str(sc["title"]).strip()
             break
 
+    v3_preds = [
+        p
+        for p in eligible
+        if str(p.get("engineVersion") or "").startswith("3.") or isinstance(p.get("stage1Prior"), dict)
+    ]
+
+    if not v3_preds:
+        return {
+            "winnerAbbr": top_winner,
+            "agreement": f"{top_votes}/{total}",
+            "isSplit": is_split,
+            "avgScore": {"away": avg_away, "home": avg_home},
+            "confidenceTier": confidence_tier,
+            "topSurpriseCall": top_surprise,
+        }
+
+    # Engine v3.0.0 consensus extensions
+    fair_spreads = [
+        float(p["stage1Prior"]["fairSpread"])
+        for p in v3_preds
+        if isinstance(p.get("stage1Prior"), dict) and _is_number(p["stage1Prior"].get("fairSpread"))
+    ]
+    fair_totals = [
+        float(p["stage1Prior"]["fairTotal"])
+        for p in v3_preds
+        if isinstance(p.get("stage1Prior"), dict) and _is_number(p["stage1Prior"].get("fairTotal"))
+    ]
+    win_probs: list[float] = []
+    for p in v3_preds:
+        if _is_number(p.get("winProbHome")):
+            win_probs.append(float(p["winProbHome"]))
+        elif isinstance(p.get("stage1Prior"), dict) and _is_number(p["stage1Prior"].get("winProbHome")):
+            win_probs.append(float(p["stage1Prior"]["winProbHome"]))
+
+    fair_spread_avg = round(sum(fair_spreads) / len(fair_spreads), 2) if fair_spreads else None
+    fair_total_avg = round(sum(fair_totals) / len(fair_totals), 2) if fair_totals else None
+    win_prob_home_avg = round(sum(win_probs) / len(win_probs), 4) if win_probs else None
+
+    lines = parse_market_lines(game)
+    edge_vs_market: dict[str, Any] | None = None
+    if lines["marketSpreadHome"] is not None or lines["marketTotal"] is not None:
+        s_home_edge: float | None = None
+        s_pts: float | None = None
+        if lines["marketSpreadHome"] is not None and fair_spread_avg is not None:
+            s_home_edge = round(lines["marketSpreadHome"] - fair_spread_avg, 2)
+            s_pts = round(abs(s_home_edge), 2)
+        t_edge: float | None = None
+        t_pts: float | None = None
+        if lines["marketTotal"] is not None and fair_total_avg is not None:
+            t_edge = round(fair_total_avg - lines["marketTotal"], 2)
+            t_pts = round(abs(t_edge), 2)
+        edge_vs_market = {
+            "marketSpreadHome": lines["marketSpreadHome"],
+            "marketTotal": lines["marketTotal"],
+            "signedHomeSpreadEdge": s_home_edge,
+            "spreadPts": s_pts,
+            "signedTotalEdge": t_edge,
+            "totalPts": t_pts,
+        }
+
+    vol_counts: dict[str, int] = {}
+    for p in v3_preds:
+        vt = p.get("volatilityTier") or (
+            p.get("stage1Prior", {}).get("volatilityTier") if isinstance(p.get("stage1Prior"), dict) else None
+        )
+        if vt in VALID_VOLATILITY_TIERS:
+            vol_counts[vt] = vol_counts.get(vt, 0) + 1
+    if vol_counts:
+        vol_tier = max(vol_counts.keys(), key=lambda t: (vol_counts[t], VOLATILITY_RANK[t]))
+    else:
+        vol_tier = "MOD"
+
+    su_split = 1.0 - (top_votes / total)
+    margins = [float(p["projectedScore"]["home"]) - float(p["projectedScore"]["away"]) for p in eligible]
+    margin_std = statistics.pstdev(margins) if total >= 2 else 0.0
+    disagreement_index = round(min(1.0, 0.5 * su_split + 0.5 * min(1.0, margin_std / 10.0)), 3)
+
+    # consensusTrapFlag: <=6.5-pt fav + >=75% models backing fav SU + elevated TO risk or HIGH/CHAOS volatility
+    trap_flag = False
+    fav_abbr = lines["marketFavAbbr"]
+    fav_abs = lines["marketFavSpreadAbs"]
+    if fav_abbr in {away_abbr, home_abbr} and fav_abs is not None and 0.0 < fav_abs <= 6.5:
+        fav_votes = vote_counts.get(fav_abbr, 0)
+        if (fav_votes / total) >= 0.75:
+            fav_side = "home" if fav_abbr == home_abbr else "away"
+            fav_to_risks: list[str] = []
+            for p in v3_preds:
+                tr = p.get("turnoverRisk") or (
+                    p.get("stage1Prior", {}).get("turnoverRisk")
+                    if isinstance(p.get("stage1Prior"), dict)
+                    else None
+                )
+                if isinstance(tr, dict) and tr.get(fav_side) in VALID_TURNOVER_RISKS:
+                    fav_to_risks.append(tr[fav_side])
+            any_high = any(r == "HIGH" for r in fav_to_risks)
+            half_elevated = bool(fav_to_risks) and (
+                sum(1 for r in fav_to_risks if r in {"MED", "HIGH"}) >= len(fav_to_risks) / 2
+            )
+            if any_high or half_elevated or vol_tier in {"HIGH", "CHAOS"}:
+                trap_flag = True
+
+    if trap_flag and confidence_tier == "LOCK":
+        confidence_tier = "LEAN"
+
     return {
         "winnerAbbr": top_winner,
         "agreement": f"{top_votes}/{total}",
@@ -647,6 +1201,14 @@ def compute_game_consensus(game: dict[str, Any]) -> dict[str, Any] | None:
         "avgScore": {"away": avg_away, "home": avg_home},
         "confidenceTier": confidence_tier,
         "topSurpriseCall": top_surprise,
+        "engineVersion": ENGINE_V3_VERSION,
+        "fairSpreadAvg": fair_spread_avg,
+        "fairTotalAvg": fair_total_avg,
+        "winProbHomeAvg": win_prob_home_avg,
+        "edgeVsMarket": edge_vs_market,
+        "volatilityTier": vol_tier,
+        "disagreementIndex": disagreement_index,
+        "consensusTrapFlag": trap_flag,
     }
 
 
@@ -711,6 +1273,9 @@ def ingest_predictions(slate_id: str, input_file: Path, game_id: str | None, dat
         }
         if item.get("modelMeta") is not None:
             entry["modelMeta"] = item["modelMeta"]
+        for v3_k in ("engineVersion", "stage1Prior", "edgeVsMarket", "turnoverRisk", "volatilityTier", "winProbHome"):
+            if item.get(v3_k) is not None:
+                entry[v3_k] = item[v3_k]
         preds = game["predictions"]
         replaced = False
         for idx, existing in enumerate(preds):
@@ -844,18 +1409,48 @@ def _format_model_label(provider: str, exact_model_id: str) -> str:
     return label or f"{provider.title()} ({exact_model_id})"
 
 
-def _parse_model_spec(raw_spec: str) -> tuple[str, str]:
+def _parse_model_spec_v3(raw_spec: str) -> tuple[str, str, str | None]:
+    """Parse '<provider>:<model>[@<level>]' and validate provider-specific thinking/effort level."""
     if ":" not in raw_spec:
         raise ValueError(
-            f"Invalid model spec {raw_spec!r}; expected '<provider>:<model>' (providers: {sorted(SUPPORTED_PROVIDERS)})"
+            f"Invalid model spec {raw_spec!r}; expected '<provider>:<model>[@<level>]' "
+            f"(providers: {sorted(SUPPORTED_PROVIDERS)})"
         )
-    provider, model_name = raw_spec.split(":", 1)
+    provider, rest = raw_spec.split(":", 1)
     provider = provider.strip().lower()
-    model_name = model_name.strip()
+    rest = rest.strip()
     if provider not in SUPPORTED_PROVIDERS:
         raise ValueError(f"Unsupported provider {provider!r}; expected one of {sorted(SUPPORTED_PROVIDERS)}")
+
+    level: str | None = None
+    if "@" in rest:
+        base_model, raw_level = rest.rsplit("@", 1)
+        model_name = base_model.strip()
+        level = raw_level.strip().lower()
+        if not level:
+            raise ValueError(f"Empty thinking/effort level in spec {raw_spec!r}")
+        if provider in {"gemini", "vertex"}:
+            if level not in VALID_THINKING_LEVELS:
+                raise ValueError(
+                    f"Invalid thinking level {level!r} for {provider!r}; expected one of {VALID_THINKING_LEVELS}"
+                )
+        elif provider == "claude-cli":
+            if level not in VALID_CLAUDE_EFFORTS:
+                raise ValueError(
+                    f"Invalid effort level {level!r} for 'claude-cli'; expected one of {VALID_CLAUDE_EFFORTS}"
+                )
+        else:
+            raise ValueError(f"Provider {provider!r} does not support @level suffix in spec {raw_spec!r}")
+    else:
+        model_name = rest
+
     if not model_name:
         raise ValueError(f"Empty model name in spec {raw_spec!r}")
+    return provider, model_name, level
+
+
+def _parse_model_spec(raw_spec: str) -> tuple[str, str]:
+    provider, model_name, _level = _parse_model_spec_v3(raw_spec)
     return provider, model_name
 
 
@@ -903,6 +1498,146 @@ def _prediction_schema_hint(game: dict[str, Any]) -> dict[str, Any]:
             "probability": PROBABILITY_HINT,
         },
     }
+
+
+def build_market_blind_snapshot(game: dict[str, Any]) -> dict[str, Any]:
+    """Build an allowlist, market-blind Stage 1 football snapshot with scrubbed prose strings.
+
+    Strictly omits odds, lineMovement, sentiment30d.marketSplit, sentiment30d.contrarianTakeaway,
+    predictions, consensus, result, studioNarration, and studioShortUrl.
+    """
+    raw_sent = game.get("sentiment30d") or {}
+    filtered_sent = {k: raw_sent[k] for k in SENTIMENT_BLIND_KEYS if k in raw_sent}
+
+    snapshot: dict[str, Any] = {
+        "gameId": game["id"],
+        "label": game["label"],
+        "kickoffUtc": game["kickoffUtc"],
+        "broadcast": game["broadcast"],
+        "away": _scrub_market_leakage(game["away"]),
+        "home": _scrub_market_leakage(game["home"]),
+        "venue": _scrub_market_leakage(game["venue"]),
+        "weather": _scrub_market_leakage(game["weather"]),
+        "injuries": _scrub_market_leakage(game["injuries"]),
+        "referee": _scrub_market_leakage(game["referee"]),
+        "divisionContext": _scrub_market_leakage(game.get("divisionContext")),
+        "winScripts": _scrub_market_leakage(game["winScripts"]),
+        "sentiment30d": _scrub_market_leakage(filtered_sent),
+        "orgChart": _scrub_market_leakage(game["orgChart"]),
+    }
+    for opt_key in ("tier", "playoffStakes", "efficiencyEdge"):
+        if game.get(opt_key) is not None:
+            snapshot[opt_key] = _scrub_market_leakage(game[opt_key])
+    return snapshot
+
+
+def build_v3_stage1_prompt(slate: dict[str, Any], game: dict[str, Any]) -> str:
+    blind_snapshot = build_market_blind_snapshot(game)
+    blind_snapshot["slateId"] = slate.get("slateId")
+    blind_snapshot["week"] = slate.get("week")
+    stage1_schema = {
+        "fairSpread": "<float, home-relative Vega sign: negative = HOME favored, positive = AWAY favored>",
+        "fairTotal": "<float, expected combined points>",
+        "winProbHome": "<float between 0.01 and 0.99>",
+        "turnoverRisk": {"away": "<LOW|MED|HIGH>", "home": "<LOW|MED|HIGH>"},
+        "volatilityTier": "<LOW|MOD|HIGH|CHAOS>",
+        "rawEdgeFactors": [
+            "Verified football driver 1 (no betting lines)",
+            "Verified football driver 2 (no betting lines)",
+        ],
+        "stage1Rationale": "Optional 1-2 sentence unanchored football thesis",
+    }
+    return (
+        "You are an independent NFL Game Scout analyst running Engine v3.0.0 — STAGE 1 (MARKET-BLIND PRIOR).\n"
+        "All sportsbook odds, line movement, and public/sharp betting splits have been intentionally REMOVED so you "
+        "form a pure, unanchored football projection from verified rosters, EPA, injuries, weather, referees, "
+        "sentiment, and 4-tier coaching org charts. Do NOT call any tools or read any files.\n\n"
+        f"{V3_ANTI_BIAS_RULES_COMMON}\n"
+        "SIGN CONVENTION (CRITICAL):\n"
+        "- fairSpread uses home-relative Vega sign: NEGATIVE means HOME is favored (e.g., home wins by 3 -> -3.0); "
+        "POSITIVE means AWAY is favored (e.g., away wins by 7 -> +7.0); pick'em -> 0.0.\n"
+        "- winProbHome is your calibrated probability (0.01 to 0.99) that the HOME team wins outright.\n"
+        "- Judge fairTotal from offensive/defensive EPA, QB quality, pace, red-zone efficiency, and sustained wind/precip "
+        "(NOT cold dry temperature alone; calm dry cold games regularly clear 42-60 combined points).\n"
+        "- For competitive matchups or games featuring a backup/young QB, evaluate concrete win-probability uncertainty "
+        "and upset pathways (turnover variance, home crowd, divisional familiarity, coaching mismatch) independently "
+        "instead of defaulting to the higher-seed or higher-media-hype team.\n\n"
+        "MARKET-BLIND FOOTBALL SNAPSHOT:\n"
+        f"{json.dumps(blind_snapshot, indent=2)}\n\n"
+        "Return STRICTLY one raw JSON object (no markdown prose outside JSON) matching this exact structure:\n"
+        f"{json.dumps(stage1_schema, indent=2)}\n\n"
+        "Angle-bracket placeholders show each field's type only: replace every one with your own numeric/enum estimate.\n"
+    )
+
+
+def build_v3_stage2_prompt(
+    slate: dict[str, Any],
+    game: dict[str, Any],
+    stage1_prior: dict[str, Any],
+    edge_gate_pts: float = DEFAULT_EDGE_GATE_PTS,
+    total_gate_pts: float = DEFAULT_TOTAL_GATE_PTS,
+) -> str:
+    full_snapshot: dict[str, Any] = {
+        "slateId": slate.get("slateId"),
+        "week": slate.get("week"),
+        "gameId": game["id"],
+        "label": game["label"],
+        "kickoffUtc": game["kickoffUtc"],
+        "broadcast": game["broadcast"],
+        "away": game["away"],
+        "home": game["home"],
+        "venue": game["venue"],
+        "odds": game["odds"],
+        "weather": game["weather"],
+        "injuries": game["injuries"],
+        "referee": game["referee"],
+        "divisionContext": game.get("divisionContext"),
+        "winScripts": game["winScripts"],
+        "sentiment30d": game["sentiment30d"],
+        "orgChart": game["orgChart"],
+    }
+    for opt_key in ("tier", "playoffStakes", "efficiencyEdge", "lineMovement"):
+        if game.get(opt_key) is not None:
+            full_snapshot[opt_key] = game[opt_key]
+
+    edge = compute_edge_vs_market(
+        game,
+        fair_spread=float(stage1_prior["fairSpread"]),
+        fair_total=float(stage1_prior["fairTotal"]),
+        edge_gate_pts=edge_gate_pts,
+        total_gate_pts=total_gate_pts,
+    )
+    schema_hint = _prediction_schema_hint(game)
+    schema_hint["winProbHome"] = "<float 0.01..0.99>"
+    schema_hint["turnoverRisk"] = {"away": "<LOW|MED|HIGH>", "home": "<LOW|MED|HIGH>"}
+    schema_hint["volatilityTier"] = "<LOW|MOD|HIGH|CHAOS>"
+
+    return (
+        "You are an independent NFL Game Scout analyst running Engine v3.0.0 — STAGE 2 (MARKET-AWARE SELECTIVE EDGE GATE).\n"
+        "You already locked your unanchored Stage 1 football prior below BEFORE seeing the betting market. "
+        "Now inspect the market lines and apply the Selective Edge Gate. Do NOT call any tools or read any files.\n\n"
+        f"{V3_ANTI_BIAS_RULES_COMMON}\n"
+        "SELECTIVE EDGE GATE RULES (PREVENT BOTH BLIND CHALK & MINDLESS CONTRARIANISM):\n"
+        f"- Spread Gate Threshold: {edge_gate_pts:.1f} pts (spreadGateOpen={edge['spreadGateOpen']}, spreadPts={edge['spreadPts']}).\n"
+        f"- Total Gate Threshold: {total_gate_pts:.1f} pts (totalGateOpen={edge['totalGateOpen']}, totalPts={edge['totalPts']}).\n"
+        "- If spreadGateOpen is FALSE: Do NOT manufacture a coin-flip dog fade off a tiny edge (< threshold). "
+        "Anchor your projectedScore near your Stage 1 football view and label spreadLean as low-conviction/PASS.\n"
+        "- If spreadGateOpen is TRUE: Diverge from the market ONLY when verified football edge (turnoverRisk, QB/OL injuries, "
+        "trench/coaching mismatch) confirms the direction. For <=6.5-pt favorites with MED/HIGH turnoverRisk, respect upset "
+        "probability and do NOT pad extra chalk margin onto a vulnerable favorite.\n"
+        "- If totalGateOpen is TRUE: Re-verify Rule B (sustained wind >=12-15 mph or precip vs. cold dry air) before locking Under.\n"
+        "- Preserve your Stage 1 independence — do NOT collapse your projectedScore back onto Vegas solely to match consensus.\n"
+        "- winnerAbbr MUST strictly match projectedScore unless tied.\n\n"
+        "LOCKED STAGE 1 MARKET-BLIND PRIOR:\n"
+        f"{json.dumps(stage1_prior, indent=2)}\n\n"
+        "DETERMINISTIC EDGE VS MARKET (positive signedHomeSpreadEdge = HOME value; positive signedTotalEdge = OVER value):\n"
+        f"{json.dumps(edge, indent=2)}\n\n"
+        "FULL VERIFIED MATCHUP SNAPSHOT (WITH MARKET LINES):\n"
+        f"{json.dumps(full_snapshot, indent=2)}\n\n"
+        "Return STRICTLY one raw JSON object (no markdown prose outside JSON) matching this exact structure:\n"
+        f"{json.dumps(schema_hint, indent=2)}\n\n"
+        f"{PLACEHOLDER_NOTE}\n"
+    )
 
 
 def build_game_prediction_prompt(slate: dict[str, Any], game: dict[str, Any]) -> str:
@@ -1126,19 +1861,35 @@ def _call_vertex_generate_content(
     return _parse_gemini_generate_content_response(body, model, label="Vertex AI")
 
 
-def _call_claude_cli(model: str, prompt: str, timeout_sec: int) -> tuple[dict[str, Any], str, dict[str, Any]]:
+def _call_claude_cli(
+    model: str,
+    prompt: str,
+    timeout_sec: int,
+    effort: str | None = None,
+    disable_tools: bool = False,
+) -> tuple[dict[str, Any], str, dict[str, Any]]:
     claude_bin = shutil.which("claude")
     if not claude_bin:
         raise RuntimeError("`claude` CLI binary not found on PATH for claude-cli:<model>")
 
-    res = subprocess.run(
-        [claude_bin, "-p", "--output-format", "json", "--model", model, "--max-turns", "1"],
-        input=prompt,
-        capture_output=True,
-        text=True,
-        timeout=timeout_sec,
-        check=False,
-    )
+    cmd = [claude_bin, "-p", "--output-format", "json", "--model", model, "--max-turns", "1"]
+    if effort is not None:
+        eff = effort.strip().lower()
+        if eff not in VALID_CLAUDE_EFFORTS:
+            raise ValueError(f"Invalid claude-cli effort {effort!r}; expected one of {VALID_CLAUDE_EFFORTS}")
+        cmd.extend(["--effort", eff])
+    run_kwargs: dict[str, Any] = {
+        "input": prompt,
+        "capture_output": True,
+        "text": True,
+        "timeout": timeout_sec,
+        "check": False,
+    }
+    if disable_tools:
+        cmd.extend(["--tools", ""])
+        run_kwargs["cwd"] = tempfile.gettempdir()
+
+    res = subprocess.run(cmd, **run_kwargs)
     if res.returncode != 0:
         raise RuntimeError(f"claude-cli failed ({res.returncode}): {res.stderr[:400] or res.stdout[:400]}")
 
@@ -1249,6 +2000,8 @@ def _invoke_provider(
     timeout_sec: int,
     google_search: bool = False,
     thinking_level: str | None = None,
+    effort: str | None = None,
+    disable_tools: bool = False,
 ) -> tuple[dict[str, Any], str, dict[str, Any], str]:
     if provider == "gemini":
         parsed, exact, usage = _call_gemini_generate_content(
@@ -1261,7 +2014,9 @@ def _invoke_provider(
         )
         return parsed, exact, usage, "arena-cli-vertex-ai"
     if provider == "claude-cli":
-        parsed, exact, usage = _call_claude_cli(model, prompt, timeout_sec)
+        parsed, exact, usage = _call_claude_cli(
+            model, prompt, timeout_sec, effort=effort, disable_tools=disable_tools
+        )
         return parsed, exact, usage, "arena-cli-claude-cli"
     if provider == "anthropic":
         parsed, exact, usage = _call_anthropic_api(model, prompt, timeout_sec)
@@ -1283,30 +2038,38 @@ def run_models_for_slate(
     google_search: bool = False,
     workers: int = 1,
     thinking_level: str | None = None,
+    engine: str = "v2",
+    edge_gate_pts: float = DEFAULT_EDGE_GATE_PTS,
+    total_gate_pts: float = DEFAULT_TOTAL_GATE_PTS,
+    disable_tools: bool = False,
 ) -> list[dict[str, Any]]:
     """Run each model spec against each target game and record the picks that came back.
 
+    Supports both legacy single-pass Engine v2 (default) and two-stage market-blind -> market-aware
+    Engine v3.0.0 (--engine v3) with selective edge gates and per-model @level controls.
     Saves atomically after each game completes so long slates never lose progress on transient errors.
-    A model that echoes placeholders or contradicts its projectedScore with winnerAbbr is retried
-    up to MAX_VALIDATION_RETRIES times with a corrective nudge. A model that fails is reported in the
-    returned list (an item with an "error" key) and does not discard the other models' picks. A game
-    whose kickoff has passed is refused unless allow_late is set, and then its picks are marked
-    modelMeta.afterKickoff.
     """
     slate_path = _resolve_slate_path(slate_id, data_dir)
     if not slate_path.is_file():
         raise FileNotFoundError(f"Slate file not found: {slate_path}")
     if not model_specs:
-        raise ValueError("At least one --models spec (<provider>:<model>) is required")
+        raise ValueError("At least one --models spec (<provider>:<model>[@<level>]) is required")
     if workers < 1:
         raise ValueError(f"--workers must be >= 1, got {workers}")
+    norm_engine = str(engine).strip().lower()
+    if norm_engine not in VALID_ENGINE_VERSIONS:
+        raise ValueError(f"--engine must be one of {VALID_ENGINE_VERSIONS}, got {engine!r}")
+    if not _is_number(edge_gate_pts) or float(edge_gate_pts) < 0:
+        raise ValueError(f"--edge-gate must be >= 0, got {edge_gate_pts!r}")
+    if not _is_number(total_gate_pts) or float(total_gate_pts) < 0:
+        raise ValueError(f"--total-gate must be >= 0, got {total_gate_pts!r}")
     norm_thinking: str | None = None
     if thinking_level is not None:
         norm_thinking = thinking_level.strip().lower()
         if norm_thinking not in VALID_THINKING_LEVELS:
             raise ValueError(f"--thinking-level must be one of {VALID_THINKING_LEVELS}, got {thinking_level!r}")
 
-    parsed_specs = [_parse_model_spec(s) for s in model_specs]
+    parsed_specs = [(s, *_parse_model_spec_v3(s)) for s in model_specs]
     slate = json.loads(slate_path.read_text(encoding="utf-8"))
     target_games = slate.get("games", [])
     if game_id:
@@ -1317,20 +2080,37 @@ def run_models_for_slate(
     summaries: list[dict[str, Any]] = []
     if dry_run:
         for game in target_games:
-            prompt = build_game_prediction_prompt(slate, game)
+            prompt = (
+                build_v3_stage1_prompt(slate, game)
+                if norm_engine == "v3"
+                else build_game_prediction_prompt(slate, game)
+            )
             sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
-            for provider, model_name in parsed_specs:
-                summaries.append(
-                    {
-                        "gameId": game["id"],
-                        "provider": provider,
-                        "requestedModel": model_name,
-                        "modelId": _slugify_model_id(model_name),
-                        "promptSha256": sha,
-                        "googleSearch": bool(google_search and provider in {"gemini", "vertex"}),
-                        "dryRun": True,
-                    }
+            for raw_spec, provider, model_name, spec_level in parsed_specs:
+                eff_thinking = spec_level if provider in {"gemini", "vertex"} and spec_level else (
+                    norm_thinking if provider in {"gemini", "vertex"} else None
                 )
+                eff_claude = spec_level if provider == "claude-cli" else None
+                row: dict[str, Any] = {
+                    "gameId": game["id"],
+                    "provider": provider,
+                    "requestedSpec": raw_spec,
+                    "requestedModel": model_name,
+                    "modelId": _slugify_model_id(model_name),
+                    "promptSha256": sha,
+                    "engine": norm_engine,
+                    "googleSearch": bool(google_search and provider in {"gemini", "vertex"}),
+                    "dryRun": True,
+                }
+                if eff_thinking is not None:
+                    row["thinkingLevel"] = eff_thinking
+                if eff_claude is not None:
+                    row["effort"] = eff_claude
+                if norm_engine == "v3":
+                    row["engineVersion"] = ENGINE_V3_VERSION
+                    row["edgeGatePts"] = float(edge_gate_pts)
+                    row["totalGatePts"] = float(total_gate_pts)
+                summaries.append(row)
         return summaries
 
     now_dt = datetime.now(timezone.utc)
@@ -1346,71 +2126,240 @@ def run_models_for_slate(
     results_by_game: dict[str, tuple[list[dict[str, Any]], list[dict[str, Any]]]] = {}
 
     def _run_game(game: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-        prompt = build_game_prediction_prompt(slate, game)
+        prompt = (
+            build_v3_stage1_prompt(slate, game)
+            if norm_engine == "v3"
+            else build_game_prediction_prompt(slate, game)
+        )
         prompt_sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
         away_abbr = str(game["away"]["abbr"]).upper()
         home_abbr = str(game["home"]["abbr"]).upper()
         after_kickoff = game["id"] in started_ids
 
-        def _run_one(spec: tuple[str, str]) -> dict[str, Any]:
-            provider, req_model = spec
+        def _build_invoke_kwargs(
+            use_search: bool,
+            provider: str,
+            eff_thinking: str | None,
+            eff_claude: str | None,
+        ) -> dict[str, Any]:
+            kw: dict[str, Any] = {}
+            if use_search:
+                kw["google_search"] = True
+            if eff_thinking is not None and provider in {"gemini", "vertex"}:
+                kw["thinking_level"] = eff_thinking
+            if eff_claude is not None and provider == "claude-cli":
+                kw["effort"] = eff_claude
+            if disable_tools and provider == "claude-cli":
+                kw["disable_tools"] = True
+            return kw
+
+        def _run_one(spec: tuple[str, str, str, str | None]) -> dict[str, Any]:
+            raw_spec, provider, req_model, spec_level = spec
             use_search = bool(google_search and provider in {"gemini", "vertex"})
-            current_prompt = prompt
-            last_validation_err: ValueError | None = None
+            eff_thinking = spec_level if provider in {"gemini", "vertex"} and spec_level else (
+                norm_thinking if provider in {"gemini", "vertex"} else None
+            )
+            eff_claude = spec_level if provider == "claude-cli" else None
+            invoke_kwargs = _build_invoke_kwargs(use_search, provider, eff_thinking, eff_claude)
             t0 = time.monotonic()
 
+            if norm_engine == "v2":
+                current_prompt = prompt
+                last_validation_err: ValueError | None = None
+                for attempt in range(MAX_VALIDATION_RETRIES + 1):
+                    pred_obj, exact_model, usage, harness = _invoke_provider(
+                        provider, req_model, current_prompt, timeout_sec, **invoke_kwargs
+                    )
+                    try:
+                        winner, proj_clean, sc = _validate_prediction_payload(
+                            pred_obj, away_abbr, home_abbr, exact_model
+                        )
+                        break
+                    except ValueError as exc:
+                        last_validation_err = exc
+                        if attempt >= MAX_VALIDATION_RETRIES:
+                            raise
+                        current_prompt = (
+                            f"{prompt}\n\n"
+                            f"CORRECTION REQUIRED (attempt {attempt + 2} of {MAX_VALIDATION_RETRIES + 1}): "
+                            f"Your previous JSON was rejected: {exc}\n"
+                            "Replace every placeholder with your own real prediction and ensure winnerAbbr strictly matches "
+                            f"projectedScore ({away_abbr} vs {home_abbr}, or TIE if equal). Return ONLY one raw JSON object."
+                        )
+                else:
+                    assert last_validation_err is not None
+                    raise last_validation_err
+
+                latency = round(time.monotonic() - t0, 2)
+                run_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                model_id = _slugify_model_id(exact_model)
+                model_label = _format_model_label(provider, exact_model)
+
+                meta: dict[str, Any] = {
+                    "provider": "anthropic" if provider == "claude-cli" else provider,
+                    "requestedModel": req_model,
+                    "exactModelId": exact_model,
+                    "harness": harness,
+                    "webSearchEnabled": use_search,
+                    "promptSha256": prompt_sha,
+                    "runAtUtc": run_utc,
+                    "latencySec": latency,
+                    "usage": usage,
+                }
+                if spec_level is not None:
+                    meta["requestedSpec"] = raw_spec
+                if eff_thinking is not None:
+                    meta["thinkingLevel"] = eff_thinking
+                if eff_claude is not None:
+                    meta["effort"] = eff_claude
+                if after_kickoff:
+                    meta["afterKickoff"] = True
+
+                return {
+                    "modelId": model_id,
+                    "modelLabel": model_label,
+                    "modelMeta": meta,
+                    "status": "locked",
+                    "publishedAtUtc": run_utc,
+                    "receiptUrl": f"https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/{slate_id}.json",
+                    "winnerAbbr": winner,
+                    "projectedScore": proj_clean,
+                    "spreadLean": str(pred_obj["spreadLean"]),
+                    "totalLean": str(pred_obj["totalLean"]),
+                    "primaryKey": str(pred_obj["primaryKey"]),
+                    "refCall": str(pred_obj["refCall"]),
+                    "sentimentEdge": str(pred_obj["sentimentEdge"]),
+                    "hiddenMismatch": str(pred_obj["hiddenMismatch"]),
+                    "surpriseCall": sc,
+                    "bonusSleeper": pred_obj.get("bonusSleeper"),
+                    "grade": None,
+                }
+
+            # Engine v3.0.0: Stage 1 (Market-Blind Prior) -> Stage 2 (Market-Aware Selective Edge Gate)
+            stage1_prompt = prompt
+            current_s1 = stage1_prompt
+            s1_err: ValueError | None = None
+            t_s1 = time.monotonic()
             for attempt in range(MAX_VALIDATION_RETRIES + 1):
-                invoke_kwargs: dict[str, Any] = {}
-                if use_search:
-                    invoke_kwargs["google_search"] = True
-                if norm_thinking is not None and provider in {"gemini", "vertex"}:
-                    invoke_kwargs["thinking_level"] = norm_thinking
-                pred_obj, exact_model, usage, harness = _invoke_provider(
-                    provider, req_model, current_prompt, timeout_sec, **invoke_kwargs
+                s1_obj, s1_exact, s1_usage, s1_harness = _invoke_provider(
+                    provider, req_model, current_s1, timeout_sec, **invoke_kwargs
                 )
                 try:
-                    winner, proj_clean, sc = _validate_prediction_payload(pred_obj, away_abbr, home_abbr, exact_model)
+                    stage1_prior = _validate_stage1_prior(s1_obj, s1_exact)
                     break
                 except ValueError as exc:
-                    last_validation_err = exc
+                    s1_err = exc
                     if attempt >= MAX_VALIDATION_RETRIES:
                         raise
-                    current_prompt = (
-                        f"{prompt}\n\n"
-                        f"CORRECTION REQUIRED (attempt {attempt + 2} of {MAX_VALIDATION_RETRIES + 1}): "
+                    current_s1 = (
+                        f"{stage1_prompt}\n\n"
+                        f"CORRECTION REQUIRED (Stage 1 attempt {attempt + 2} of {MAX_VALIDATION_RETRIES + 1}): "
+                        f"Your previous JSON was rejected: {exc}\n"
+                        "Return ONLY one raw JSON object matching the exact Stage 1 schema."
+                    )
+            else:
+                assert s1_err is not None
+                raise s1_err
+            s1_lat = round(time.monotonic() - t_s1, 2)
+
+            edge_vs_market = compute_edge_vs_market(
+                game,
+                fair_spread=float(stage1_prior["fairSpread"]),
+                fair_total=float(stage1_prior["fairTotal"]),
+                edge_gate_pts=float(edge_gate_pts),
+                total_gate_pts=float(total_gate_pts),
+            )
+
+            stage2_prompt = build_v3_stage2_prompt(
+                slate,
+                game,
+                stage1_prior,
+                edge_gate_pts=float(edge_gate_pts),
+                total_gate_pts=float(total_gate_pts),
+            )
+            current_s2 = stage2_prompt
+            s2_err: ValueError | None = None
+            t_s2 = time.monotonic()
+            for attempt in range(MAX_VALIDATION_RETRIES + 1):
+                pred_obj, exact_model, s2_usage, harness = _invoke_provider(
+                    provider, req_model, current_s2, timeout_sec, **invoke_kwargs
+                )
+                try:
+                    winner, proj_clean, sc = _validate_prediction_payload(
+                        pred_obj, away_abbr, home_abbr, exact_model
+                    )
+                    break
+                except ValueError as exc:
+                    s2_err = exc
+                    if attempt >= MAX_VALIDATION_RETRIES:
+                        raise
+                    current_s2 = (
+                        f"{stage2_prompt}\n\n"
+                        f"CORRECTION REQUIRED (Stage 2 attempt {attempt + 2} of {MAX_VALIDATION_RETRIES + 1}): "
                         f"Your previous JSON was rejected: {exc}\n"
                         "Replace every placeholder with your own real prediction and ensure winnerAbbr strictly matches "
                         f"projectedScore ({away_abbr} vs {home_abbr}, or TIE if equal). Return ONLY one raw JSON object."
                     )
             else:
-                assert last_validation_err is not None
-                raise last_validation_err
+                assert s2_err is not None
+                raise s2_err
+            s2_lat = round(time.monotonic() - t_s2, 2)
 
             latency = round(time.monotonic() - t0, 2)
             run_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            model_id = _slugify_model_id(exact_model)
-            model_label = _format_model_label(provider, exact_model)
+            exact_out = exact_model or s1_exact
+            model_id = _slugify_model_id(exact_out)
+            model_label = _format_model_label(provider, exact_out)
 
-            meta: dict[str, Any] = {
+            s1_usage_rec = {**s1_usage, "latencySec": s1_lat}
+            s2_usage_rec = {**s2_usage, "latencySec": s2_lat}
+            merged_usage = _merge_usage_dicts(s1_usage, s2_usage)
+
+            # Allow Stage 2 minor updates to winProbHome / turnoverRisk / volatilityTier if valid; else Stage 1
+            final_wp = (
+                round(float(pred_obj["winProbHome"]), 4)
+                if _is_number(pred_obj.get("winProbHome")) and 0.0 <= float(pred_obj["winProbHome"]) <= 1.0
+                else stage1_prior["winProbHome"]
+            )
+            tr_cand = pred_obj.get("turnoverRisk")
+            final_tr = (
+                {"away": tr_cand["away"], "home": tr_cand["home"]}
+                if isinstance(tr_cand, dict)
+                and set(tr_cand.keys()) == {"away", "home"}
+                and tr_cand["away"] in VALID_TURNOVER_RISKS
+                and tr_cand["home"] in VALID_TURNOVER_RISKS
+                else dict(stage1_prior["turnoverRisk"])
+            )
+            vt_cand = pred_obj.get("volatilityTier")
+            final_vt = vt_cand if vt_cand in VALID_VOLATILITY_TIERS else stage1_prior["volatilityTier"]
+
+            meta_v3: dict[str, Any] = {
                 "provider": "anthropic" if provider == "claude-cli" else provider,
+                "requestedSpec": raw_spec,
                 "requestedModel": req_model,
-                "exactModelId": exact_model,
-                "harness": harness,
+                "exactModelId": exact_out,
+                "harness": harness or s1_harness,
+                "engineVersion": ENGINE_V3_VERSION,
                 "webSearchEnabled": use_search,
                 "promptSha256": prompt_sha,
                 "runAtUtc": run_utc,
                 "latencySec": latency,
-                "usage": usage,
+                "usage": merged_usage,
+                "stage1Usage": s1_usage_rec,
+                "stage2Usage": s2_usage_rec,
             }
-            if norm_thinking is not None and provider in {"gemini", "vertex"}:
-                meta["thinkingLevel"] = norm_thinking
+            if eff_thinking is not None:
+                meta_v3["thinkingLevel"] = eff_thinking
+            if eff_claude is not None:
+                meta_v3["effort"] = eff_claude
             if after_kickoff:
-                meta["afterKickoff"] = True
+                meta_v3["afterKickoff"] = True
 
             return {
                 "modelId": model_id,
                 "modelLabel": model_label,
-                "modelMeta": meta,
+                "modelMeta": meta_v3,
+                "engineVersion": ENGINE_V3_VERSION,
                 "status": "locked",
                 "publishedAtUtc": run_utc,
                 "receiptUrl": f"https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/{slate_id}.json",
@@ -1424,6 +2373,11 @@ def run_models_for_slate(
                 "hiddenMismatch": str(pred_obj["hiddenMismatch"]),
                 "surpriseCall": sc,
                 "bonusSleeper": pred_obj.get("bonusSleeper"),
+                "stage1Prior": stage1_prior,
+                "edgeVsMarket": edge_vs_market,
+                "turnoverRisk": final_tr,
+                "volatilityTier": final_vt,
+                "winProbHome": final_wp,
                 "grade": None,
             }
 
@@ -1431,7 +2385,7 @@ def run_models_for_slate(
         game_failures: list[dict[str, Any]] = []
         with ThreadPoolExecutor(max_workers=min(4, len(parsed_specs))) as pool:
             futs = [(spec, pool.submit(_run_one, spec)) for spec in parsed_specs]
-            for (provider, req_model), fut in futs:
+            for (_raw_spec, provider, req_model, _lvl), fut in futs:
                 try:
                     entries.append(fut.result())
                 except Exception as exc:  # noqa: BLE001 - one model failing must not discard the others' picks
@@ -1457,18 +2411,22 @@ def run_models_for_slate(
                             break
                     if not replaced:
                         preds.append(entry)
-                    game_summaries.append(
-                        {
-                            "gameId": game["id"],
-                            "modelId": entry["modelId"],
-                            "modelLabel": entry["modelLabel"],
-                            "exactModelId": entry["modelMeta"]["exactModelId"],
-                            "winnerAbbr": entry["winnerAbbr"],
-                            "projectedScore": entry["projectedScore"],
-                            "latencySec": entry["modelMeta"]["latencySec"],
-                            "promptSha256": prompt_sha,
-                        }
-                    )
+                    s_row: dict[str, Any] = {
+                        "gameId": game["id"],
+                        "modelId": entry["modelId"],
+                        "modelLabel": entry["modelLabel"],
+                        "exactModelId": entry["modelMeta"]["exactModelId"],
+                        "winnerAbbr": entry["winnerAbbr"],
+                        "projectedScore": entry["projectedScore"],
+                        "latencySec": entry["modelMeta"]["latencySec"],
+                        "promptSha256": prompt_sha,
+                    }
+                    if norm_engine == "v3":
+                        s_row["engineVersion"] = ENGINE_V3_VERSION
+                        s_row["edgeVsMarket"] = entry["edgeVsMarket"]
+                        s_row["volatilityTier"] = entry["volatilityTier"]
+                        s_row["winProbHome"] = entry["winProbHome"]
+                    game_summaries.append(s_row)
                 consensus = compute_game_consensus(game)
                 if consensus is not None:
                     game["consensus"] = consensus
@@ -1512,7 +2470,25 @@ def main() -> int:
     p_run.add_argument(
         "--models",
         required=True,
-        help="Comma-separated <provider>:<model> specs (e.g. gemini:gemini-helium,vertex:gemini-4-neon,vertex:gemini-4-carbon,claude-cli:opus)",
+        help="Comma-separated <provider>:<model>[@<level>] specs (e.g. gemini:gemini-helium@medium,vertex:gemini-4-neon@medium,vertex:gemini-4-carbon@medium,claude-cli:opus@high)",
+    )
+    p_run.add_argument(
+        "--engine",
+        choices=VALID_ENGINE_VERSIONS,
+        default="v2",
+        help="Prediction engine version: v2 (single-pass default) or v3 (two-stage market-blind -> edge-gated)",
+    )
+    p_run.add_argument(
+        "--edge-gate",
+        type=float,
+        default=DEFAULT_EDGE_GATE_PTS,
+        help="Engine v3 spread selective edge gate in points (default: 2.0)",
+    )
+    p_run.add_argument(
+        "--total-gate",
+        type=float,
+        default=DEFAULT_TOTAL_GATE_PTS,
+        help="Engine v3 total selective edge gate in points (default: 2.5)",
     )
     p_run.add_argument("--game", default=None, help="Optional single gameId to run")
     p_run.add_argument("--timeout", type=int, default=180, help="Per-model request timeout in seconds")
@@ -1581,6 +2557,9 @@ def main() -> int:
             google_search=args.google_search,
             workers=args.workers,
             thinking_level=args.thinking_level,
+            engine=args.engine,
+            edge_gate_pts=args.edge_gate,
+            total_gate_pts=args.total_gate,
         )
         print(json.dumps(summaries, indent=2))
         failed = [s for s in summaries if "error" in s]

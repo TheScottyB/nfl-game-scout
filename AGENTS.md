@@ -20,7 +20,10 @@
 - **Skill packaging sync:** After editing anything under `skills/nfl-game-scout/`, run `./scripts/pack-claude-skill.sh` to keep `dist/nfl-game-scout.zip` in sync.
 
 ## Core Pipeline Commands
-- Multi-model run: `python3 scripts/arena_cli.py run --slate <id> --models <provider:model,...>`
+- Multi-model run (Engine v2 default): `python3 scripts/arena_cli.py run --slate <id> --models <provider:model,...>`
+- Multi-model run (Engine v3.0.0 two-stage market-blind → edge-gated): `python3 scripts/arena_cli.py run --slate <id> --engine v3 --edge-gate 2.0 --total-gate 2.5 --models gemini:gemini-helium@medium,vertex:gemini-4-neon@medium,vertex:gemini-4-carbon@medium,claude-cli:opus@high`
+- Zero-leakage Engine v3 replay & backtest: `python3 scripts/backtest_engine.py --models <specs> --edge-gate 2.0 --total-gate 2.5 --pass-label pass1 --out <path>`
+- Roadmap & v3 spec: [docs/ENGINE_ROADMAP_V3_TO_V8.md](./docs/ENGINE_ROADMAP_V3_TO_V8.md) · Outlier forensics: [docs/reports/ENGINE_V3_OUTLIER_FORENSICS.md](./docs/reports/ENGINE_V3_OUTLIER_FORENSICS.md)
 - Studio Short render: `python3 scripts/render_studio_short.py --slate docs/data/<id>.json --cut all`
 - YouTube Short upload: `python3 scripts/upload_youtube_short.py --file shorts/output/<file>.mp4 --title "..." --description-file ...`
 - YouTube Short takedown: `python3 scripts/upload_youtube_short.py --delete <videoId>`

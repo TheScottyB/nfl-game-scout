@@ -65,15 +65,29 @@ python3 scripts/arena_cli.py prompt --slate 2026-thanksgiving
 # 2. Ingest another model's JSON predictions into the Arena
 python3 scripts/arena_cli.py ingest --slate 2026-thanksgiving --file claude_predictions.json
 
-# 3. Validate all Arena slates
+# 3. Run Engine v3.0.0 (two-stage market-blind prior -> selective edge gate + per-model thinking/effort)
+python3 scripts/arena_cli.py run --slate 2026-week15-weekend --engine v3 --edge-gate 2.0 --total-gate 2.5 \
+  --models gemini:gemini-helium@medium,vertex:gemini-4-neon@medium,vertex:gemini-4-carbon@medium,claude-cli:opus@high
+
+# 4. Run zero-leakage replay benchmark (v3 vs v2 vs Market Consensus)
+python3 scripts/backtest_engine.py --models gemini:gemini-helium@medium,vertex:gemini-4-neon@medium,vertex:gemini-4-carbon@medium,claude-cli:opus@high \
+  --edge-gate 2.0 --total-gate 2.5 --pass-label pass1 --out docs/data/benchmarks/v3-replay-benchmark.json
+
+# 5. Validate all Arena slates
 python3 scripts/arena_cli.py validate
 
-# 4. Render Studio v2 1080x1920 YouTube Shorts (Gemini dual-host TTS + 9:16 art + 2-pass loudnorm + QA gate)
+# 6. Render Studio v2 1080x1920 YouTube Shorts (Gemini dual-host TTS + 9:16 art + 2-pass loudnorm + QA gate)
 python3 scripts/render_studio_short.py --slate docs/data/2026-thanksgiving.json --cut all
 
-# 5. Or render lightweight offline v1 Shorts (macOS Chrome + say + ffmpeg)
+# 7. Or render lightweight offline v1 Shorts (macOS Chrome + say + ffmpeg)
 python3 scripts/render_shorts.py --data docs/data/2026-thanksgiving.json --out-dir shorts/output --all --supercut
 ```
+
+### Prediction Engine v3.0.0 & Roadmap (`v3` → `v8`)
+
+Engine v3.0.0 replaces single-pass consensus-anchored scouting with a **two-stage market-blind → market-aware selective edge gate** pipeline, per-model `@level` thinking/effort controls (`minimal|low|medium|high|xhigh` on Gemini/Vertex; `low|medium|high|xhigh|max` `--effort` on `claude-cli`), turnover/wind anti-bias rules, and `consensusTrapFlag` (`LOCK` → `LEAN` cap on crowded ≤6.5-pt favorites). See:
+* [docs/ENGINE_ROADMAP_V3_TO_V8.md](./docs/ENGINE_ROADMAP_V3_TO_V8.md) — Chrome-V8-style roadmap with objective gates (`v3` Ignition → `v8` Apex)
+* [docs/reports/ENGINE_V3_OUTLIER_FORENSICS.md](./docs/reports/ENGINE_V3_OUTLIER_FORENSICS.md) — Week 15 outlier & herd-rate forensic audit
 
 ---
 
@@ -91,7 +105,8 @@ nfl-game-scout/
 │       ├── 2026-thanksgiving.json                  # Active Thanksgiving 3-game slate + live Studio Short links
 │       └── 2026-week11-archive.json                # SNF Mexico City (91/100) + MNF receipts
 ├── scripts/
-│   ├── arena_cli.py                                # Validate slates, generate prompts, ingest models
+│   ├── arena_cli.py                                # Validate slates, generate prompts, run Engine v2/v3, ingest models
+│   ├── backtest_engine.py                          # Zero-leakage replay & A/B benchmark harness (v3 vs v2 vs Consensus)
 │   ├── render_studio_short.py                      # Studio v2 Shorts (dual-host Gemini TTS, art, HUD, QA gate)
 │   ├── render_shorts.py                            # Offline lightweight v1 Shorts renderer
 │   └── pack-claude-skill.sh                        # Builds dist/nfl-game-scout.zip for Claude Desktop
