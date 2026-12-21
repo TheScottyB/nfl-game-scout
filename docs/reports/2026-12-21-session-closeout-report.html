@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NFL Game Scout — Session Closeout Report (Dec 20–21, 2026)</title>
+<style>
+@page {
+  size: letter portrait;
+  margin: 0.22in 0.25in;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+  background: #ffffff;
+  font-size: 6.85pt;
+  line-height: 1.24;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  width: 100%;
+  height: 10.50in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.content { flex: 1 1 auto; display: flex; flex-direction: column; gap: 5.2px; }
+
+.masthead {
+  background: linear-gradient(135deg, #0b1220 0%, #0f172a 60%, #1e293b 100%);
+  color: #f8fafc;
+  padding: 9px 13px;
+  border-radius: 5px;
+  border-bottom: 3.5px solid #0284c7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mh-kicker {
+  font-size: 5.9pt;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 2px;
+}
+.masthead h1 {
+  font-size: 14.0pt;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.04;
+  color: #ffffff;
+}
+.mh-sub { font-size: 6.4pt; color: #cbd5e1; margin-top: 2px; }
+.mh-right {
+  text-align: right;
+  font-size: 6.1pt;
+  color: #e2e8f0;
+  line-height: 1.38;
+  white-space: nowrap;
+}
+.mh-badge {
+  display: inline-block;
+  background: #059669;
+  color: #ffffff;
+  font-size: 5.9pt;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2.2px 7.5px;
+  border-radius: 3px;
+  margin-bottom: 2.5px;
+}
+
+.kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.kpi {
+  border: 0.9px solid #cbd5e1;
+  border-top: 3px solid #0284c7;
+  border-radius: 4px;
+  padding: 4.8px 6.5px;
+  background: #f8fafc;
+}
+.kpi.green  { border-top-color: #059669; }
+.kpi.violet { border-top-color: #7c3aed; }
+.kpi.orange { border-top-color: #ea580c; }
+.kpi.amber  { border-top-color: #d97706; }
+.kpi-lbl { font-size: 5.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; }
+.kpi-val { font-size: 9.7pt; font-weight: 900; color: #0f172a; line-height: 1.12; margin-top: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi-sub { font-size: 5.6pt; color: #64748b; margin-top: 1px; line-height: 1.16; }
+
+h2 {
+  font-size: 7.9pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #0f172a;
+  border-left: 3.5px solid #0284c7;
+  padding: 0.5px 0 0.5px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+h2.green  { border-left-color: #059669; }
+h2.violet { border-left-color: #7c3aed; }
+h2.amber  { border-left-color: #d97706; }
+h2 .h2-tag { font-size: 5.5pt; font-weight: 700; color: #475569; text-transform: none; letter-spacing: 0.015em; }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 5.65pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 3px 4.5px;
+  text-align: left;
+  border: 0.7px solid #0f172a;
+}
+td {
+  padding: 2.3px 4.2px;
+  border: 0.7px solid #cbd5e1;
+  vertical-align: middle;
+  font-size: 5.95pt;
+  line-height: 1.19;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+.tc { text-align: center; font-variant-numeric: tabular-nums; }
+.b { font-weight: 800; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 5.55pt; }
+.muted { color: #64748b; }
+.hi-win { background: #dcfce7 !important; color: #166534; font-weight: 900; }
+
+.pill {
+  display: inline-block;
+  padding: 1px 4.5px;
+  border-radius: 2.5px;
+  font-size: 5.2pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 0.65px solid transparent;
+}
+.p-ok     { background: #dcfce7; color: #166534; border-color: #86efac; }
+.p-blue   { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.p-violet { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+.p-orange { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+.p-amber  { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.card {
+  border: 0.95px solid #cbd5e1;
+  border-radius: 4.5px;
+  padding: 6px 8px;
+  background: #ffffff;
+  font-size: 6.1pt;
+  line-height: 1.28;
+}
+.card.tinted { background: #f8fafc; }
+.card.left-blue   { border-left: 3.5px solid #0284c7; }
+.card.left-green  { border-left: 3.5px solid #059669; }
+.card.left-amber  { border-left: 3.5px solid #d97706; }
+.card.left-violet { border-left: 3.5px solid #7c3aed; }
+.card h3 {
+  font-size: 6.5pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  margin-bottom: 3px;
+  border-bottom: 0.85px solid #e2e8f0;
+  padding-bottom: 1.5px;
+}
+.card ul, .card ol { margin-left: 11px; }
+.card li { margin-bottom: 2px; }
+
+.callout {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-left: 4px solid #38bdf8;
+  border-radius: 4px;
+  padding: 5px 9px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 12px;
+  font-size: 5.85pt;
+  line-height: 1.26;
+}
+.callout.light {
+  background: #fffbeb;
+  color: #1e293b;
+  border: 0.9px solid #fcd34d;
+  border-left: 3.5px solid #d97706;
+  display: block;
+  padding: 5px 8px;
+  font-size: 6.05pt;
+  line-height: 1.26;
+}
+
+.footer {
+  flex: 0 0 auto;
+  border-top: 0.9px solid #cbd5e1;
+  padding-top: 2.5px;
+  margin-top: 2px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 5.5pt;
+  color: #64748b;
+  white-space: nowrap;
+  gap: 8px;
+}
+.footer strong { color: #334155; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="content">
+    <div class="masthead">
+      <div>
+        <div class="mh-kicker">NFL Game Scout · Final Session Archive &amp; Repository Sync</div>
+        <h1>Session Closeout Report — Week 15 &amp; Engine v3.0.0</h1>
+        <div class="mh-sub">Complete log of deliverables, verified benchmarks, commits, printed reports, and next-session handoff · Dec 20–21, 2026</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge">Release v3.0.0 Synced</div><br />
+        Closed: <strong>Mon, Dec 21, 2026 · 3:18 PM CT</strong><br />
+        Repo: <span class="mono" style="color:#e2e8f0;">TheScottyB/nfl-game-scout</span>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi green">
+        <div class="kpi-lbl">Release Tag &amp; Head</div>
+        <div class="kpi-val">v3.0.0 (516dba0)</div>
+        <div class="kpi-sub">Synced on origin/main + closeout commit</div>
+      </div>
+      <div class="kpi orange">
+        <div class="kpi-lbl">Week 15 Graded</div>
+        <div class="kpi-val">10 / 15 Games</div>
+        <div class="kpi-sub">40/40 rubric scores · Opus #1 (41.1 avg)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Validation &amp; Tests</div>
+        <div class="kpi-val">55 / 55 PASS</div>
+        <div class="kpi-sub">arena_cli validate OK · +13 v3 tests</div>
+      </div>
+      <div class="kpi violet">
+        <div class="kpi-lbl">Engine v3 Lift (vs v2)</div>
+        <div class="kpi-val">+6.4 / +9.5 Ch</div>
+        <div class="kpi-sub">Helium 0–10 → 4–5–1 ATS · Carbon −74% th</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-lbl">Color Print Packet</div>
+        <div class="kpi-val">6 Print Jobs</div>
+        <div class="kpi-sub">13 total pages on Epson ET-3750</div>
+      </div>
+    </div>
+
+    <h2>
+      <span>1. Session Deliverables &amp; Print Trail (Dec 20–21, 2026)</span>
+      <span class="h2-tag">All PDFs visually QA'd via rendered PNGs prior to printing · Zero historical 2026-*.json receipts altered post-lock</span>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">Workstream / Report</th>
+          <th class="tc" style="width:8%;">Pages / Job</th>
+          <th class="tc" style="width:10%;">Commit</th>
+          <th style="width:28%;">Output File (<span class="mono">docs/reports/</span>)</th>
+          <th style="width:30%;">Key Verified Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="b">Week 15 GameDay Advanced Report</td>
+          <td class="tc mono">4 pp · #552</td>
+          <td class="tc mono">66250cf</td>
+          <td class="mono">2026-12-20-week15-gameday-advanced-report.pdf</td>
+          <td>Sat finals + live Q2 board + 4 YouTube pressers (/video-watcher, 110.5K views, Mahomes Δ −3.5 vs Cousins +3.5).</td>
+        </tr>
+        <tr>
+          <td class="b">Blind Postmortem — Gemini Trio</td>
+          <td class="tc mono">2 pp · #553</td>
+          <td class="tc mono">66250cf</td>
+          <td class="mono">2026-12-20-week15-blind-upset-postmortem.pdf</td>
+          <td>15/15 blind counterfactual calls ("the other team won"), 0/15 fabricated stats; ranked KC −10.5 &amp; DEN −6.5 most fragile.</td>
+        </tr>
+        <tr>
+          <td class="b">Blind Postmortem — Opus Addendum</td>
+          <td class="tc mono">1 p · #554</td>
+          <td class="tc mono">66250cf</td>
+          <td class="mono">2026-12-20-week15-blind-upset-opus-addendum.pdf</td>
+          <td>5/5 Claude Opus 5.5 calls (20/20 total); explicit "inferred, not confirmed" honesty disclaimer; unique KC TO &amp; Bowers seams.</td>
+        </tr>
+        <tr>
+          <td class="b">10-Game Grading &amp; Retrospective</td>
+          <td class="tc mono">3 pp · #555</td>
+          <td class="tc mono">66250cf</td>
+          <td class="mono">2026-12-20-week15-10game-grading-and-retrospective.pdf</td>
+          <td>Graded 40/40 picks live; 4 web-enabled self-audits; 3–1 vote: ATL 22–21 WAS (Dalton 0:25 + 2-pt walk-off) best storyline.</td>
+        </tr>
+        <tr>
+          <td class="b">Engine v3.0.0 "Ignition" Release</td>
+          <td class="tc mono">2 pp · #556</td>
+          <td class="tc mono">516dba0</td>
+          <td class="mono">2026-12-20-prediction-engine-v3-release.pdf</td>
+          <td>Swarm shipped 2-stage market-blind v3, selective edge gate, <span class="mono">@level</span> tuning, <span class="mono">v3→v8</span> roadmap, 13 new tests, tag <span class="mono">v3.0.0</span>.</td>
+        </tr>
+        <tr>
+          <td class="b">Session Closeout Report (This Sheet)</td>
+          <td class="tc mono">1 p · current</td>
+          <td class="tc mono">closeout</td>
+          <td class="mono">2026-12-21-session-closeout-report.pdf</td>
+          <td>Final summary, repo sync check, swarm shutdown, and Antigravity conversation archive.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>
+      <span>2. Week 15 Official 10-Game Standings vs. Prediction Engine v3.0.0 Replay</span>
+      <span class="h2-tag">Top table: live graded receipts (100-pt rubric) · Bottom table: zero-leakage A/B replay (W15 N=10: 4 chalk / 6 chaos)</span>
+    </h2>
+
+    <div class="two-col">
+      <div class="card tinted left-orange" style="border-left:3.5px solid #ea580c;padding:5px 7px;">
+        <h3>Official Week 15 Graded Standings (10 Finished)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th class="tc">SU (W-L-T)</th>
+              <th class="tc">ATS</th>
+              <th class="tc">O/U</th>
+              <th class="tc">Avg / Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="b" style="color:#c2410c;">1. Claude Opus 5.5 ★</td><td class="tc b">4–5–1</td><td class="tc b">3–7</td><td class="tc">5–5</td><td class="tc hi-win">41.1 (411)</td></tr>
+            <tr><td class="b" style="color:#047857;">2. Gemini 4 Neon</td><td class="tc">3–6–1</td><td class="tc">2–8</td><td class="tc">5–5</td><td class="tc b">37.7 (377)</td></tr>
+            <tr><td class="b" style="color:#0369a1;">3. Gemini Helium</td><td class="tc">3–6–1</td><td class="tc" style="color:#991b1b;font-weight:800;">0–10</td><td class="tc">5–5</td><td class="tc b">35.3 (353)</td></tr>
+            <tr><td class="b" style="color:#6d28d9;">4. Gemini 4 Carbon</td><td class="tc">3–6–1</td><td class="tc">2–8</td><td class="tc">4–6</td><td class="tc b">35.1 (351)</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:3.5px;font-size:5.75pt;color:#475569;"><strong>Key Forensic Proof:</strong> Helium 0–10 ATS (<span class="mono">p=0.000977</span>); pairwise SU agreement 95.0% (96.6% on 15 games); <span class="mono">r(m, Vegas)=0.910–0.953</span>; <span class="mono">thoughtTokens</span> vs score <span class="mono">r=−0.033</span> (Carbon burned 9,760.9 avg th / 209.3s); 0/10 games hit a 55+ yd FG.</p>
+      </div>
+
+      <div class="card tinted left-green" style="padding:5px 7px;">
+        <h3>Engine v3 Replay Benchmark (Zero-Leakage)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Engine / Baseline</th>
+              <th class="tc">ATS</th>
+              <th class="tc">Algo</th>
+              <th class="tc">Chaos</th>
+              <th class="tc">tErr / Brier</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="b">V2 Baseline Ensemble</td><td class="tc">1–8–1</td><td class="tc">31.2</td><td class="tc">17.83</td><td class="tc mono">9.18 / —</td></tr>
+            <tr><td class="b">Market Consensus</td><td class="tc">—</td><td class="tc b">40.8</td><td class="tc">24.50</td><td class="tc mono">8.70 / 0.2543</td></tr>
+            <tr><td class="b">V3 Pass 1 (3/4, 2.0/2.5)</td><td class="tc">4–6–0</td><td class="tc b">38.1</td><td class="tc">26.33</td><td class="tc mono">8.80 / 0.2589</td></tr>
+            <tr><td class="b" style="color:#065f46;">V3 Pass 2 (4/4, 1.5/2.0)</td><td class="tc hi-win">4–5–1</td><td class="tc b">37.6</td><td class="tc hi-win">27.33</td><td class="tc mono hi-win">8.55 / 0.2539</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:3.5px;font-size:5.75pt;color:#475569;"><strong>Breakthroughs:</strong> Helium jumped <span class="mono">0–10 → 4–5–1 ATS</span> (43.7 algo, beating Market 40.8!); Carbon cut thinking tokens <span class="mono">−74.1%</span> &amp; latency <span class="mono">−67.6%</span>; 0 Rule 11-4-2 / 0 55+ FG spam; <span class="mono">consensusTrapFlag</span> hit 83.3% (5/6 chaos).</p>
+      </div>
+    </div>
+
+    <h2>
+      <span>3. Engine v3.0.0 Architecture Shipped &amp; Chrome-V8 Roadmap (v3 → v8)</span>
+      <span class="h2-tag">Full specs: <span class="mono">docs/ENGINE_ROADMAP_V3_TO_V8.md</span> · <span class="mono">docs/reports/ENGINE_V3_OUTLIER_FORENSICS.md</span></span>
+    </h2>
+
+    <div class="two-col">
+      <div class="card left-blue">
+        <h3>What Shipped in v3.0.0 ("Ignition")</h3>
+        <ul>
+          <li><strong>Two-Stage Market-Blind Pipeline (<span class="mono">--engine v3</span>):</strong> Stage 1 strips odds, line movement, market split &amp; contrarian hints to build an unanchored football prior (<span class="mono">fairSpread</span>, <span class="mono">fairTotal</span>, <span class="mono">winProbHome</span>, <span class="mono">turnoverRisk</span>, <span class="mono">volatilityTier</span>).</li>
+          <li><strong>Selective Edge Gate:</strong> Stage 2 reveals the market and diverges only when structural edge exceeds <span class="mono">--edge-gate 2.0</span> / <span class="mono">--total-gate 2.5</span>.</li>
+          <li><strong>Per-Model Tuning (<span class="mono">provider:model@level</span>):</strong> Routes Gemini/Vertex <span class="mono">thinkingLevel</span> and Claude CLI <span class="mono">--effort</span> per role (v2 remains default &amp; 100% backwards-compatible).</li>
+          <li><strong>Leakage Hardening:</strong> Verifier caught 17 residual embedded line strings; tightened <span class="mono">MARKET_LEAK_PATTERNS</span> across all 2026 slates (55/55 unit tests green).</li>
+          <li><strong>Anti-Herd Consensus v3:</strong> Emits <span class="mono">consensusTrapFlag</span> (caps LOCK → LEAN), <span class="mono">fairSpreadAvg</span>, <span class="mono">disagreementIndex</span>, and <span class="mono">edgeVsMarket</span>.</li>
+        </ul>
+      </div>
+      <div class="card left-violet">
+        <h3>V8-Style Iterative Release Path</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">Release</th>
+              <th style="width:44%;">Core Upgrade</th>
+              <th style="width:32%;">Target Gate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="b">v3 Ignition <span class="pill p-ok">LIVE</span></td><td>Market-blind 2-stage + edge gate</td><td>Beat v2 (+6.4 algo!)</td></tr>
+            <tr><td class="b">v4 Sparkplug <span class="pill p-blue">NEXT</span></td><td>Quantitative EPA / TWP priors</td><td><span class="mono">r(m,Vegas) &lt; 0.90</span></td></tr>
+            <tr><td class="b">v5 Maglev</td><td>Walk-forward Brier/ECE calibration</td><td>N ≥ 64 games, ECE ↓</td></tr>
+            <tr><td class="b">v6 Turbofan</td><td>T−90m inactives &amp; live delta refresh</td><td>Auto-update &lt; 2 min</td></tr>
+            <tr><td class="b">v7 Crossfire</td><td>Cross-provider adversarial debate</td><td>Cut herd SU &lt; 85%</td></tr>
+            <tr><td class="b">v8 Apex</td><td>Meta-stacking ensemble</td><td>≥54.5% ATS (N ≥ 160)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout light">
+      <strong>Honest Scientific Caveats Preserved on the Record:</strong> (1) Sample size <span class="mono">N=10</span> is directional only — Market Consensus still led overall algo score (40.8 vs 37.6) thanks to chalk margins (65.25 vs 53.00). (2) Margin correlation with Vegas remained high (<span class="mono">r=0.9537</span>, missing the <span class="mono">&lt;0.90</span> goal), proving pure LLM intuition needs <span class="mono">v4</span> quant EPA/TWP priors. (3) Pass 1/2 ran before the 4 W15 residual total-string regex fixes (documented in <span class="mono">v3-replay-benchmark.json</span>). (4) Neon over-corrected Under share to 10% at <span class="mono">1.5/2.0</span>, so CLI defaults remain <span class="mono">2.0/2.5</span>.
+    </div>
+
+    <h2>
+      <span>4. Next-Session Handoff &amp; Repository Sync State</span>
+      <span class="h2-tag">Ready to pick up cleanly in a fresh session · All background swarm workers terminated</span>
+    </h2>
+
+    <div class="callout">
+      <div>
+        <div style="color:#38bdf8;font-weight:900;font-size:6.3pt;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:2px;">Immediate Next-Session Actions</div>
+        1. <strong>Finish grading Week 15 (5 remaining games):</strong> Record final scores for <span class="mono">NYJ@ARI</span>, <span class="mono">DEN@LV</span>, <span class="mono">DAL@LAR</span>, <span class="mono">DET@MIN</span> (Sun), and <span class="mono">NE@KC</span> (MNF tonight, 8:15 PM ET), then run final Week 15 standings &amp; Anthony cheatsheet grading.<br />
+        2. <strong>First Live Engine v3 Slate:</strong> Prep the <strong>Week 16 Christmas slate</strong> using <span class="mono">--engine v3 --edge-gate 2.0 --total-gate 2.5</span> with <span class="mono">vertex:gemini-4-carbon@medium</span> and <span class="mono">claude-cli:opus@high</span>.<br />
+        3. <strong>Kick off v4 Sparkplug:</strong> Wire verified team EPA/play &amp; QB turnover-worthy-play rates into Stage 1 priors to break <span class="mono">r(m,Vegas) &lt; 0.90</span>.
+      </div>
+      <div style="border-left:1px solid #334155;padding-left:10px;">
+        <div style="color:#34d399;font-weight:900;font-size:6.2pt;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:2px;">Closeout &amp; Sync Verification</div>
+        • <strong>nfl-game-scout:</strong> Clean &amp; pushed to <span class="mono">origin/main</span> (tag <span class="mono">v3.0.0</span>)<br />
+        • <strong>Live Arena:</strong> <span class="mono">thescottyb.github.io/nfl-game-scout/</span><br />
+        • <strong>Tests:</strong> <span class="mono">validate → OK</span> · <span class="mono">55/55 unit tests PASS</span><br />
+        • <strong>richmondgeneral:</strong> Untouched (other active store sessions)<br />
+        • <strong>Swarm &amp; Chat:</strong> 6/6 workers closed; session archived
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · Session Closeout Report (Dec 20–21, 2026) · <span class="mono">v3.0.0 "Ignition"</span> · Synced to <span class="mono">origin/main</span></span>
+    <span>Printed on Epson ET-3750 · Page 1 of 1</span>
+  </div>
+</div>
+</body>
+</html>
