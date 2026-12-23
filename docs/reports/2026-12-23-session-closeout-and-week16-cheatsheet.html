@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NFL Game Scout — Session Closeout &amp; Week 16 Christmas Cheatsheet (Dec 22–23, 2026)</title>
+<style>
+@page {
+  size: letter portrait;
+  margin: 0.22in 0.25in;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+  background: #ffffff;
+  font-size: 6.75pt;
+  line-height: 1.24;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  width: 100%;
+  height: 10.50in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  page-break-after: always;
+}
+.page:last-child { page-break-after: auto; }
+.content { flex: 1 1 auto; display: flex; flex-direction: column; gap: 4.5px; }
+
+.masthead {
+  background: linear-gradient(135deg, #0b1220 0%, #0f172a 60%, #1e293b 100%);
+  color: #f8fafc;
+  padding: 9px 13px;
+  border-radius: 5px;
+  border-bottom: 3.5px solid #0284c7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.masthead.xmas {
+  border-bottom-color: #059669;
+  background: linear-gradient(135deg, #071917 0%, #0f172a 58%, #2a1215 100%);
+}
+.mh-kicker {
+  font-size: 5.8pt;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 2px;
+}
+.masthead.xmas .mh-kicker { color: #34d399; }
+.masthead h1 {
+  font-size: 12.2pt;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: #ffffff;
+}
+.mh-sub { font-size: 6.25pt; color: #cbd5e1; margin-top: 2px; }
+.mh-right {
+  text-align: right;
+  font-size: 6.0pt;
+  color: #e2e8f0;
+  line-height: 1.38;
+  white-space: nowrap;
+}
+.mh-badge {
+  display: inline-block;
+  background: #059669;
+  color: #ffffff;
+  font-size: 5.75pt;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2.2px 7px;
+  border-radius: 3px;
+  margin-bottom: 2.5px;
+}
+.mh-badge.red { background: #b91c1c; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.kpi {
+  border: 0.9px solid #cbd5e1;
+  border-top: 3px solid #0284c7;
+  border-radius: 4px;
+  padding: 4.6px 6px;
+  background: #f8fafc;
+}
+.kpi.green  { border-top-color: #059669; }
+.kpi.violet { border-top-color: #7c3aed; }
+.kpi.orange { border-top-color: #ea580c; }
+.kpi.amber  { border-top-color: #d97706; }
+.kpi.red    { border-top-color: #dc2626; }
+.kpi-lbl { font-size: 5.25pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; }
+.kpi-val { font-size: 9.0pt; font-weight: 900; color: #0f172a; line-height: 1.12; margin-top: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi-sub { font-size: 5.3pt; color: #64748b; margin-top: 1px; line-height: 1.16; }
+
+h2 {
+  font-size: 7.75pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #0f172a;
+  border-left: 3.5px solid #0284c7;
+  padding: 0.5px 0 0.5px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+h2.green  { border-left-color: #059669; }
+h2.violet { border-left-color: #7c3aed; }
+h2.amber  { border-left-color: #d97706; }
+h2.red    { border-left-color: #dc2626; }
+h2 .h2-tag { font-size: 5.45pt; font-weight: 700; color: #475569; text-transform: none; letter-spacing: 0.015em; }
+
+table { width: 100%; border-collapse: collapse; }
+th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 5.5pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 3.1px 4px;
+  text-align: left;
+  border: 0.7px solid #0f172a;
+}
+td {
+  padding: 2.25px 4px;
+  border: 0.7px solid #cbd5e1;
+  vertical-align: middle;
+  font-size: 5.8pt;
+  line-height: 1.18;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+tr.tier-band td {
+  background: #e2e8f0 !important;
+  color: #0f172a;
+  font-size: 5.3pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2.0px 4.5px;
+}
+tr.split-row td { background: #fffbeb !important; }
+.tc { text-align: center; font-variant-numeric: tabular-nums; }
+.tr { text-align: right; font-variant-numeric: tabular-nums; }
+.b { font-weight: 800; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 5.35pt; }
+.muted { color: #64748b; }
+.hi-win { background: #dcfce7 !important; color: #166534; font-weight: 900; }
+.hi-best { background: #dbeafe !important; color: #1e40af; font-weight: 900; }
+a { color: #0369a1; text-decoration: none; }
+
+.pill {
+  display: inline-block;
+  padding: 0.9px 3.8px;
+  border-radius: 2.5px;
+  font-size: 4.95pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 0.65px solid transparent;
+}
+.p-ok     { background: #dcfce7; color: #166534; border-color: #86efac; }
+.p-blue   { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.p-violet { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
+.p-orange { background: #ffedd5; color: #9a3412; border-color: #fdba74; }
+.p-amber  { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.p-red    { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.p-slate  { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.card {
+  border: 0.95px solid #cbd5e1;
+  border-radius: 4.5px;
+  padding: 4.8px 7.5px;
+  background: #ffffff;
+  font-size: 5.9pt;
+  line-height: 1.24;
+}
+.card.tinted { background: #f8fafc; }
+.card.left-blue   { border-left: 3.5px solid #0284c7; }
+.card.left-green  { border-left: 3.5px solid #059669; }
+.card.left-amber  { border-left: 3.5px solid #d97706; }
+.card.left-violet { border-left: 3.5px solid #7c3aed; }
+.card.left-red    { border-left: 3.5px solid #dc2626; }
+.card h3 {
+  font-size: 6.35pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  margin-bottom: 3px;
+  border-bottom: 0.85px solid #e2e8f0;
+  padding-bottom: 1.5px;
+}
+.card ul, .card ol { margin-left: 11px; }
+.card li { margin-bottom: 2.2px; }
+
+.callout {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-left: 4px solid #38bdf8;
+  border-radius: 4px;
+  padding: 4.8px 8.5px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 12px;
+  font-size: 5.75pt;
+  line-height: 1.24;
+}
+.callout.light {
+  background: #fffbeb;
+  color: #1e293b;
+  border: 0.9px solid #fcd34d;
+  border-left: 3.5px solid #d97706;
+  display: block;
+  padding: 5.5px 8.5px;
+  font-size: 5.9pt;
+  line-height: 1.28;
+}
+
+.footer {
+  flex: 0 0 auto;
+  border-top: 0.9px solid #cbd5e1;
+  padding-top: 2.5px;
+  margin-top: 2px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 5.4pt;
+  color: #64748b;
+  white-space: nowrap;
+  gap: 8px;
+}
+.footer strong { color: #334155; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: SESSION CLOSEOUT ==================== -->
+<div class="page">
+  <div class="content">
+    <div class="masthead">
+      <div>
+        <div class="mh-kicker">NFL Game Scout · Session Archive, Benchmarks &amp; Linear Sync</div>
+        <h1>Session Closeout Report — W15 Final, W16 v3 &amp; Mistral Pilot</h1>
+        <div class="mh-sub">Complete record of Week 15 final grading, Week 16 Christmas 5-model slate, 10 Studio v3 Shorts, Mistral Large 4 pilot, and Linear P-RGO-63 · Dec 22–23, 2026</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge">All Systems Synced</div><br />
+        Closed: <strong>Wed, Dec 23, 2026 · 11:55 AM CT</strong><br />
+        Repo: <span class="mono" style="color:#e2e8f0;">TheScottyB/nfl-game-scout</span>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi green">
+        <div class="kpi-lbl">Head Commit</div>
+        <div class="kpi-val">61e3725</div>
+        <div class="kpi-sub">origin/main · tag v3.0.0</div>
+      </div>
+      <div class="kpi orange">
+        <div class="kpi-lbl">Week 15 Graded</div>
+        <div class="kpi-val">15 / 15</div>
+        <div class="kpi-sub">60/60 scores · Opus #1 (42.3)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Week 16 Slate</div>
+        <div class="kpi-val">16 / 16</div>
+        <div class="kpi-sub">80/80 picks · 5 models · v3.0.0</div>
+      </div>
+      <div class="kpi violet">
+        <div class="kpi-lbl">Studio v3 Shorts</div>
+        <div class="kpi-val">10 / 10 Live</div>
+        <div class="kpi-sub">Public YT · Audio+Grid QA PASS</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-lbl">Mistral Pilot</div>
+        <div class="kpi-val">~€0.80 / €10</div>
+        <div class="kpi-sub">619,619 tok est. · r=0.9184</div>
+      </div>
+      <div class="kpi green">
+        <div class="kpi-lbl">Tests &amp; Linear</div>
+        <div class="kpi-val">57 / 57 PASS</div>
+        <div class="kpi-sub">P-RGO-63 · 4 MS · 10 Issues</div>
+      </div>
+    </div>
+
+    <h2>1. Deliverables, Commits &amp; Release Trail <span class="h2-tag">Verified on origin/main, YouTube Data API v3, and Linear RGO</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:23%;">Workstream</th>
+          <th style="width:12%;">Commit / ID</th>
+          <th style="width:28%;">Primary Files / Destination</th>
+          <th style="width:37%;">Verified Outcome &amp; QA Proof</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="b">Week 15 Final Grading (15/15) + W14 MNF / W15 TNF</td>
+          <td class="mono">8ce1525</td>
+          <td class="mono">docs/data/2026-week15-weekend.json<br/>2026-week14-mnf-week15-tnf.json</td>
+          <td>Graded final 5 games (<span class="mono">NYJ 35-14 ARI</span>, <span class="mono">DEN 31-30 LV</span>, <span class="mono">LAR 30-23 DAL</span>, <span class="mono">DET 27-24 MIN</span>, <span class="mono">NE 23-20 KC</span>) + W14 MNF/W15 TNF. Scoped frozen-10 test in <span class="mono">test_engine_v3.py</span>.</td>
+        </tr>
+        <tr>
+          <td class="b">Week 16 Christmas Slate (Engine v3.0.0)</td>
+          <td class="mono">8ce1525</td>
+          <td class="mono">docs/data/2026-week16-christmas.json<br/>docs/data/slates.json</td>
+          <td>All 16 games (Thu Dec 24–Mon Dec 28; 9 national + 7 regional Quick Picks), 0 <span class="mono">MARKET_LEAK_PATTERNS</span> hits, verified post-W15 records, QBs, Football Zebras refs, and 22 TTS pronunciations.</td>
+        </tr>
+        <tr>
+          <td class="b">Studio v3 YouTube Shorts (10/10 Public)</td>
+          <td class="mono">8ce1525</td>
+          <td class="mono">shorts/YOUTUBE_WEEK16_UPLOAD_KIT.md<br/>shorts/output/studio_manifest.json</td>
+          <td>Single-voice Vertex TTS (<span class="mono">--tts-workers 1</span>), 2K art, Lyria music, Omni 720p motion. Independent .mp3 + 4×4 storyboard QA caught &amp; fixed <span class="mono">rams-at-seahawks</span> soccer-ball frame pre-upload.</td>
+        </tr>
+        <tr>
+          <td class="b">Mistral Large 4 5th-Provider Pilot</td>
+          <td class="mono">61e3725</td>
+          <td class="mono">scripts/arena_cli.py · tests/test_engine_v3.py<br/>benchmarks/v3-replay-mistral-pilot.json</td>
+          <td>Added native <span class="mono">mistral:&lt;model&gt;@low|medium|high</span> (macOS Keychain <span class="mono">MISTRAL_API_KEY</span>, thinking-block stripping). 0 failures on W15 15g replay &amp; W16 16g live (now <strong>80/80</strong> locked picks).</td>
+        </tr>
+        <tr>
+          <td class="b">Linear Project &amp; Progress Sync</td>
+          <td class="mono">P-RGO-63</td>
+          <td class="mono">Team RGO · Initiative I-27 (Labs)<br/>RGO-1102..RGO-1111 + Update</td>
+          <td>Moved to <strong>In Progress</strong> (<span class="mono">onTrack</span>, 36.4%), 4 milestones, 4 Done / 1 Todo / 5 Backlog issues, reminder on <span class="mono">RGO-1106</span> for <strong>Tue Dec 29 9:00 AM CT</strong>. <span class="mono">RGO-867</span> preserved untouched.</td>
+        </tr>
+        <tr>
+          <td class="b">Session Closeout &amp; W16 Cheatsheet PDF</td>
+          <td class="mono">this report</td>
+          <td class="mono">docs/reports/2026-12-23-session-closeout-and-week16-cheatsheet.pdf</td>
+          <td>2-page Letter Portrait summary &amp; printable Week 16 5-model cheatsheet. Visually QA'd via rendered PNGs prior to commit &amp; push (zero physical printing requested).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="green">2. Final Verified Week 15 Standings (15/15 Games · 60/60 Rubric Scores) <span class="h2-tag">Pre-kickoff locked receipts · Rubric caps 20/20/15/15/15/15</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">Model</th>
+          <th class="tc" style="width:11%;">SU (W-L-T)</th>
+          <th class="tc" style="width:10%;">ATS</th>
+          <th class="tc" style="width:10%;">O/U</th>
+          <th class="tc" style="width:12%;">Total / Avg</th>
+          <th class="tc" style="width:13%;">mErr / tErr</th>
+          <th class="tc" style="width:10%;">Best / Worst</th>
+          <th style="width:10%;">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="b hi-win">1. Claude Opus 5.5 <span class="mono muted">(claude-opus-5-5)</span></td>
+          <td class="tc b">7–7–1</td>
+          <td class="tc">4–11–0</td>
+          <td class="tc">7–8–0</td>
+          <td class="tc b">634 (42.3)</td>
+          <td class="tc">10.33 / 8.87</td>
+          <td class="tc">72 / 12</td>
+          <td class="tc"><span class="pill p-ok">Winner</span></td>
+        </tr>
+        <tr>
+          <td class="b">2. Gemini 4 Neon <span class="mono muted">(gemini-4-neon)</span></td>
+          <td class="tc">6–8–1</td>
+          <td class="tc">4–11–0</td>
+          <td class="tc">7–8–0</td>
+          <td class="tc b">605 (40.3)</td>
+          <td class="tc">10.93 / 8.80</td>
+          <td class="tc">73 / 10</td>
+          <td class="tc"><span class="pill p-blue">#2</span></td>
+        </tr>
+        <tr>
+          <td class="b">3. Gemini Helium <span class="mono muted">(gemini-helium)</span></td>
+          <td class="tc">6–8–1</td>
+          <td class="tc">2–13–0</td>
+          <td class="tc">7–8–0</td>
+          <td class="tc b">593 (39.5)</td>
+          <td class="tc">11.13 / 9.00</td>
+          <td class="tc">75 / 10</td>
+          <td class="tc"><span class="pill p-slate">#3</span></td>
+        </tr>
+        <tr>
+          <td class="b">4. Gemini 4 Carbon <span class="mono muted">(gemini-4-carbon)</span></td>
+          <td class="tc">6–8–1</td>
+          <td class="tc">4–11–0</td>
+          <td class="tc">6–9–0</td>
+          <td class="tc b">580 (38.7)</td>
+          <td class="tc">11.27 / 8.87</td>
+          <td class="tc">76 / 10</td>
+          <td class="tc"><span class="pill p-slate">#4</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="font-size:5.65pt; color:#475569; padding:0 2px;">
+      <strong>Also graded in <span class="mono">2026-week14-mnf-week15-tnf.json</span> (<span class="mono">gemini-3-1-pro</span>):</strong>
+      W14 MNF <span class="mono">steelers-at-jaguars</span> (JAX 27–9 PIT): <strong>54/100</strong> ·
+      W15 TNF <span class="mono">49ers-at-chargers</span> (SF 31–21 LAC): <strong>67/100</strong>.
+      Gate 1 verifier caught &amp; fixed 1 ATS rubric flip (<span class="mono">DEN -6.5</span> L on Opus) + 3 box-score stat nits before commit.
+    </div>
+
+    <h2 class="violet">3. Mistral Large 4 Pilot — Zero-Leakage W15 Replay &amp; Spend <span class="h2-tag">docs/data/benchmarks/v3-replay-mistral-pilot.json · google_search=False</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%;">Scope / Model</th>
+          <th class="tc" style="width:9%;">SU</th>
+          <th class="tc" style="width:9%;">ATS</th>
+          <th class="tc" style="width:9%;">O/U</th>
+          <th class="tc" style="width:8%;">Algo</th>
+          <th class="tc" style="width:8%;">Chaos</th>
+          <th class="tc" style="width:11%;">mErr / tErr</th>
+          <th class="tc" style="width:8%;">Brier</th>
+          <th class="tc" style="width:10%;">r(m,V) / U%</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="b hi-best">All 15g — Mistral Large 4 (v3)</td>
+          <td class="tc">6–8–1</td>
+          <td class="tc">3–10–2</td>
+          <td class="tc">7–8–0</td>
+          <td class="tc b">36.93</td>
+          <td class="tc b">19.38</td>
+          <td class="tc b">9.93 / 9.27</td>
+          <td class="tc">0.2823</td>
+          <td class="tc">0.9405 / 20%</td>
+        </tr>
+        <tr>
+          <td>All 15g — V2 Baseline (4m Ens)</td>
+          <td class="tc">6–8–1</td>
+          <td class="tc">3–11–1</td>
+          <td class="tc">7–8–0</td>
+          <td class="tc">35.53</td>
+          <td class="tc">15.50</td>
+          <td class="tc">10.92 / 8.88</td>
+          <td class="tc muted">—</td>
+          <td class="tc">0.9443 / 73%</td>
+        </tr>
+        <tr>
+          <td class="b">Frozen 10g — Mistral Large 4 (v3)</td>
+          <td class="tc">3–6–1</td>
+          <td class="tc">2–6–2</td>
+          <td class="tc">3–7–0</td>
+          <td class="tc b">32.20</td>
+          <td class="tc">20.00</td>
+          <td class="tc">10.10 / 10.70</td>
+          <td class="tc">0.2738</td>
+          <td class="tc hi-win">0.9184 / 20%</td>
+        </tr>
+        <tr>
+          <td>Frozen 10g — V2 Baseline (4m Ens)</td>
+          <td class="tc">3–6–1</td>
+          <td class="tc">1–8–1</td>
+          <td class="tc">5–5–0</td>
+          <td class="tc">31.20</td>
+          <td class="tc">17.83</td>
+          <td class="tc">11.47 / 9.18</td>
+          <td class="tc muted">—</td>
+          <td class="tc">0.9482 / 80%</td>
+        </tr>
+        <tr>
+          <td>Frozen 10g — V3 Pass 1 (3m Ens)</td>
+          <td class="tc">3–6–1</td>
+          <td class="tc">4–6–0</td>
+          <td class="tc">6–4–0</td>
+          <td class="tc">38.10</td>
+          <td class="tc">26.33</td>
+          <td class="tc">9.93 / 8.80</td>
+          <td class="tc">0.2589</td>
+          <td class="tc">0.9467 / 50%</td>
+        </tr>
+        <tr>
+          <td>Frozen 10g — V3 Pass 2 (4m Ens)</td>
+          <td class="tc">3–6–1</td>
+          <td class="tc">4–5–1</td>
+          <td class="tc">5–5–0</td>
+          <td class="tc">37.60</td>
+          <td class="tc">27.33</td>
+          <td class="tc">9.85 / 8.55</td>
+          <td class="tc">0.2539</td>
+          <td class="tc">0.9537 / 40%</td>
+        </tr>
+        <tr>
+          <td>Frozen 10g — Market Consensus</td>
+          <td class="tc">4–5–1</td>
+          <td class="tc muted">—</td>
+          <td class="tc muted">—</td>
+          <td class="tc b">40.80</td>
+          <td class="tc">24.50</td>
+          <td class="tc">9.15 / 8.70</td>
+          <td class="tc">0.2543</td>
+          <td class="tc">1.0000 / —</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="two-col">
+      <div class="card tinted left-violet">
+        <h3>Pilot Key Takeaways &amp; Honest Caveats</h3>
+        <ul>
+          <li><strong>Cross-provider diversity win:</strong> Solo Mistral posted <span class="mono">r(m, Vegas) = 0.9184</span> on the frozen 10-game slice — the <strong>lowest Vegas-margin correlation</strong> of any model across Pass 1 &amp; Pass 2.</li>
+          <li><strong>Beat V2 solo:</strong> +1.40 algo / −0.99 mErr on all 15 games; +1.00 algo / −1.37 mErr on frozen 10; <strong>0 Rule 11-4-2</strong> &amp; <strong>0 55+ yd FG</strong> spam.</li>
+          <li><strong>Over-bias watch:</strong> W15 replay leaned 80% Over (20% Under), though live W16 settled balanced at <strong>37.5% Under (6/16)</strong>.</li>
+        </ul>
+      </div>
+      <div class="card tinted left-amber">
+        <h3>Token Usage &amp; €10.00 Pilot Budget Estimate</h3>
+        <ul>
+          <li><strong>W15 replay (15g):</strong> <span class="mono">127,793</span> in + <span class="mono">114,741</span> out (<span class="mono">100,925</span> thought) = <strong>242,534 tok</strong> (~$0.3304)</li>
+          <li><strong>W16 live (16g):</strong> <span class="mono">117,741</span> in + <span class="mono">132,326</span> out (<span class="mono">118,519</span> thought) = <strong>250,067 tok</strong> (~$0.3603)</li>
+          <li><strong>Canceled partial (8g):</strong> <span class="mono">127,018</span> tok (~$0.1721) · <strong>Persisted JSON: 492,601 tok</strong></li>
+          <li><strong>Total Est. Spend:</strong> <strong>619,619 tok ≈ $0.86 USD (~€0.80)</strong> · <strong>~€9.20+ remaining</strong> (~$0.70/$2.10 per 1M published rate; billing console authoritative).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="amber">4. Linear P-RGO-63 Architecture &amp; Roadmap (v3 → v8) <span class="h2-tag">Team RGO · Initiative I-27 (Labs) · In Progress · onTrack</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%;">Linear ID</th>
+          <th style="width:36%;">Milestone / Issue Title</th>
+          <th class="tc" style="width:10%;">Status</th>
+          <th class="tc" style="width:9%;">Priority</th>
+          <th style="width:33%;">Target / Exit Gate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono b">RGO-1102..1105</td>
+          <td>W15 Final Grading · Engine v3.0.0 · W16 + 10 Shorts · Mistral Pilot</td>
+          <td class="tc"><span class="pill p-ok">4 Done</span></td>
+          <td class="tc">High/Med</td>
+          <td>Milestone 1 (<span class="mono">2026-12-23</span>) — 100% shipped</td>
+        </tr>
+        <tr>
+          <td class="mono b">RGO-1106</td>
+          <td>Grade Week 16 Christmas slate (16/16 games, 80/80 v3.0.0 picks) post-MNF</td>
+          <td class="tc"><span class="pill p-blue">Todo</span></td>
+          <td class="tc">High</td>
+          <td><strong>Due 2026-12-29</strong> · Reminder set 9:00 AM CT</td>
+        </tr>
+        <tr>
+          <td class="mono b">RGO-1107</td>
+          <td>Engine v4.0.0 "Sparkplug": quant EPA / TWP feature pipeline</td>
+          <td class="tc"><span class="pill p-slate">Backlog</span></td>
+          <td class="tc">Medium</td>
+          <td>&ge;95% fill, chaos mErr −1.0+ pt, ROC-AUC &ge;0.65 (N&ge;32)</td>
+        </tr>
+        <tr>
+          <td class="mono b">RGO-1108..1111</td>
+          <td>v5 Maglev · v6 Turbofan · v7 Crossfire · v8 Apex</td>
+          <td class="tc"><span class="pill p-slate">Backlog</span></td>
+          <td class="tc">Med/Low</td>
+          <td>Brier &le;0.215 → T-90m live → debate → &ge;54.5% ATS (N&ge;200)</td>
+        </tr>
+        <tr>
+          <td class="mono b">RGO-867</td>
+          <td><em>Four notes left over from the 27 Nov review (preserved untouched)</em></td>
+          <td class="tc"><span class="pill p-slate">Backlog</span></td>
+          <td class="tc">Low</td>
+          <td>Kept open (incl. ungraded Black Friday <span class="mono">DEN@PIT</span>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div>
+        <strong style="color:#38bdf8; text-transform:uppercase; font-size:5.7pt; letter-spacing:0.06em;">Next-Session Handoff (Tue Dec 29, 2026 · Post-MNF)</strong><br />
+        1. Grade all <strong>16 Week 16 games (80 locked picks)</strong> after MNF <span class="mono">NYG@DET</span> (Mon Dec 28, 8:15 PM ET).<br />
+        2. Audit <span class="mono">consensusTrapFlag</span> (12 flagged games), 3 SU splits (<span class="mono">GB@CHI</span>, <span class="mono">CLE@BAL</span>, <span class="mono">NE@NYJ</span>), and Mistral Large 4 vs. frontier 4.<br />
+        3. Decide Mistral promotion to canonical 5-model lineup, then start <strong>RGO-1107 (v4.0.0 Sparkplug)</strong>.
+      </div>
+      <div>
+        <strong style="color:#34d399; text-transform:uppercase; font-size:5.7pt; letter-spacing:0.06em;">Repository &amp; Hygiene Verification</strong><br />
+        • <span class="mono">nfl-game-scout</span>: Clean, synced (<span class="mono">61e3725</span> + this PDF)<br />
+        • Live Arena: <span class="mono">thescottyb.github.io/nfl-game-scout/</span><br />
+        • Validation: <span class="mono">arena_cli validate</span> OK · <strong>57/57</strong> unit tests PASS<br />
+        • Secrets: Keychain only (<span class="mono">MISTRAL_API_KEY</span>) · 0 repo leaks
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · Session Closeout Report (Dec 22–23, 2026) · Engine v3.0.0 "Ignition" + Mistral Large 4 Pilot</span>
+    <span>Linear: <span class="mono">P-RGO-63</span> · GitHub: <span class="mono">TheScottyB/nfl-game-scout</span></span>
+    <span><strong>Page 1 of 2</strong></span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: WEEK 16 CHRISTMAS CHEATSHEET ==================== -->
+<div class="page">
+  <div class="content">
+    <div class="masthead xmas">
+      <div>
+        <div class="mh-kicker">Week 16 Christmas Week · Printable Game-Day Reference Sheet</div>
+        <h1>Week 16 5-Model Engine v3.0.0 Cheatsheet</h1>
+        <div class="mh-sub">All 16 matchups (Thu Dec 24 – Mon Dec 28, 2026) · 9 National + 7 Regional Quick Picks · 80 locked pre-kickoff predictions (Helium, Neon, Carbon, Opus &amp; Mistral Large 4)</div>
+      </div>
+      <div class="mh-right">
+        <div class="mh-badge red">Christmas 2026 · Locked</div><br />
+        Lines as of: <strong>Dec 22–23, 2026</strong><br />
+        Arena: <span class="mono" style="color:#e2e8f0;">thescottyb.github.io/nfl-game-scout/</span>
+      </div>
+    </div>
+
+    <div class="three-col">
+      <div class="card tinted left-amber">
+        <h3>3 SU Split Games (Watchlist)</h3>
+        <ul>
+          <li><strong>GB @ CHI (Fri 1p):</strong> <span class="mono">CHI 4/5 LEAN TRAP</span> (1 model GB; avg 21.8–23.0).</li>
+          <li><strong>CLE @ BAL (Sun 1p):</strong> <span class="mono">CLE 3/5 LEAN</span> — <em>Mistral broke 2/4 TOSS-UP!</em></li>
+          <li><strong>NE @ NYJ (Sun 1p):</strong> <span class="mono">NE 4/5 LEAN</span> (1 model NYJ; avg 22.6–21.4).</li>
+        </ul>
+      </div>
+      <div class="card tinted left-violet">
+        <h3>Mistral Contrarian / Gate Signals</h3>
+        <ul>
+          <li><strong>BUF -3.5</strong> &amp; <strong>CIN -7.5</strong>: Only model laying chalk (4/4 others took dogs).</li>
+          <li><strong>TEN @ LV Over 51.5:</strong> Only model on Over (4/4 others took Under).</li>
+          <li><strong>SF @ KC:</strong> Pure <strong>PASS / PASS</strong> inside selective edge gates.</li>
+        </ul>
+      </div>
+      <div class="card tinted left-green">
+        <h3>Slate Structure &amp; Consensus Traps</h3>
+        <ul>
+          <li><strong>2 True LOCKs (5/5, no trap):</strong> <span class="mono">CIN @ IND</span> &amp; <span class="mono">NYG @ DET</span>.</li>
+          <li><strong>12 Trap Flags:</strong> Crowded &le;6.5-pt favs capped <span class="mono">LOCK → LEAN</span>.</li>
+          <li><strong>Mistral gates:</strong> 6/16 spread · 11/16 total · 6/16 Under (37.5%).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="green">All 16 Week 16 Matchups — 5-Model Consensus &amp; Mistral Pilot <span class="h2-tag">Amber rows = SU splits · TRAP = v3.0.0 crowded favorite cap</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:13%;">Day / Time (ET)</th>
+          <th style="width:7%;">Net</th>
+          <th style="width:17%;">Matchup (Post-W15)</th>
+          <th class="tc" style="width:10%;">Spread / O-U</th>
+          <th class="tc" style="width:16%;">5-Model Consensus</th>
+          <th class="tc" style="width:7%;">Avg Sc</th>
+          <th class="tc" style="width:8%;">Mistral Sc</th>
+          <th class="tc" style="width:11%;">Mistral Edges</th>
+          <th class="tc" style="width:11%;">YT Short ID</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="tier-band"><td colspan="9">National Marquee Slate — 9 Individual Studio v3 YouTube Shorts (2K Art + Omni 720p Motion + Vertex Single-Voice)</td></tr>
+        <tr>
+          <td class="b">Thu 12/24 · 8:15p</td>
+          <td>Prime</td>
+          <td><strong>HOU</strong> (5-9) @ PHI (4-10)</td>
+          <td class="tc">HOU -6.5 / 36.5</td>
+          <td class="tc"><span class="b">HOU 5/5</span> <span class="pill p-blue">LEAN</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">19.8-16.6</td>
+          <td class="tc mono b">HOU 20-17</td>
+          <td class="tc mono">PHI +6.5 / O36.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/cb2MzsnyG3I">cb2MzsnyG3I</a></td>
+        </tr>
+        <tr class="split-row">
+          <td class="b">Fri 12/25 · 1:00p</td>
+          <td>Netflix</td>
+          <td>GB (8-6) @ <strong>CHI</strong> (11-3)</td>
+          <td class="tc">CHI -3.5 / 48.5</td>
+          <td class="tc"><span class="b">CHI 4/5</span> <span class="pill p-amber">SPLIT</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">21.8-23.0</td>
+          <td class="tc mono b">CHI 21-24</td>
+          <td class="tc mono">PASS / U48.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/KgWXHFHrWfQ">KgWXHFHrWfQ</a></td>
+        </tr>
+        <tr>
+          <td class="b">Fri 12/25 · 4:30p</td>
+          <td>Netflix</td>
+          <td><strong>BUF</strong> (12-2) @ DEN (11-3)</td>
+          <td class="tc">BUF -3.5 / 52.5</td>
+          <td class="tc"><span class="b">BUF 5/5</span> <span class="pill p-blue">LEAN</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">27.4-24.2</td>
+          <td class="tc mono b">BUF 28-23</td>
+          <td class="tc mono">BUF -3.5* / U52.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/cY9jF2fF_mA">cY9jF2fF_mA</a></td>
+        </tr>
+        <tr>
+          <td class="b">Fri 12/25 · 8:15p</td>
+          <td>FOX</td>
+          <td>LAR (8-6) @ <strong>SEA</strong> (9-5)</td>
+          <td class="tc">SEA -3.5 / 40.5</td>
+          <td class="tc"><span class="b">SEA 5/5</span> <span class="pill p-blue">LEAN</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">20.8-23.4</td>
+          <td class="tc mono b">SEA 20-23</td>
+          <td class="tc mono">PASS / O40.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/AO8sRnezkAA">AO8sRnezkAA</a></td>
+        </tr>
+        <tr>
+          <td class="b">Sat 12/26 · 4:30p</td>
+          <td>NFLN</td>
+          <td><strong>CIN</strong> (9-5) @ IND (4-10)</td>
+          <td class="tc">CIN -7.5 / 53.5</td>
+          <td class="tc"><span class="b">CIN 5/5</span> <span class="pill p-ok">LOCK</span></td>
+          <td class="tc mono">27.4-21.0</td>
+          <td class="tc mono b">CIN 28-21</td>
+          <td class="tc mono">CIN -7.5* / U53.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/MEfYuuLYohw">MEfYuuLYohw</a></td>
+        </tr>
+        <tr>
+          <td class="b">Sat 12/26 · 8:00p</td>
+          <td>NFLN</td>
+          <td>WAS (6-7-1) @ <strong>MIN</strong> (10-4)</td>
+          <td class="tc">MIN -6.5 / 42.5</td>
+          <td class="tc"><span class="b">MIN 5/5</span> <span class="pill p-blue">LEAN</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">18.2-25.4</td>
+          <td class="tc mono b">MIN 19-27</td>
+          <td class="tc mono">MIN -6.5 / O42.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/widpTSleH7M">widpTSleH7M</a></td>
+        </tr>
+        <tr>
+          <td class="b">Sun 12/27 · 4:25p</td>
+          <td>CBS</td>
+          <td><strong>SF</strong> (13-1) @ KC (9-5)</td>
+          <td class="tc">SF -2.5 / 47.5</td>
+          <td class="tc"><span class="b">SF 5/5</span> <span class="pill p-blue">LEAN</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">24.0-22.0</td>
+          <td class="tc mono b">SF 25-21</td>
+          <td class="tc mono">PASS / PASS</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/3qFVFRZFJEk">3qFVFRZFJEk</a></td>
+        </tr>
+        <tr>
+          <td class="b">Sun 12/27 · 8:20p</td>
+          <td>NBC</td>
+          <td><strong>JAX</strong> (10-4) @ DAL (5-9)</td>
+          <td class="tc">JAX -3.5 / 54.0</td>
+          <td class="tc"><span class="b">JAX 5/5</span> <span class="pill p-blue">LEAN</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">25.2-22.4</td>
+          <td class="tc mono b">JAX 26-22</td>
+          <td class="tc mono">JAX -3.5 / U54.0</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/ZkgF31g-idU">ZkgF31g-idU</a></td>
+        </tr>
+        <tr>
+          <td class="b">Mon 12/28 · 8:15p</td>
+          <td>ESPN</td>
+          <td>NYG (8-5-1) @ <strong>DET</strong> (11-3)</td>
+          <td class="tc">DET -5.5 / 50.5</td>
+          <td class="tc"><span class="b">DET 5/5</span> <span class="pill p-ok">LOCK</span></td>
+          <td class="tc mono">20.0-27.0</td>
+          <td class="tc mono b">DET 20-27</td>
+          <td class="tc mono">DET -5.5 / U50.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/M-U6F5HoSRw">M-U6F5HoSRw</a></td>
+        </tr>
+
+        <tr class="tier-band"><td colspan="9">Sunday Regional Slate — 7 Games Bundled in Quick Picks Short (<a href="https://youtube.com/shorts/tlhGJIOr5Dg">youtube.com/shorts/tlhGJIOr5Dg</a>)</td></tr>
+        <tr>
+          <td>Sun 12/27 · 1:00p</td>
+          <td>CBS</td>
+          <td><strong>TB</strong> (5-9) @ ATL (4-10)</td>
+          <td class="tc">TB -2.5 / 42.5</td>
+          <td class="tc"><span class="b">TB 5/5</span> <span class="pill p-blue">LEAN</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">23.0-19.6</td>
+          <td class="tc mono b">TB 24-20</td>
+          <td class="tc mono">TB -2.5 / O42.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/tlhGJIOr5Dg">Quick Picks</a></td>
+        </tr>
+        <tr class="split-row">
+          <td>Sun 12/27 · 1:00p</td>
+          <td>CBS</td>
+          <td><strong>CLE</strong> (8-6) @ BAL (4-9-1)</td>
+          <td class="tc">BAL -2.5 / 40.5</td>
+          <td class="tc"><span class="b">CLE 3/5</span> <span class="pill p-amber">SPLIT</span></td>
+          <td class="tc mono">18.6-17.8</td>
+          <td class="tc mono b">CLE 20-17</td>
+          <td class="tc mono">CLE +2.5 / U40.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/tlhGJIOr5Dg">Quick Picks</a></td>
+        </tr>
+        <tr>
+          <td>Sun 12/27 · 1:00p</td>
+          <td>FOX</td>
+          <td><strong>LAC</strong> (2-12) @ MIA (1-13)</td>
+          <td class="tc">LAC -4.5 / 41.5</td>
+          <td class="tc"><span class="b">LAC 5/5</span> <span class="pill p-blue">LEAN</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">23.2-18.2</td>
+          <td class="tc mono b">LAC 24-18</td>
+          <td class="tc mono">LAC -4.5 / O41.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/tlhGJIOr5Dg">Quick Picks</a></td>
+        </tr>
+        <tr>
+          <td>Sun 12/27 · 1:00p</td>
+          <td>FOX</td>
+          <td>ARI (4-10) @ <strong>NO</strong> (4-10)</td>
+          <td class="tc">NO -6.5 / 44.5</td>
+          <td class="tc"><span class="b">NO 5/5</span> <span class="pill p-blue">LEAN</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">20.0-25.0</td>
+          <td class="tc mono b">NO 21-27</td>
+          <td class="tc mono">PASS / O44.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/tlhGJIOr5Dg">Quick Picks</a></td>
+        </tr>
+        <tr class="split-row">
+          <td>Sun 12/27 · 1:00p</td>
+          <td>CBS</td>
+          <td><strong>NE</strong> (8-6) @ NYJ (5-9)</td>
+          <td class="tc">NYJ -2.5 / 40.5</td>
+          <td class="tc"><span class="b">NE 4/5</span> <span class="pill p-amber">SPLIT</span></td>
+          <td class="tc mono">22.6-21.4</td>
+          <td class="tc mono b">NE 24-21</td>
+          <td class="tc mono">NE +2.5 / O40.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/tlhGJIOr5Dg">Quick Picks</a></td>
+        </tr>
+        <tr>
+          <td>Sun 12/27 · 1:00p</td>
+          <td>FOX</td>
+          <td><strong>CAR</strong> (8-6) @ PIT (8-5-1)</td>
+          <td class="tc">CAR -2.5 / 42.5</td>
+          <td class="tc"><span class="b">CAR 5/5</span> <span class="pill p-blue">LEAN</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">23.4-19.8</td>
+          <td class="tc mono b">CAR 27-20</td>
+          <td class="tc mono">CAR -2.5 / O42.5</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/tlhGJIOr5Dg">Quick Picks</a></td>
+        </tr>
+        <tr>
+          <td>Sun 12/27 · 4:05p</td>
+          <td>FOX</td>
+          <td>TEN (3-11) @ <strong>LV</strong> (5-9)</td>
+          <td class="tc">LV -2.5 / 51.5</td>
+          <td class="tc"><span class="b">LV 5/5</span> <span class="pill p-blue">LEAN</span> <span class="pill p-red">TRAP</span></td>
+          <td class="tc mono">22.6-26.0</td>
+          <td class="tc mono b">LV 25-28</td>
+          <td class="tc mono">PASS / O51.5*</td>
+          <td class="tc mono"><a href="https://youtube.com/shorts/tlhGJIOr5Dg">Quick Picks</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="font-size:5.35pt; color:#64748b; padding:0 2px;">
+      * Asterisk marks lone Mistral dissent vs. 4-model consensus on spread or total. Quick Picks Short covers all 7 regional games (<span class="mono">https://youtube.com/shorts/tlhGJIOr5Dg</span>). Short URLs follow <span class="mono">https://youtube.com/shorts/&lt;ID&gt;</span>.
+    </div>
+
+    <div class="callout light">
+      <strong>Key Week 16 Watch Items Before Kickoff (Dec 24–28):</strong>
+      (1) Wed–Fri official injury designations are still pending for Sat–Mon games — watch <strong>Trevor Lawrence</strong> (concussion protocol, <span class="mono">JAX@DAL</span>), <strong>Joe Burrow</strong> (rib, <span class="mono">CIN@IND</span>), and <strong>Mike Evans</strong> (bilateral Achilles tendinitis, <span class="mono">SF@KC</span>).
+      (2) Notable confirmed backup/new QB starts baked into Week 16 records: <strong>Tanner McKee</strong> (PHI), <strong>Daniel Jones</strong> (ATL), <strong>Carson Beck</strong> (ARI), <strong>Will Howard</strong> (PIT), and <strong>Tommy DeVito</strong> (NE).
+      (3) Weather hooks: Christmas Eve Philly rain soaker (~84%, gusts 20 mph), Soldier Field gusts to 23 mph (29–33&deg;F), Mile High altitude (+4–5 yd kicking carry), and Arrowhead low-30s&deg;F crosswind.
+      (4) Post-game grading is queued in Linear <strong>RGO-1106</strong> (reminder set for <strong>Tue Dec 29, 2026 · 9:00 AM CT</strong>).
+    </div>
+
+    <div class="two-col">
+      <div class="card left-blue">
+        <h3>5-Model Engine v3.0.0 Lineup (Week 16 Live)</h3>
+        <ul>
+          <li><strong>Gemini Helium:</strong> <span class="mono">vertex:gemini-helium@medium</span></li>
+          <li><strong>Gemini 4 Neon:</strong> <span class="mono">vertex:gemini-4-neon@medium</span></li>
+          <li><strong>Gemini 4 Carbon:</strong> <span class="mono">vertex:gemini-4-carbon@medium</span></li>
+          <li><strong>Claude Opus 5.5:</strong> <span class="mono">claude-cli:opus@high</span> (no <span class="mono">--bare</span>)</li>
+          <li><strong>Mistral Large 4 (Pilot):</strong> <span class="mono">mistral:mistral-large-4@medium</span></li>
+        </ul>
+      </div>
+      <div class="card left-green">
+        <h3>Post-Week-16 Evaluation Checklist (RGO-1106)</h3>
+        <ul>
+          <li>Grade all <strong>16 finals &times; 5 models = 80 rubric scores</strong> via official NFL box scores &amp; penalty counts.</li>
+          <li>Score <strong>consensusTrapFlag</strong> accuracy across the 12 flagged &le;6.5-pt favorites.</li>
+          <li>Compare <strong>Mistral Large 4</strong> ATS, Brier, <span class="mono">r(m,V)</span>, and Under% vs. frontier 4 — decide promotion.</li>
+          <li>All 10 Shorts auto-expire downstream 4.0 h post-kickoff via <span class="mono">studio_manifest.json</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card tinted" style="padding:4.5px 8px; font-size:5.7pt; color:#334155;">
+      <strong>Quick Scoreboard Tracking (Fill In Game Day):</strong>
+      &nbsp; HOU@PHI <span class="mono">___-___</span> &nbsp;|&nbsp;
+      GB@CHI <span class="mono">___-___</span> &nbsp;|&nbsp;
+      BUF@DEN <span class="mono">___-___</span> &nbsp;|&nbsp;
+      LAR@SEA <span class="mono">___-___</span> &nbsp;|&nbsp;
+      CIN@IND <span class="mono">___-___</span> &nbsp;|&nbsp;
+      WAS@MIN <span class="mono">___-___</span> &nbsp;|&nbsp;
+      SF@KC <span class="mono">___-___</span> &nbsp;|&nbsp;
+      JAX@DAL <span class="mono">___-___</span> &nbsp;|&nbsp;
+      NYG@DET <span class="mono">___-___</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span><strong>NFL Game Scout</strong> · Week 16 Christmas 5-Model Cheatsheet · Generated Dec 23, 2026</span>
+    <span>Engine v3.0.0 (<span class="mono">--edge-gate 2.0 --total-gate 2.5</span>) · Upload Kit: <span class="mono">shorts/YOUTUBE_WEEK16_UPLOAD_KIT.md</span></span>
+    <span><strong>Page 2 of 2</strong></span>
+  </div>
+</div>
+
+</body>
+</html>
