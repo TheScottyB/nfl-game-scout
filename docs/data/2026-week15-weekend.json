@@ -4,7 +4,7 @@
   "subtitle": "Week 15 \u00b7 Sat/Sun/Mon Dec 19\u201321, 2026 \u00b7 Day-1 Gemini Helium 4-Model Arena (+ Thu TNF Missed-Game Receipt)",
   "season": 2026,
   "week": "Week 15",
-  "updatedAtUtc": "2026-12-20T21:42:18Z",
+  "updatedAtUtc": "2026-12-23T04:33:40Z",
   "missedGames": [
     {
       "id": "49ers-at-chargers",
@@ -4611,7 +4611,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:13Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "NYJ",
@@ -4641,7 +4641,19 @@
             "detail": "Practicing fully Friday with zero designation, Mitchell stresses Arizona's transitional secondary on intermediate timing routes under Shawn Jefferson and draws multiple Scott Novak DPI/defensive-holding flags that flip field position beyond his box-score receiving total.",
             "probability": "~27% \u2014 strong alignment between healthy route-running and Novak's crew profile"
           },
-          "grade": null
+          "grade": {
+            "total": 52,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 8,
+              "spreadTotal": 8,
+              "winScriptRef": 9,
+              "orgSentiment": 7,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj NYJ 24-ARI 21 vs Final 35-14 (mErr 18, tErr 4). SU: HIT, ATS (ARI +5.5): L, O/U (Over 43.5): W. SU hit & Over 43.5 (49 pts) hit; Novak flagged ARI 8-80 (13 total). Missed NYJ -5.5 blowout & Ryland blocked (22 yds)."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -4663,7 +4675,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:55Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "NYJ",
@@ -4693,7 +4705,19 @@
             "detail": "Former Jets OCs Mike LaFleur (2021\u201322) and Nathaniel Hackett (2023\u201324) leverage two weeks of bye-week scripting on fast indoor Bermuda grass to dial up an early motion play-action strike from Kedon Slovis for a 35+ yard touchdown before Demario Davis and Brian Duker settle in.",
             "probability": "~28% \u2014 grounded in Arizona's Week 14 bye preparation, cross-staff offensive familiarity, and Slovis's 309-yard, 3-TD Week 13 breakout"
           },
-          "grade": null
+          "grade": {
+            "total": 52,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 8,
+              "spreadTotal": 8,
+              "winScriptRef": 9,
+              "orgSentiment": 7,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj NYJ 24-ARI 23 vs Final 35-14 (mErr 20, tErr 2). SU: HIT, ATS (ARI +5.5): L, O/U (Over 43.5): W. SU hit & Over 43.5 (49 pts) hit; Novak flagged ARI 8-80 (13 total). Missed NYJ -5.5 blowout & post-bye Slovis benching."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -4715,7 +4739,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:04:41Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "NYJ",
@@ -4745,7 +4769,19 @@
             "detail": "Fully cleared from his hip issue with no Friday injury designation, Adonai Mitchell leverages Geno Smith's vertical timing against interim DC Teryl Austin's retooling secondary and just-cleared CB Max Melton (foot) to post 90+ receiving yards while drawing at least two Scott Novak pass-interference flags for 35+ hidden penalty yards.",
             "probability": "~28% \u2014 prime indoor isolation volume paired with a top-tier DPI officiating crew"
           },
-          "grade": null
+          "grade": {
+            "total": 54,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 10,
+              "spreadTotal": 8,
+              "winScriptRef": 9,
+              "orgSentiment": 7,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj NYJ 26-ARI 23 vs Final 35-14 (mErr 18, tErr 0). SU: HIT, ATS (ARI +5.5): L, O/U (Over 43.5): W. SU hit, Over 43.5 & exact 49-pt total nailed! Novak 13 flags (ARI 8-80). Missed NYJ -5.5 & Ryland blocked (22 yds)."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -4767,7 +4803,7 @@
               "costUsd": 0.49793
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:02:17Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "NYJ",
@@ -4797,7 +4833,19 @@
             "detail": "Adonai Mitchell is cleared and fully healthy, and he draws 45+ yards of defensive pass interference or holding penalties from Novak's crew, beyond his own catches, setting up at least one Jets touchdown.",
             "probability": "~30% \u2014 my own estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 50,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 6,
+              "spreadTotal": 8,
+              "winScriptRef": 9,
+              "orgSentiment": 7,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj NYJ 24-ARI 20 vs Final 35-14 (mErr 17, tErr 5). SU: HIT, ATS (ARI +5.5): L, O/U (Over 43.5): W. SU hit & Over 43.5 (49 pts) hit; Novak flagged ARI 8-80 (13 total). Missed NYJ -5.5 blowout & Mitchell DPI."
+          }
         }
       ],
       "consensus": {
@@ -4810,6 +4858,15 @@
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Whistle-Extended 60-Yard Dome Backdoor"
+      },
+      "result": {
+        "finalScore": {
+          "away": 35,
+          "home": 14
+        },
+        "winnerAbbr": "NYJ",
+        "summary": "New York cruised indoors behind Geno Smith (18/23, 261 yds, 2 TD, 1 INT; Cade Klubnik added a 1-yd TD to Garrett Wilson during a brief concussion check), Braelon Allen (24/86, 1 TD), and 415 total yds vs 361 for Arizona. Kedon Slovis started for ARI before Carson Beck relieved in 2H (13/22, 151 yds, 2 TD, 1 INT; Harrison Wallace III 5/84/1 TD; Reggie Virgil 5/79/1 one-handed Q4 TD). Both teams had 3 TOs; Kingsley Enagbare blocked Chad Ryland's 22-yd FG before halftime. Ref Scott Novak threw 13 accepted penalties (NYJ 5-39, ARI 8-80; 119 yds).",
+        "freakPlayOutcome": "Miss (no 60+ yd Ryland bomb \u2014 his 22-yd FG was blocked before halftime; Adonai Mitchell had 2/49 with no recorded DPI drawn)."
       }
     },
     {
@@ -4992,7 +5049,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:04:40Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "DEN",
@@ -5021,7 +5078,19 @@
             "detail": "Taking full advantage of Allegiant Stadium's windless 2,190-ft dome air, either Wil Lutz (60-yd long) or Matt Gay (59-yd long) drills a 56+ yard field goal to swing late-half field position or preserve a one-score finish.",
             "probability": "~27% \u2014 ideal physics and both kickers carrying verified 59-60 yd ceilings"
           },
-          "grade": null
+          "grade": {
+            "total": 75,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 13,
+              "spreadTotal": 15,
+              "winScriptRef": 12,
+              "orgSentiment": 11,
+              "surpriseBonus": 4
+            },
+            "notes": "Proj DEN 27-LV 23 vs Final 31-30 (mErr 3, tErr 11). SU: HIT, ATS (LV +6.5): W, O/U (Over 45.0): W. SWEEP (SU + LV +6.5 + Over 45.0)! Nailed Vinovich low-flag (11/84); Lutz 55-yd FG 1 yd shy of 56+ bonus."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -5043,7 +5112,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:05:23Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "DEN",
@@ -5073,7 +5142,19 @@
             "detail": "Carrying no injury designation with an expanded snap count and Jonathon Cooper out, Bowers feasts on Klint Kubiak's play-action choice routes inside Allegiant Stadium to pace Las Vegas' backdoor cover push.",
             "probability": "~28% \u2014 prime bounce-back volume spot against a Denver pass rush missing its starting edge"
           },
-          "grade": null
+          "grade": {
+            "total": 73,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 10,
+              "spreadTotal": 15,
+              "winScriptRef": 12,
+              "orgSentiment": 11,
+              "surpriseBonus": 5
+            },
+            "notes": "Proj DEN 27-LV 21 vs Final 31-30 (mErr 5, tErr 13). SU: HIT, ATS (LV +6.5): W, O/U (Over 45.0): W. SWEEP (SU + LV +6.5 + Over 45.0)! Nailed Vinovich (11/84); Bowers 110 yds hit (0 TD kept bonus partial)."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -5095,7 +5176,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:06:41Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "DEN",
@@ -5125,7 +5206,19 @@
             "detail": "With WR Jack Bech questionable in concussion protocol, DEN OLB Jonathon Cooper sidelined, and Denver's safeties bracketing Brock Bowers, cleared receiver Jalen Nailor capitalizes on Klint Kubiak's play-action timing from Fernando Mendoza for a 35-plus-yard gain or touchdown.",
             "probability": "~29% \u2014 prime secondary beneficiary of expanded Bowers defensive attention and cleaner Raiders pocket time"
           },
-          "grade": null
+          "grade": {
+            "total": 72,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 14,
+              "spreadTotal": 15,
+              "winScriptRef": 12,
+              "orgSentiment": 11,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj DEN 27-LV 24 vs Final 31-30 (mErr 2, tErr 10). SU: HIT, ATS (LV +6.5): W, O/U (Over 45.0): W. SWEEP (SU + LV +6.5 + Over 45.0)! Arena-best DEN margin (mErr 2), Vinovich (11/84) nailed; Nailor had 0 targets."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -5147,7 +5240,7 @@
               "costUsd": 0.480034
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:04:36Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "DEN",
@@ -5176,7 +5269,19 @@
             "detail": "Bowers has no injury designation and expects a bigger snap count. If Jack Bech is limited by his concussion, Bowers draws 10+ targets and goes over 100 receiving yards, mostly in Denver's softer late-game coverage while Las Vegas trails.",
             "probability": "~30% \u2014 my own estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 69,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 9,
+              "spreadTotal": 8,
+              "winScriptRef": 12,
+              "orgSentiment": 11,
+              "surpriseBonus": 9
+            },
+            "notes": "Proj DEN 27-LV 20 vs Final 31-30 (mErr 6, tErr 14). SU: HIT, ATS (DEN -6.5): L, O/U (Over 45.0): W. SU + Over 45.0 HIT, missed DEN -6.5 (LV +6.5 covered by 5.5). Nailed Vinovich (11/84), Lutz 55-yd FG & Bowers 100+ yd loss bonus (9/110)!"
+          }
         }
       ],
       "consensus": {
@@ -5189,6 +5294,15 @@
         },
         "confidenceTier": "LOCK",
         "topSurpriseCall": "DeCamillis Steals a Possession on a Clean Fake Punt"
+      },
+      "result": {
+        "finalScore": {
+          "away": 31,
+          "home": 30
+        },
+        "winnerAbbr": "DEN",
+        "summary": "AFC West dome thriller! Bo Nix (30/42, 326 yds, 3 TD, 2 INT, 0 sacks taken) rallied Denver on an 86-yd drive capped by a 14-yd GW TD to Troy Franklin at 0:40, sealed by a late DEN INT. Rookie Fernando Mendoza dazzled (17/24, 224 yds, 2 TD, 1 INT; 4 rush/70 yds incl. 56-yd TD run), Brock Bowers exploded (9/110 yds), Ashton Jeanty posted 14/39 rush + 4/86/1 rec TD, and LV took 5 sacks. Wil Lutz hit a 55-yd Q1 FG; Matt Gay hit a 53-yd Q4 FG. Ref Bill Vinovich lived up to his low-flag profile: 11 accepted penalties (DEN 6-46, LV 5-38; 84 yds).",
+        "freakPlayOutcome": "Bonus hit for Opus (Brock Bowers 9/110 yds in loss, no fake punt); partial for Helium (Lutz 55, Gay 53) & Neon (Bowers 110, 0 TD). Miss for Carbon (Nailor 0/0)."
       }
     },
     {
@@ -5369,7 +5483,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:05:27Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "LAR",
@@ -5399,7 +5513,19 @@
             "detail": "With Puka Nacua and Davante Adams on IR and OT Warren McClendon Jr. out, Sean McVay, Kliff Kingsbury, and RB Coach Ron Gould lean on heavy-personnel rushing to hammer Mike Pettine's league-worst Cowboys run defense (149.5 yds/gm allowed) from wire to wire.",
             "probability": "~24% \u2014 the confluence of depleted Rams wideouts and Dallas' #32 defensive EPA (+0.135) gives LA's backfield duo an unusually high rushing ceiling."
           },
-          "grade": null
+          "grade": {
+            "total": 71,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 16,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 11,
+              "surpriseBonus": 5
+            },
+            "notes": "Proj DAL 20-LAR 27 vs Final 23-30 (mErr 0, tErr 6). SU: HIT, ATS (LAR -3.5): W, O/U (Under 51.5): L. SU + LAR -3.5 HIT; Corum/Kyren combined 183 rush yds & 2 TD (just shy of 185/3). Missed Over 51.5 (53 pts)."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -5421,7 +5547,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:07:19Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "LAR",
@@ -5451,7 +5577,19 @@
             "detail": "With Puka Nacua and Davante Adams sidelined on IR, Sean McVay and RB coach Ron Gould lean on a heavy two-back ground script alongside Kyren Williams that propels Blake Corum past 60 rushing yards and into the end zone against Dallas' #32 run defense.",
             "probability": "~32% \u2014 elevated RB2 rush volume in a clock-control game plan without LA's top two wideouts"
           },
-          "grade": null
+          "grade": {
+            "total": 72,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 16,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 11,
+              "surpriseBonus": 6
+            },
+            "notes": "Proj DAL 20-LAR 27 vs Final 23-30 (mErr 0, tErr 6). SU: HIT, ATS (LAR -3.5): W, O/U (Under 51.5): L. SU + LAR -3.5 HIT; Corum 149 yds + TD (Q2, not 2H). Low-flag Land Clark (11/119) nailed; missed Over 51.5 (53 pts)."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -5473,7 +5611,7 @@
               "costUsd": 0.483816
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:05:01Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "LAR",
@@ -5502,7 +5640,19 @@
             "detail": "Blake Corum takes the closing-time carries against Dallas' worn-down #32 run defense and finishes with 70+ rushing yards and a fourth-quarter touchdown that seals the cover.",
             "probability": "~30% \u2014 my own estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 72,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 16,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 11,
+              "surpriseBonus": 6
+            },
+            "notes": "Proj DAL 21-LAR 27 vs Final 23-30 (mErr 1, tErr 5). SU: HIT, ATS (LAR -3.5): W, O/U (Under 51.5): L. SU + LAR -3.5 HIT; Corum 149 yds + TD (Q2, not Q4). Garrett 2 strip-sacks & Clark (11/119) nailed; missed Over 51.5."
+          }
         },
         {
           "modelId": "gemini-helium",
@@ -5524,7 +5674,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:09:40Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "LAR",
@@ -5554,7 +5704,19 @@
             "detail": "Blake Corum scores a rushing touchdown and clears 65 scrimmage yards as Sean McVay, Kliff Kingsbury, and RB coach Ron Gould lean on two-back volume against Dallas' #32 rush defense to compensate for Puka Nacua and Davante Adams on IR.",
             "probability": "~34% \u2014 realistic split-back workload spike if Los Angeles leans on clock control after taking a lead."
           },
-          "grade": null
+          "grade": {
+            "total": 74,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 17,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 11,
+              "surpriseBonus": 7
+            },
+            "notes": "Proj DAL 23-LAR 27 vs Final 23-30 (mErr 3, tErr 3). SU: HIT, ATS (LAR -3.5): W, O/U (Under 51.5): L. SU + LAR -3.5 HIT, Arena-best score (mErr 3, tErr 3)! Corum 65+ yds & TD bonus nailed; missed Over 51.5 (53 pts)."
+          }
         }
       ],
       "consensus": {
@@ -5590,7 +5752,16 @@
           "Maya": "Does Dak keep Dallas alive? Tell us below."
         }
       },
-      "studioShortUrl": "https://youtube.com/shorts/iyDJF0n7izI"
+      "studioShortUrl": "https://youtube.com/shorts/iyDJF0n7izI",
+      "result": {
+        "finalScore": {
+          "away": 23,
+          "home": 30
+        },
+        "winnerAbbr": "LAR",
+        "summary": "Los Angeles eliminated Dallas behind Blake Corum (27/149 yds, 1 TD), Matthew Stafford (24/28, 180 yds, 2 TD, 0 INT), 32 first downs, 36:55 TOP, and 0 TOs. Myles Garrett wrecked Dallas with 2 sacks and 2 forced fumbles (strip-sacks); CeeDee Lamb was held to 2/21 (George Pickens 5/90). Dak Prescott passed for 181 yds (0 TD/0 INT) and ran for 3 TDs (48 yds). Brandon Aubrey made a 48-yd FG (missed XP); Brandon McManus made a 29-yd FG (missed XP). Ref Land Clark threw 11 accepted penalties (DAL 7-83, LAR 4-36; 119 yds).",
+        "freakPlayOutcome": "Bonus hit on Blake Corum breakout (149 rush yds, Q2 1-yd TD; Kyren 34 rush yds + 7-yd rec TD). No 64-66 yd Aubrey FG (long 48)."
+      }
     },
     {
       "id": "lions-at-vikings",
@@ -5772,7 +5943,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:05:39Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "MIN",
@@ -5802,7 +5973,19 @@
             "detail": "With Isiah Pacheco and Sione Vaki both OUT and four tackles sidelined, Drew Petzing funnels quick-game screens and blitz-beating checkdowns to a returning Gibbs underneath Brian Flores' A-gap pressures.",
             "probability": "~24% \u2014 High pass-volume necessity if Detroit falls behind early on the road."
           },
-          "grade": null
+          "grade": {
+            "total": 18,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 8,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 5,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj DET 16-MIN 23 vs Final 27-24 (mErr 10, tErr 12). SU: MISS, ATS (MIN -4.5): L, O/U (Under 44.5): L. 0/3 SU/ATS/O/U (51 pts). DET's defense flipped the script (7 sacks, 3 flags) vs patched-OL expectation."
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -5824,7 +6007,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:06:02Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "MIN",
@@ -5854,7 +6037,19 @@
             "detail": "Returning from his ankle injury with RBs Isiah Pacheco and Sione Vaki out and four Lions tackles sidelined, Gibbs absorbs 8+ receptions on Drew Petzing's quick screens and sight-adjusted checkdowns to survive Brian Flores' mug pressures.",
             "probability": "~24% \u2014 high-floor reception script dictated by Detroit's emergency pass-protection needs"
           },
-          "grade": null
+          "grade": {
+            "total": 19,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 9,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 5,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj DET 17-MIN 23 vs Final 27-24 (mErr 9, tErr 11). SU: MISS, ATS (MIN -4.5): L, O/U (Under 44.5): L. 0/3 SU/ATS/O/U (51 pts). DET's defense flipped the script (7 sacks, 3 flags) vs patched-OL expectation."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -5876,7 +6071,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:08:03Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "MIN",
@@ -5906,7 +6101,19 @@
             "detail": "With Isiah Pacheco and Sione Vaki out alongside four offensive tackles, returning back Jahmyr Gibbs operates as Jared Goff's primary anti-blitz screen and hot-route outlet against Brian Flores to lead Detroit with 7+ receptions.",
             "probability": "~28% \u2014 concentrated backfield snaps and elevated quick-outlet volume against Flores' A-gap mug looks"
           },
-          "grade": null
+          "grade": {
+            "total": 18,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 8,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 5,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj DET 16-MIN 23 vs Final 27-24 (mErr 10, tErr 12). SU: MISS, ATS (MIN -4.5): L, O/U (Under 44.5): L. 0/3 SU/ATS/O/U (51 pts). DET's defense flipped the script (7 sacks, 3 flags) vs patched-OL expectation."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -5928,7 +6135,7 @@
               "costUsd": 0.464288
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:05:40Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "MIN",
@@ -5957,7 +6164,19 @@
             "detail": "Detroit's patched-up tackles commit 3+ combined false starts and offensive holds in the deafening U.S. Bank dome, and Kemp's crew calls them at a steady median pace.",
             "probability": "~38% \u2014 my own estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 19,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 9,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 5,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj DET 17-MIN 23 vs Final 27-24 (mErr 9, tErr 11). SU: MISS, ATS (MIN -4.5): L, O/U (Under 44.5): L. 0/3 SU/ATS/O/U (51 pts). DET's defense flipped the script (7 sacks, 3 flags) vs patched-OL expectation."
+          }
         }
       ],
       "consensus": {
@@ -5993,7 +6212,16 @@
           "Maya": "Can Dan Campbell steal another upset? Comment your pick."
         }
       },
-      "studioShortUrl": "https://youtube.com/shorts/7Dwb7eyclYo"
+      "studioShortUrl": "https://youtube.com/shorts/7Dwb7eyclYo",
+      "result": {
+        "finalScore": {
+          "away": 27,
+          "home": 24
+        },
+        "winnerAbbr": "DET",
+        "summary": "Detroit (11-3) stunned Minnesota on SNF with zero turnovers and 7 sacks of Kirk Cousins (35/44, 262 yds, 3 TD, 2 INT)! Jahmyr Gibbs erupted for 26/133 rush yds and 2 TDs (incl. 57-yd Q3 TD) + 3 rec/19 yds; D.J. Reed added a 32-yd pick-6 in Q4. Jared Goff went 19/26, 167 yds, 0 TD, 0 INT (Amon-Ra St. Brown 3/34 before injury exit). Jake Bates went 2/2 FGs (36, 53); Will Reichard hit a 49-yd FG. Ref Alex Kemp threw just 7 accepted penalties (DET 3-18, MIN 4-40; 58 yds).",
+        "freakPlayOutcome": "Miss (no 61-63 yd Reichard FG or fair-catch free kick; Gibbs 3 rec vs 7-8+ prop; DET only 3 total flags)."
+      }
     },
     {
       "id": "patriots-at-chiefs",
@@ -6173,7 +6401,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:07:01Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "KC",
@@ -6203,7 +6431,19 @@
             "detail": "Former New England WR Coach Chad O'Shea's familiarity with Josh McDaniels' quick-game checks helps Spagnuolo and Dave Merritt bait rib-bruised Tommy DeVito into holding the ball one beat too long, resulting in a strip-sack off doubtful OT Caleb Lomu's edge that sets up a short-field KC touchdown or defensive score.",
             "probability": "~15% \u2014 elevated by DeVito's chest/ribs soreness, Lomu's Doubtful tag, and Arrowhead crowd noise"
           },
-          "grade": null
+          "grade": {
+            "total": 21,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 4,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 4,
+              "surpriseBonus": 8
+            },
+            "notes": "Proj NE 10-KC 23 vs Final 23-20 (mErr 16, tErr 10). SU: MISS, ATS (KC -10.5): L, O/U (Under 38.5): L. 0/3 SU/ATS/O/U (huge NE upset, 43 pts); partial freak hit: Borregales 56-yd Q4 FG + late Smith flag set up Tucker 68-yd wind miss!"
+          }
         },
         {
           "modelId": "gemini-4-neon",
@@ -6225,7 +6465,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:07:25Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "KC",
@@ -6255,7 +6495,19 @@
             "detail": "With CB Marcus Jones Questionable and Patriots defenders hand-fighting in 30-35 mph gusts, Shawn Smith's DPI-heavy crew awards Patrick Mahomes a 25+ yard automatic first down on an extended third-down play to set up a short Kansas City touchdown.",
             "probability": "~28% \u2014 aligns cleanly with Shawn Smith's chunk-DPI profile and Mahomes' off-script mobility"
           },
-          "grade": null
+          "grade": {
+            "total": 13,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 4,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 4,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj NE 10-KC 23 vs Final 23-20 (mErr 16, tErr 10). SU: MISS, ATS (KC -10.5): L, O/U (Under 38.5): L. 0/3 SU/ATS/O/U (huge NE upset, 43 pts). Kickers flipped: Borregales drilled 56 while Tucker missed 68 short into wind."
+          }
         },
         {
           "modelId": "gemini-4-carbon",
@@ -6277,7 +6529,7 @@
             },
             "thinkingLevel": "high"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:09:15Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "KC",
@@ -6307,7 +6559,19 @@
             "detail": "Referee Shawn Smith's crew assesses more combined Defensive Pass Interference and Unnecessary Roughness penalty yardage tonight than rib-bruised Tommy DeVito produces on completions traveling 15+ air yards through Arrowhead's 30-35 mph gusts.",
             "probability": "~32% \u2014 grounded in Smith's high-yardage DPI/roughing splits, strict QB-hit enforcement, and New England's wind-capped quick-game script"
           },
-          "grade": null
+          "grade": {
+            "total": 13,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 4,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 4,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj NE 9-KC 23 vs Final 23-20 (mErr 17, tErr 11). SU: MISS, ATS (KC -10.5): L, O/U (Under 38.5): L. 0/3 SU/ATS/O/U (huge NE upset, 43 pts). No fair-catch free kick; DeVito posted 255/2/0 through wind."
+          }
         },
         {
           "modelId": "claude-opus-5-5",
@@ -6329,7 +6593,7 @@
               "costUsd": 0.4688
             }
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-19T04:07:01Z",
           "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend.json",
           "winnerAbbr": "KC",
@@ -6359,7 +6623,19 @@
             "detail": "In his first game since KC promoted him to the 53-man roster, Justin Tucker kicks a field goal of at least 50 yards with the south wind behind him. That turns a stalled Chiefs drive near midfield into the points that push the margin past 10.5.",
             "probability": "~35% \u2014 my own estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 13,
+            "max": 100,
+            "breakdown": {
+              "winner": 0,
+              "scoreMargin": 4,
+              "spreadTotal": 0,
+              "winScriptRef": 5,
+              "orgSentiment": 4,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj NE 10-KC 23 vs Final 23-20 (mErr 16, tErr 10). SU: MISS, ATS (KC -10.5): L, O/U (Under 38.5): L. 0/3 SU/ATS/O/U (huge NE upset, 43 pts). No strip-sack TD; Tucker max make 48 (68 missed short)."
+          }
         }
       ],
       "consensus": {
@@ -6395,7 +6671,16 @@
           "Maya": "Does Mike Vrabel cover in the wind? Drop your pick."
         }
       },
-      "studioShortUrl": "https://youtube.com/shorts/nb91n7t0BDc"
+      "studioShortUrl": "https://youtube.com/shorts/nb91n7t0BDc",
+      "result": {
+        "finalScore": {
+          "away": 23,
+          "home": 20
+        },
+        "winnerAbbr": "NE",
+        "summary": "Massive MNF upset at Arrowhead! Backup Tommy DeVito (23/36, 255 yds, 2 TD, 0 INT, 103.4 rating) threw a 49-yd TD to Eli Raridon and the 9-yd game-winner to Hunter Henry with 0:08 left. Patrick Mahomes stalled at 13/27, 109 yds, 0 TD, 0 INT (59.0 rating) despite Kenneth Walker III rushing for 113 yds & 2 TDs (25 car). Andres Borregales went 3/3 FGs (45, 35, clutch 56-yd Q4 boot); Justin Tucker made 27 & 48 before a late Christian Gonzalez penalty gave him a desperate 68-yd game-tying try that died short in the stiff wind. Ref Shawn Smith threw 10 accepted penalties (NE 7-55, KC 3-25; 80 yds).",
+        "freakPlayOutcome": "Partial hit for Helium (Borregales 56-yd Q4 FG + Q4 Shawn Smith flag giving Tucker a wind-dictated 68-yd try that fell short); miss for Neon (reversed kickers), Carbon & Opus."
+      }
     }
   ],
   "quickPicksNarration": {

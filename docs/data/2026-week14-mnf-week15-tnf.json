@@ -1,14 +1,14 @@
 {
   "slateId": "2026-week14-mnf-week15-tnf",
-  "title": "Week 14 MNF & Week 15 TNF — Primetime Store Theater Slate",
-  "subtitle": "Steelers at Jaguars (Mon Dec 14, 8:15 PM ET, ESPN) and 49ers at Chargers (Thu Dec 17, 8:15 PM ET, Prime Video) — grounded rosters, coaching staffs, weather/indoor physics, officiating, and locked scout picks.",
+  "title": "Week 14 MNF & Week 15 TNF \u2014 Primetime Store Theater Slate",
+  "subtitle": "Steelers at Jaguars (Mon Dec 14, 8:15 PM ET, ESPN) and 49ers at Chargers (Thu Dec 17, 8:15 PM ET, Prime Video) \u2014 grounded rosters, coaching staffs, weather/indoor physics, officiating, and locked scout picks.",
   "season": 2026,
   "week": "Week 14 MNF / Week 15 TNF",
-  "updatedAtUtc": "2026-12-14T23:35:00Z",
+  "updatedAtUtc": "2026-12-23T04:29:08Z",
   "games": [
     {
       "id": "steelers-at-jaguars",
-      "label": "Monday · Dec 14 · 8:15 PM ET (ESPN)",
+      "label": "Monday \u00b7 Dec 14 \u00b7 8:15 PM ET (ESPN)",
       "away": {
         "abbr": "PIT",
         "name": "Pittsburgh Steelers",
@@ -34,7 +34,7 @@
           "name": "Cam Little",
           "careerLong": 68,
           "ceiling": "56-59 yds in heavy rain",
-          "note": "Owns the 68-yd NFL regular-season FG record — and hit his famous 70-yd preseason bomb against Pittsburgh — though wet EverBank turf cools maximum range."
+          "note": "Owns the 68-yd NFL regular-season FG record \u2014 and hit his famous 70-yd preseason bomb against Pittsburgh \u2014 though wet EverBank turf cools maximum range."
         }
       },
       "kickoffUtc": "2026-12-15T01:15:00Z",
@@ -44,7 +44,7 @@
         "city": "Jacksonville, FL",
         "surface": "Outdoor Grass",
         "elevationFt": 16,
-        "quirk": "Open-air riverfront grass field bracing for 80%+ heavy rain and 12 mph winds — slick footing magnifies ball security, pass-rush leverage, and long-snap clean holds."
+        "quirk": "Open-air riverfront grass field bracing for 80%+ heavy rain and 12 mph winds \u2014 slick footing magnifies ball security, pass-rush leverage, and long-snap clean holds."
       },
       "odds": {
         "spread": "Jaguars -6.0",
@@ -59,7 +59,7 @@
         "note": "Both clubs enter at 8-4 in tightly packed AFC playoff positioning. Pittsburgh brings a 13-1 SU historical mark under referee Ron Torbert, while Jacksonville is 1-5 SU (0-5 ATS) at home with Torbert's crew."
       },
       "weather": {
-        "summary": "68°F, 80-85%+ heavy rain showers, ~12 mph wind",
+        "summary": "68\u00b0F, 80-85%+ heavy rain showers, ~12 mph wind",
         "tempF": 68,
         "wind": "~12 mph",
         "precipChance": "80-85%+ heavy rain",
@@ -141,35 +141,47 @@
             "webSearchEnabled": true,
             "runAtUtc": "2026-12-14T23:35:00Z"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-14T23:35:00Z",
           "winnerAbbr": "JAX",
           "projectedScore": {
             "away": 16,
             "home": 20
           },
-          "spreadLean": "PIT +6.0 — 80%+ rain and a 38.0 total compress scoring margin; Steelers stay within one score",
-          "totalLean": "Under 38.0 — heavy EverBank rain, wind, and thin WR depth without Parker Washington squeeze explosives",
+          "spreadLean": "PIT +6.0 \u2014 80%+ rain and a 38.0 total compress scoring margin; Steelers stay within one score",
+          "totalLean": "Under 38.0 \u2014 heavy EverBank rain, wind, and thin WR depth without Parker Washington squeeze explosives",
           "primaryKey": "Jacksonville's Trevor Lawrence protects the football better at home while wet grass slows perimeter speed, yielding a narrow 20-16 Jaguars win.",
           "refCall": "Ron Torbert (~13.2 flags/gm, heavy holding focus; PIT ~13-1 SU vs JAX 1-5 SU / 0-5 ATS at EverBank).",
           "sentimentEdge": "Jaguars -6.0 chalk vs Ron Torbert + heavy-rain equalizer.",
           "hiddenMismatch": "PIT OL Coach James Campen & DL Coach Domata Peko vs JAX OL Coach Shaun Sarrett in slick mud footing.",
           "surpriseCall": {
-            "title": "Rain Kickers Duet — 58+ Yard Bomb Attempt Off a Wet-Snap Scramble",
-            "detail": "In heavy fourth-quarter rain at EverBank, a soaked shotgun hold stalls a midfield drive — and Cam Little (who bombed 70 yards in preseason against Pittsburgh) or Chris Boswell lines up a desperation long kick that decides the cover.",
+            "title": "Rain Kickers Duet \u2014 58+ Yard Bomb Attempt Off a Wet-Snap Scramble",
+            "detail": "In heavy fourth-quarter rain at EverBank, a soaked shotgun hold stalls a midfield drive \u2014 and Cam Little (who bombed 70 yards in preseason against Pittsburgh) or Chris Boswell lines up a desperation long kick that decides the cover.",
             "ingredients": [
               "80-85%+ heavy rain and ~12 mph wind soaking EverBank grass",
               "Low 38.0 total turning every midfield fourth down into 3-point gold",
               "Cam Little (68-yd record / 70 vs PIT preseason) vs Chris Boswell (60-yd long, 10 straight made)"
             ],
-            "probability": "~16% — scout estimate"
+            "probability": "~16% \u2014 scout estimate"
           },
           "bonusSleeper": {
             "title": "Torbert Holding Wipeout Inside the 15",
             "detail": "Ron Torbert's crew erases a Jaguars red-zone touchdown with an offensive holding flag against JAX's patched OL, forcing a field goal that preserves Pittsburgh +6.",
-            "probability": "~18% — scout estimate"
+            "probability": "~18% \u2014 scout estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 54,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 10,
+              "spreadTotal": 8,
+              "winScriptRef": 8,
+              "orgSentiment": 8,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj PIT 16-JAX 20 vs Final 9-27 (mErr 14, tErr 0). SU: HIT, ATS (PIT +6.0): L, O/U (Under 38.0): W. SU hit, exact 36-pt total & Under 38.0 nailed! Rain suppressed offense (PIT 0 TDs); missed JAX -6.0 blowout (18-pt margin) & Torbert split (PIT 7-62)."
+          }
         }
       ],
       "studioNarration": {
@@ -183,7 +195,7 @@
         },
         "03-refs": {
           "Alex": "Here is a wild officiating split: referee Ron Torbert draws tonight's whistle, averaging over thirteen accepted flags a game.",
-          "Maya": "Pittsburgh is roughly thirteen and one straight up with Torbert, while Jacksonville is one and five at home — and his crew flagged the Jags thirteen times in London this year."
+          "Maya": "Pittsburgh is roughly thirteen and one straight up with Torbert, while Jacksonville is one and five at home \u2014 and his crew flagged the Jags thirteen times in London this year."
         },
         "04-freak-play": {
           "Alex": "Our monsoon freak-play alert, about sixteen percent: wet-ball chaos forces a desperation long field goal!",
@@ -193,11 +205,20 @@
           "Alex": "Our locked Monday Night pick: Jacksonville survives at home twenty to sixteen over Pittsburgh, staying Under thirty-eight!",
           "Maya": "Jaguars get the win, but in heavy rain under Ron Torbert, we are backing the Steelers plus six to keep it inside one score."
         }
+      },
+      "result": {
+        "finalScore": {
+          "away": 9,
+          "home": 27
+        },
+        "winnerAbbr": "JAX",
+        "summary": "Jacksonville pulled away on a rain-soaked EverBank field (303 total yds, 128 rush, 20 first downs; Trevor Lawrence 17/28, 175 yds, 1 TD, 1 INT; Bhayshul Tuten 20/79/1 TD; J.K. Dobbins 9/47/1 TD; Jakobi Meyers 9/88/1 TD). Pittsburgh managed just 3 Chris Boswell FGs (32, 36, 54) and 9 first downs (Mason Rudolph 19/30, 231 yds, 0 TD, 1 INT; 2 TOs; half ended on a controversial clock runout during a spike attempt). Ref Ron Torbert threw 11 accepted penalties (PIT 7-62, JAX 4-20; 82 yds).",
+        "freakPlayOutcome": "Miss (Boswell drilled a 54-yd rain FG \u2014 4 yds short of 58+; Cam Little long 28; PIT, not JAX, drew 7/62 flags)."
       }
     },
     {
       "id": "49ers-at-chargers",
-      "label": "Thursday · Dec 17 · 8:15 PM ET (Prime Video)",
+      "label": "Thursday \u00b7 Dec 17 \u00b7 8:15 PM ET (Prime Video)",
       "away": {
         "abbr": "SF",
         "name": "San Francisco 49ers",
@@ -206,7 +227,7 @@
         "avgAge": 28.4,
         "qb": "Brock Purdy (steering the 12-1 NFC West Champion 49ers)",
         "kicker": {
-          "name": "Eddy Piñeiro",
+          "name": "Eddy Pi\u00f1eiro",
           "careerLong": 59,
           "ceiling": "59+ yds indoors",
           "note": "Indoor controlled turf at SoFi maximizes clean trajectory and 55-plus range."
@@ -233,7 +254,7 @@
         "city": "Inglewood, CA",
         "surface": "Indoor Matrix Turf (Fixed Canopy)",
         "elevationFt": 131,
-        "quirk": "Controlled indoor air and fast artificial turf eliminate weather drag on Brock Purdy, Justin Herbert, and two 59-yard kickers — putting full spotlight on scheme and short-week health."
+        "quirk": "Controlled indoor air and fast artificial turf eliminate weather drag on Brock Purdy, Justin Herbert, and two 59-yard kickers \u2014 putting full spotlight on scheme and short-week health."
       },
       "odds": {
         "spread": "49ers -13.0",
@@ -245,14 +266,14 @@
         "division": "NFC West Champs vs AFC West",
         "awayDivRecord": "12-1 overall (NFC West clinched)",
         "homeDivRecord": "2-11 overall (off 41-18 win vs LV)",
-        "note": "Narrative poetry: Jim Harbaugh coaches against the 49ers franchise he led to Super Bowl XLVII — now bringing a 2-11 Chargers squad playing under Interim OC Shane Day and DC Chris O'Leary against 12-1 San Francisco."
+        "note": "Narrative poetry: Jim Harbaugh coaches against the 49ers franchise he led to Super Bowl XLVII \u2014 now bringing a 2-11 Chargers squad playing under Interim OC Shane Day and DC Chris O'Leary against 12-1 San Francisco."
       },
       "weather": {
-        "summary": "Indoor / Fixed Canopy at SoFi Stadium — weather non-factor",
+        "summary": "Indoor / Fixed Canopy at SoFi Stadium \u2014 weather non-factor",
         "tempF": 70,
         "wind": "0 mph (Indoors)",
         "precipChance": "0% (Indoors)",
-        "physicsNote": "Zero wind or rain variance inside SoFi means clean deep passing, fast surface cuts, and full 59-yard kicking geometry for both Eddy Piñeiro and Cameron Dicker."
+        "physicsNote": "Zero wind or rain variance inside SoFi means clean deep passing, fast surface cuts, and full 59-yard kicking geometry for both Eddy Pi\u00f1eiro and Cameron Dicker."
       },
       "injuries": {
         "away": [
@@ -268,7 +289,7 @@
         "headRef": "TBA (Assigned Tuesday by NFL)",
         "flagsPerGame": "Crew assignment released Tuesday",
         "yardsPerGame": "Pending official Tuesday Football Zebras posting",
-        "tendencies": "Week 15 Thursday Night Football referee crew is formally published Tuesday — keep an eye on holding and defensive pass interference flags once posted, especially with SF's CB Deommodore Lenoir nursing a knee/MCL.",
+        "tendencies": "Week 15 Thursday Night Football referee crew is formally published Tuesday \u2014 keep an eye on holding and defensive pass interference flags once posted, especially with SF's CB Deommodore Lenoir nursing a knee/MCL.",
         "tonightImpact": "Without an announced crew yet, clean short-week pre-snap discipline favors the 12-1 Shanahan system over an interim-coordinator Chargers offense."
       },
       "winScripts": {
@@ -330,17 +351,17 @@
             "webSearchEnabled": true,
             "runAtUtc": "2026-12-14T23:35:00Z"
           },
-          "status": "locked",
+          "status": "graded",
           "publishedAtUtc": "2026-12-14T23:35:00Z",
           "winnerAbbr": "SF",
           "projectedScore": {
             "away": 31,
             "home": 17
           },
-          "spreadLean": "SF -13.0 — 12-1 San Francisco depth and Raheem Morris' disguise win late against a short-week Chargers offense",
-          "totalLean": "Over 47.0 — fast SoFi indoor track fuels Purdy efficiency plus enough Herbert garbage/early points to edge past 47",
+          "spreadLean": "SF -13.0 \u2014 12-1 San Francisco depth and Raheem Morris' disguise win late against a short-week Chargers offense",
+          "totalLean": "Over 47.0 \u2014 fast SoFi indoor track fuels Purdy efficiency plus enough Herbert garbage/early points to edge past 47",
           "primaryKey": "San Francisco's experienced 28.4-year-old roster handles the Thursday turnaround cleanly while Kris Kocurek's pass rush disrupts Interim OC Shane Day's new play-calling rhythm.",
-          "refCall": "Week 15 Thursday Night Football referee crew TBA Tuesday — watch SF's secondary (Lenoir DNP knee) vs DPI scrutiny.",
+          "refCall": "Week 15 Thursday Night Football referee crew TBA Tuesday \u2014 watch SF's secondary (Lenoir DNP knee) vs DPI scrutiny.",
           "sentimentEdge": "Harbaugh revenge + 41-point LV high vs 12-1 NFL titan.",
           "hiddenMismatch": "Kris Kocurek & Raheem Morris vs Interim OC Shane Day & OL Coach Butch Barry on short rest.",
           "surpriseCall": {
@@ -351,14 +372,26 @@
               "Kris Kocurek's front hunting third-down mismatches inside quiet SoFi noise",
               "Chargers 2-11 margin pressure chasing a 13-point favorite"
             ],
-            "probability": "~14% — scout estimate"
+            "probability": "~14% \u2014 scout estimate"
           },
           "bonusSleeper": {
-            "title": "Piñeiro & Dicker 55+ Indoor Shootout",
+            "title": "Pi\u00f1eiro & Dicker 55+ Indoor Shootout",
             "detail": "Controlled SoFi dome air allows both 59-yard kickers to cash a 53-to-58-yard field goal before halftime.",
-            "probability": "~22% — scout estimate"
+            "probability": "~22% \u2014 scout estimate"
           },
-          "grade": null
+          "grade": {
+            "total": 67,
+            "max": 100,
+            "breakdown": {
+              "winner": 20,
+              "scoreMargin": 17,
+              "spreadTotal": 8,
+              "winScriptRef": 11,
+              "orgSentiment": 11,
+              "surpriseBonus": 0
+            },
+            "notes": "Proj SF 31-LAC 17 vs Final 31-21 (mErr 4, tErr 4). SU: HIT, ATS (SF -13.0): L, O/U (Over 47.0): W. SU hit (exact 31 pts for SF!) & Over 47.0 nailed (mErr 4, tErr 4)! SF led 31-7 before blocked-FG TD flipped SF -13.0 to a 10-pt margin."
+          }
         }
       ],
       "studioNarration": {
@@ -372,7 +405,7 @@
         },
         "03-refs": {
           "Alex": "Quick officiating note for Thursday: the Week fifteen Thursday Night referee crew isn't announced until Tuesday.",
-          "Maya": "Once that crew posts, check defensive pass interference rates right away — because if Lenoir sits, Herbert will test San Francisco's corners deep on fast indoor turf."
+          "Maya": "Once that crew posts, check defensive pass interference rates right away \u2014 because if Lenoir sits, Herbert will test San Francisco's corners deep on fast indoor turf."
         },
         "04-freak-play": {
           "Alex": "Our Thursday freak-play call, about fourteen percent: short-week protection bust inside SoFi!",
@@ -382,6 +415,15 @@
           "Alex": "Our locked Thursday Night pick: the forty-niners roll past the Chargers thirty-one to seventeen!",
           "Maya": "San Francisco covers minus thirteen and pushes the total Over forty-seven indoors, pulling away after halftime behind veteran poise."
         }
+      },
+      "result": {
+        "finalScore": {
+          "away": 31,
+          "home": 21
+        },
+        "winnerAbbr": "SF",
+        "summary": "San Francisco (13-1) dominated early indoors, leading 31-7 before late Chargers scores. Brock Purdy threw for 327 yds, 3 TDs, 1 INT (24/33); Christian McCaffrey posted 7 rec/113 yds/1 TD (50-yd score) + 39 rush yds (joining 6k/6k club); Mike Evans had 5/106 before exiting (Achilles). Justin Herbert went 29/45, 291 yds, 2 TDs, 0 INT. Avery Smith blocked Eddy Pi\u00f1eiro's 40-yd FG and Donte Jackson returned it 54 yds for a late TD (Cameron Dicker missed a 61-yd pre-halftime try short). Ref Adrian Hill threw 14 accepted penalties (SF 5-41, LAC 9-47; 88 yds).",
+        "freakPlayOutcome": "Miss (no strip-sack TD \u2014 instead LAC returned a blocked 40-yd Pi\u00f1eiro FG 54 yds for a TD; Dicker missed 61 short, Pi\u00f1eiro long 25)."
       }
     }
   ]

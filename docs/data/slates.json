@@ -1,14 +1,21 @@
 {
-  "defaultSlateId": "2026-week15-weekend",
+  "defaultSlateId": "2026-week16-christmas",
   "repoUrl": "https://github.com/TheScottyB/nfl-game-scout",
   "pagesUrl": "https://thescottyb.github.io/nfl-game-scout/",
   "slates": [
+    {
+      "id": "2026-week16-christmas",
+      "title": "Week 16 Christmas Week Slate — 9 National + 7 Regional Quick Picks",
+      "subtitle": "Week 16 · Thu–Mon Dec 24–28, 2026 · Engine v3.0.0 4-Model Arena (Helium, Neon, Carbon & Opus)",
+      "file": "data/2026-week16-christmas.json",
+      "badge": "Week 16 Live (Engine v3)"
+    },
     {
       "id": "2026-week15-weekend",
       "title": "Week 15 Weekend Slate — 5 National + 10 Regional Quick Picks",
       "subtitle": "Week 15 · Sat/Sun/Mon Dec 19–21, 2026 · 4-Model Arena (Helium, Neon, Carbon & Opus)",
       "file": "data/2026-week15-weekend.json",
-      "badge": "Week 15 Live (4 Models)"
+      "badge": "Graded 15/15 (60/60)"
     },
     {
       "id": "2026-week12-marquee",

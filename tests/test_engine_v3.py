@@ -575,7 +575,10 @@ class TestEngineV3(unittest.TestCase):
         self.assertTrue(BENCHMARK_PATH.is_file(), f"Missing benchmark file: {BENCHMARK_PATH}")
         bench = json.loads(BENCHMARK_PATH.read_text(encoding="utf-8"))
         w15 = json.loads((DOCS_DATA_DIR / "2026-week15-weekend.json").read_text(encoding="utf-8"))
-        completed = [g for g in w15["games"] if g.get("result")]
+        bench_game_ids = set(bench["v2Baseline"]["gameSplits"].keys())
+        self.assertEqual(len(bench_game_ids), 10)
+        completed = [g for g in w15["games"] if g["id"] in bench_game_ids and g.get("result")]
+        self.assertEqual(len(completed), 10)
         v2_preds = {g["id"]: {p["modelId"]: p for p in g.get("predictions", [])} for g in completed}
         re_v2 = backtest_engine.evaluate_predictions_on_games(completed, v2_preds)
 
