@@ -31,7 +31,7 @@ SAFE_ID_RE = re.compile(r"^[a-z0-9-]+$")
 HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
-SUPPORTED_PROVIDERS = {"gemini", "vertex", "claude-cli", "anthropic", "openai"}
+SUPPORTED_PROVIDERS = {"gemini", "vertex", "claude-cli", "anthropic", "openai", "mistral"}
 
 PLACEHOLDER_PATTERNS = (
     re.compile(r"<team\b", re.IGNORECASE),
@@ -51,6 +51,7 @@ VALID_GAME_TIERS = {"national", "regional"}
 VALID_CONFIDENCE_TIERS = {"LOCK", "LEAN", "TOSS-UP"}
 VALID_THINKING_LEVELS = ("minimal", "low", "medium", "high", "xhigh")
 VALID_CLAUDE_EFFORTS = ("low", "medium", "high", "xhigh", "max")
+VALID_MISTRAL_EFFORTS = ("low", "medium", "high")
 VALID_TURNOVER_RISKS = ("LOW", "MED", "HIGH")
 VALID_VOLATILITY_TIERS = ("LOW", "MOD", "HIGH", "CHAOS")
 VOLATILITY_RANK = {"LOW": 0, "MOD": 1, "HIGH": 2, "CHAOS": 3}
@@ -1396,8 +1397,11 @@ def _format_model_label(provider: str, exact_model_id: str) -> str:
             idx += 1
             continue
         if tok.isdigit() and idx + 1 < len(tokens) and tokens[idx + 1].isdigit():
-            # Keep dotted version pairs like 3.1 / 5.5 together when slugged from 3-1 / 5-5
-            if out and out[-1].lower() in {"gemini", "sonnet", "opus", "haiku", "claude", "gpt"}:
+            # Keep dotted version pairs like 3.1 / 5.5 / 3.5 together when slugged from 3-1 / 5-5 / 3-5
+            if out and out[-1].lower() in {
+                "gemini", "sonnet", "opus", "haiku", "claude", "gpt",
+                "mistral", "magistral", "large", "medium", "small",
+            }:
                 out.append(f"{tok}.{tokens[idx + 1]}")
                 idx += 2
                 continue
@@ -1438,6 +1442,11 @@ def _parse_model_spec_v3(raw_spec: str) -> tuple[str, str, str | None]:
             if level not in VALID_CLAUDE_EFFORTS:
                 raise ValueError(
                     f"Invalid effort level {level!r} for 'claude-cli'; expected one of {VALID_CLAUDE_EFFORTS}"
+                )
+        elif provider == "mistral":
+            if level not in VALID_MISTRAL_EFFORTS:
+                raise ValueError(
+                    f"Invalid effort level {level!r} for 'mistral'; expected one of {VALID_MISTRAL_EFFORTS}"
                 )
         else:
             raise ValueError(f"Provider {provider!r} does not support @level suffix in spec {raw_spec!r}")
@@ -1993,6 +2002,87 @@ def _call_openai_api(model: str, prompt: str, timeout_sec: int) -> tuple[dict[st
     return parsed, exact_model, usage
 
 
+def _get_mistral_api_key() -> str:
+    api_key = os.environ.get("MISTRAL_API_KEY", "").strip()
+    if api_key:
+        return api_key
+    if sys.platform == "darwin" and shutil.which("security"):
+        try:
+            res = subprocess.run(
+                ["security", "find-generic-password", "-s", "MISTRAL_API_KEY", "-w"],
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=False,
+            )
+            if res.returncode == 0 and res.stdout.strip():
+                return res.stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            pass
+    raise RuntimeError(
+        "MISTRAL_API_KEY environment variable (or macOS Keychain entry 'MISTRAL_API_KEY') is required for mistral:<model>"
+    )
+
+
+def _extract_mistral_message_text(content: Any) -> str:
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts: list[str] = []
+        for item in content:
+            if isinstance(item, dict) and item.get("type") == "text" and isinstance(item.get("text"), str):
+                parts.append(item["text"])
+        if not parts:
+            raise ValueError("Mistral API returned only thinking/non-text content blocks")
+        return "\n".join(parts)
+    raise ValueError(f"Unexpected Mistral message content type: {type(content).__name__}")
+
+
+def _call_mistral_api(
+    model: str,
+    prompt: str,
+    timeout_sec: int,
+    effort: str | None = None,
+) -> tuple[dict[str, Any], str, dict[str, Any]]:
+    if effort is not None and effort not in VALID_MISTRAL_EFFORTS:
+        raise ValueError(f"Invalid mistral effort {effort!r}; expected one of {VALID_MISTRAL_EFFORTS}")
+    api_key = _get_mistral_api_key()
+
+    payload: dict[str, Any] = {
+        "model": model,
+        "temperature": 0.35,
+        "response_format": {"type": "json_object"},
+        "messages": [{"role": "user", "content": prompt}],
+    }
+    if effort is not None:
+        payload["reasoning_effort"] = effort
+    body = _post_json_with_retry(
+        "https://api.mistral.ai/v1/chat/completions",
+        payload,
+        {"Authorization": f"Bearer {api_key}"},
+        timeout_sec,
+        "Mistral API",
+        model,
+    )
+
+    msg_text = _extract_mistral_message_text(body["choices"][0]["message"].get("content"))
+    parsed = _extract_json_object(msg_text)
+    exact_model = str(body.get("model") or model)
+    raw_u = body.get("usage") or {}
+    comp_details = raw_u.get("completion_tokens_details") or {}
+    usage = {
+        k: v
+        for k, v in (
+            ("inputTokens", raw_u.get("prompt_tokens")),
+            ("outputTokens", raw_u.get("completion_tokens")),
+            ("thoughtTokens", comp_details.get("reasoning_tokens") if isinstance(comp_details, dict) else None),
+            ("totalTokens", raw_u.get("total_tokens")),
+        )
+        if isinstance(v, int)
+    }
+    return parsed, exact_model, usage
+
+
 def _invoke_provider(
     provider: str,
     model: str,
@@ -2024,6 +2114,9 @@ def _invoke_provider(
     if provider == "openai":
         parsed, exact, usage = _call_openai_api(model, prompt, timeout_sec)
         return parsed, exact, usage, "arena-cli-openai-api"
+    if provider == "mistral":
+        parsed, exact, usage = _call_mistral_api(model, prompt, timeout_sec, effort=effort)
+        return parsed, exact, usage, "arena-cli-mistral-api"
     raise ValueError(f"Unsupported provider: {provider!r}")
 
 
@@ -2090,7 +2183,7 @@ def run_models_for_slate(
                 eff_thinking = spec_level if provider in {"gemini", "vertex"} and spec_level else (
                     norm_thinking if provider in {"gemini", "vertex"} else None
                 )
-                eff_claude = spec_level if provider == "claude-cli" else None
+                eff_effort = spec_level if provider in {"claude-cli", "mistral"} else None
                 row: dict[str, Any] = {
                     "gameId": game["id"],
                     "provider": provider,
@@ -2104,8 +2197,8 @@ def run_models_for_slate(
                 }
                 if eff_thinking is not None:
                     row["thinkingLevel"] = eff_thinking
-                if eff_claude is not None:
-                    row["effort"] = eff_claude
+                if eff_effort is not None:
+                    row["effort"] = eff_effort
                 if norm_engine == "v3":
                     row["engineVersion"] = ENGINE_V3_VERSION
                     row["edgeGatePts"] = float(edge_gate_pts)
@@ -2140,15 +2233,15 @@ def run_models_for_slate(
             use_search: bool,
             provider: str,
             eff_thinking: str | None,
-            eff_claude: str | None,
+            eff_effort: str | None,
         ) -> dict[str, Any]:
             kw: dict[str, Any] = {}
             if use_search:
                 kw["google_search"] = True
             if eff_thinking is not None and provider in {"gemini", "vertex"}:
                 kw["thinking_level"] = eff_thinking
-            if eff_claude is not None and provider == "claude-cli":
-                kw["effort"] = eff_claude
+            if eff_effort is not None and provider in {"claude-cli", "mistral"}:
+                kw["effort"] = eff_effort
             if disable_tools and provider == "claude-cli":
                 kw["disable_tools"] = True
             return kw
@@ -2159,8 +2252,8 @@ def run_models_for_slate(
             eff_thinking = spec_level if provider in {"gemini", "vertex"} and spec_level else (
                 norm_thinking if provider in {"gemini", "vertex"} else None
             )
-            eff_claude = spec_level if provider == "claude-cli" else None
-            invoke_kwargs = _build_invoke_kwargs(use_search, provider, eff_thinking, eff_claude)
+            eff_effort = spec_level if provider in {"claude-cli", "mistral"} else None
+            invoke_kwargs = _build_invoke_kwargs(use_search, provider, eff_thinking, eff_effort)
             t0 = time.monotonic()
 
             if norm_engine == "v2":
@@ -2210,8 +2303,8 @@ def run_models_for_slate(
                     meta["requestedSpec"] = raw_spec
                 if eff_thinking is not None:
                     meta["thinkingLevel"] = eff_thinking
-                if eff_claude is not None:
-                    meta["effort"] = eff_claude
+                if eff_effort is not None:
+                    meta["effort"] = eff_effort
                 if after_kickoff:
                     meta["afterKickoff"] = True
 
@@ -2350,8 +2443,8 @@ def run_models_for_slate(
             }
             if eff_thinking is not None:
                 meta_v3["thinkingLevel"] = eff_thinking
-            if eff_claude is not None:
-                meta_v3["effort"] = eff_claude
+            if eff_effort is not None:
+                meta_v3["effort"] = eff_effort
             if after_kickoff:
                 meta_v3["afterKickoff"] = True
 
@@ -2470,7 +2563,7 @@ def main() -> int:
     p_run.add_argument(
         "--models",
         required=True,
-        help="Comma-separated <provider>:<model>[@<level>] specs (e.g. gemini:gemini-helium@medium,vertex:gemini-4-neon@medium,vertex:gemini-4-carbon@medium,claude-cli:opus@high)",
+        help="Comma-separated <provider>:<model>[@<level>] specs (e.g. gemini:gemini-helium@medium,vertex:gemini-4-neon@medium,vertex:gemini-4-carbon@medium,claude-cli:opus@high,mistral:mistral-large-4@medium)",
     )
     p_run.add_argument(
         "--engine",

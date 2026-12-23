@@ -6,9 +6,9 @@
     {
       "id": "2026-week16-christmas",
       "title": "Week 16 Christmas Week Slate — 9 National + 7 Regional Quick Picks",
-      "subtitle": "Week 16 · Thu–Mon Dec 24–28, 2026 · Engine v3.0.0 4-Model Arena (Helium, Neon, Carbon & Opus)",
+      "subtitle": "Week 16 · Thu–Mon Dec 24–28, 2026 · Engine v3.0.0 5-Model Arena (Helium, Neon, Carbon, Opus & Mistral Large 4 Pilot)",
       "file": "data/2026-week16-christmas.json",
-      "badge": "Week 16 Live (Engine v3)"
+      "badge": "Week 16 Live (5 Models · v3)"
     },
     {
       "id": "2026-week15-weekend",

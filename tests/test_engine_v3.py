@@ -1,6 +1,7 @@
 import copy
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -330,6 +331,129 @@ class TestEngineV3(unittest.TestCase):
         # Double-check scripts/arena_cli.py never invokes --bare
         src = (SCRIPTS_DIR / "arena_cli.py").read_text(encoding="utf-8")
         self.assertNotIn('"--bare"', src)
+
+    def test_mistral_provider_spec_parsing_and_api_wire_format(self):
+        self.assertEqual(arena_cli._parse_model_spec_v3("mistral:mistral-large-4@low"), ("mistral", "mistral-large-4", "low"))
+        self.assertEqual(arena_cli._parse_model_spec_v3("mistral:mistral-large-4@medium"), ("mistral", "mistral-large-4", "medium"))
+        self.assertEqual(arena_cli._parse_model_spec_v3("mistral:mistral-large-4@high"), ("mistral", "mistral-large-4", "high"))
+        self.assertEqual(arena_cli._parse_model_spec_v3("mistral:mistral-large-4"), ("mistral", "mistral-large-4", None))
+        for bad in (
+            "mistral:mistral-large-4@minimal",
+            "mistral:mistral-large-4@max",
+            "mistral:mistral-large-4@",
+        ):
+            with self.assertRaises(ValueError, msg=f"Should reject spec {bad!r}"):
+                arena_cli._parse_model_spec_v3(bad)
+
+        self.assertEqual(arena_cli._format_model_label("mistral", "mistral-large-4"), "Mistral Large 4")
+        self.assertEqual(arena_cli._format_model_label("mistral", "mistral-medium-3-5"), "Mistral Medium 3.5")
+
+        # Plain string content
+        self.assertEqual(arena_cli._extract_mistral_message_text('{"ok": true}'), '{"ok": true}')
+
+        # Thinking + text content block list must skip draft JSON inside thinking block
+        blocks = [
+            {"type": "thinking", "thinking": [{"type": "text", "text": 'draft {"ok": false}'}]},
+            {"type": "text", "text": '{"ok": true, "model_test": 1}'},
+        ]
+        self.assertEqual(arena_cli._extract_mistral_message_text(blocks), '{"ok": true, "model_test": 1}')
+
+        # Thinking-only raises ValueError
+        with self.assertRaises(ValueError):
+            arena_cli._extract_mistral_message_text([{"type": "thinking", "thinking": [{"type": "text", "text": "{}"}]}])
+
+        captured: dict = {}
+
+        def fake_post(url, payload, headers, timeout_sec, label, model):
+            captured["url"] = url
+            captured["payload"] = payload
+            captured["headers"] = headers
+            return {
+                "model": "mistral-large-4",
+                "choices": [{"message": {"content": blocks}}],
+                "usage": {
+                    "prompt_tokens": 51,
+                    "completion_tokens": 223,
+                    "total_tokens": 274,
+                    "completion_tokens_details": {"reasoning_tokens": 208},
+                },
+            }
+
+        with mock.patch.dict(os.environ, {"MISTRAL_API_KEY": "test-mistral-key"}, clear=False), mock.patch.object(
+            arena_cli, "_post_json_with_retry", side_effect=fake_post
+        ):
+            parsed, exact, usage = arena_cli._call_mistral_api(
+                "mistral-large-4", "Return JSON", 30, effort="medium"
+            )
+        self.assertEqual(captured["url"], "https://api.mistral.ai/v1/chat/completions")
+        self.assertEqual(captured["payload"]["reasoning_effort"], "medium")
+        self.assertEqual(captured["payload"]["response_format"], {"type": "json_object"})
+        self.assertEqual(captured["payload"]["model"], "mistral-large-4")
+        self.assertEqual(captured["headers"]["Authorization"], "Bearer test-mistral-key")
+        self.assertEqual(parsed, {"ok": True, "model_test": 1})
+        self.assertEqual(exact, "mistral-large-4")
+        self.assertEqual(
+            usage,
+            {"inputTokens": 51, "outputTokens": 223, "thoughtTokens": 208, "totalTokens": 274},
+        )
+
+    def test_mistral_engine_v3_mock_run(self):
+        _slate, game = _load_w15_game("bears-at-bills")
+        game.pop("result", None)
+        game.pop("consensus", None)
+        game["predictions"] = []
+        test_slate = {
+            "slateId": "test-mistral-v3-slate",
+            "title": "Test Mistral V3 Slate",
+            "week": "Week 15",
+            "updatedAtUtc": "2026-12-20T00:00:00Z",
+            "games": [game],
+        }
+        seen_effort: list[str | None] = []
+
+        def fake_mistral(model, prompt, timeout_sec, effort=None):
+            seen_effort.append(effort)
+            if "STAGE 1 (MARKET-BLIND PRIOR)" in prompt:
+                return (
+                    _make_sample_stage1(-4.5, 51.5, 0.66, "MED", "LOW", "HIGH"),
+                    "mistral-large-4",
+                    {"inputTokens": 900, "outputTokens": 400, "thoughtTokens": 250, "totalTokens": 1300},
+                )
+            return (
+                _make_sample_stage2("CHI", "BUF", 23, 27, 0.64, "MED", "LOW", "HIGH"),
+                "mistral-large-4",
+                {"inputTokens": 1200, "outputTokens": 500, "thoughtTokens": 300, "totalTokens": 1700},
+            )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp)
+            slate_path = data_dir / "test-mistral-v3-slate.json"
+            slate_path.write_text(json.dumps(test_slate, indent=2), encoding="utf-8")
+            with mock.patch.object(arena_cli, "_call_mistral_api", side_effect=fake_mistral):
+                summaries = arena_cli.run_models_for_slate(
+                    slate_id="test-mistral-v3-slate",
+                    model_specs=["mistral:mistral-large-4@medium"],
+                    dry_run=False,
+                    data_dir=data_dir,
+                    allow_late=True,
+                    google_search=False,
+                    engine="v3",
+                    edge_gate_pts=2.0,
+                    total_gate_pts=2.5,
+                )
+            self.assertEqual(len([s for s in summaries if "error" not in s]), 1)
+            self.assertEqual(seen_effort, ["medium", "medium"])
+            saved = json.loads(slate_path.read_text(encoding="utf-8"))
+            self.assertEqual(arena_cli.validate_slate_dict(saved, slate_path.name), [])
+            pred = saved["games"][0]["predictions"][0]
+            self.assertEqual(pred["modelId"], "mistral-large-4")
+            self.assertEqual(pred["modelLabel"], "Mistral Large 4")
+            self.assertEqual(pred["modelMeta"]["provider"], "mistral")
+            self.assertEqual(pred["modelMeta"]["harness"], "arena-cli-mistral-api")
+            self.assertEqual(pred["modelMeta"]["effort"], "medium")
+            self.assertIn("stage1Prior", pred)
+            self.assertIn("edgeVsMarket", pred)
+            self.assertEqual(pred["modelMeta"]["usage"]["thoughtTokens"], 550)
 
     # ------------------------------------------------------------------
     # 4. Two-stage v3 mock execution & provenance

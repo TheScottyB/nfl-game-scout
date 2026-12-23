@@ -21,7 +21,8 @@
 
 ## Core Pipeline Commands
 - Multi-model run (Engine v2 default): `python3 scripts/arena_cli.py run --slate <id> --models <provider:model,...>`
-- Multi-model run (Engine v3.0.0 two-stage market-blind → edge-gated): `python3 scripts/arena_cli.py run --slate <id> --engine v3 --edge-gate 2.0 --total-gate 2.5 --models gemini:gemini-helium@medium,vertex:gemini-4-neon@medium,vertex:gemini-4-carbon@medium,claude-cli:opus@high`
+- Multi-model run (Engine v3.0.0 two-stage market-blind → edge-gated): `python3 scripts/arena_cli.py run --slate <id> --engine v3 --edge-gate 2.0 --total-gate 2.5 --models gemini:gemini-helium@medium,vertex:gemini-4-neon@medium,vertex:gemini-4-carbon@medium,claude-cli:opus@high,mistral:mistral-large-4@medium`
+- Mistral provider pilot: `mistral:<model>[@low|medium|high]` reads `MISTRAL_API_KEY` from env or macOS Keychain (`MISTRAL_API_KEY`) and strips `thinking` content blocks before JSON parsing (`mistral:mistral-large-4@medium`).
 - Zero-leakage Engine v3 replay & backtest: `python3 scripts/backtest_engine.py --models <specs> --edge-gate 2.0 --total-gate 2.5 --pass-label pass1 --out <path>`
 - Roadmap & v3 spec: [docs/ENGINE_ROADMAP_V3_TO_V8.md](./docs/ENGINE_ROADMAP_V3_TO_V8.md) · Outlier forensics: [docs/reports/ENGINE_V3_OUTLIER_FORENSICS.md](./docs/reports/ENGINE_V3_OUTLIER_FORENSICS.md)
 - Studio Short render: `python3 scripts/render_studio_short.py --slate docs/data/<id>.json --cut all`

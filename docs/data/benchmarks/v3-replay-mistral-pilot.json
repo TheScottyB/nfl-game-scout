@@ -1,0 +1,5595 @@
+{
+  "passLabel": "mistral-pilot",
+  "startedAtUtc": "2026-12-23T15:16:19Z",
+  "finishedAtUtc": "2026-12-23T15:23:41Z",
+  "wallSec": 442.27,
+  "config": {
+    "engine": "v3",
+    "engineVersion": "3.0.0",
+    "modelSpecs": [
+      "mistral:mistral-large-4@medium"
+    ],
+    "edgeGatePts": 2.0,
+    "totalGatePts": 2.5,
+    "googleSearch": false,
+    "claudeDisableTools": true,
+    "gameIds": [
+      "seahawks-at-eagles",
+      "bears-at-bills",
+      "bengals-at-panthers",
+      "browns-at-giants",
+      "colts-at-titans",
+      "dolphins-at-packers",
+      "falcons-at-commanders",
+      "jaguars-at-texans",
+      "ravens-at-steelers",
+      "saints-at-buccaneers",
+      "jets-at-cardinals",
+      "broncos-at-raiders",
+      "cowboys-at-rams",
+      "lions-at-vikings",
+      "patriots-at-chiefs"
+    ]
+  },
+  "failures": [],
+  "v3Metrics": {
+    "gameSplits": {
+      "seahawks-at-eagles": "chalk",
+      "bears-at-bills": "chalk",
+      "bengals-at-panthers": "chaos",
+      "browns-at-giants": "chalk",
+      "colts-at-titans": "chaos",
+      "dolphins-at-packers": "chalk",
+      "falcons-at-commanders": "chaos",
+      "jaguars-at-texans": "chaos",
+      "ravens-at-steelers": "chaos",
+      "saints-at-buccaneers": "chaos",
+      "jets-at-cardinals": "chalk",
+      "broncos-at-raiders": "chalk",
+      "cowboys-at-rams": "chalk",
+      "lions-at-vikings": "chaos",
+      "patriots-at-chiefs": "chaos"
+    },
+    "pooled": {
+      "overall": {
+        "n": 15,
+        "su": "6-8-1",
+        "suWinPct": 0.4,
+        "ats": "3-10-2",
+        "atsWinPct": 0.2308,
+        "ou": "7-8-0",
+        "ouWinPct": 0.4667,
+        "underRate": 0.2,
+        "avgAlgoScore": 36.93,
+        "avgOfficialScore": null,
+        "mErr": 9.93,
+        "tErr": 9.27,
+        "rMarginVegas": 0.9405,
+        "rTotalVegas": 0.8484,
+        "brierScore": 0.2823,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": 6728.3,
+        "avgLatencySec": 85.68,
+        "totalCostUsd": null
+      },
+      "chalk": {
+        "n": 7,
+        "su": "6-1-0",
+        "suWinPct": 0.8571,
+        "ats": "2-4-1",
+        "atsWinPct": 0.3333,
+        "ou": "4-3-0",
+        "ouWinPct": 0.5714,
+        "underRate": 0.1429,
+        "avgAlgoScore": 57.0,
+        "avgOfficialScore": null,
+        "mErr": 7.57,
+        "tErr": 7.57,
+        "rMarginVegas": 0.9346,
+        "rTotalVegas": 0.846,
+        "brierScore": 0.1436,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": 6645.6,
+        "avgLatencySec": 82.74,
+        "totalCostUsd": null
+      },
+      "chaos": {
+        "n": 8,
+        "su": "0-7-1",
+        "suWinPct": 0.0,
+        "ats": "1-6-1",
+        "atsWinPct": 0.1429,
+        "ou": "3-5-0",
+        "ouWinPct": 0.375,
+        "underRate": 0.25,
+        "avgAlgoScore": 19.38,
+        "avgOfficialScore": null,
+        "mErr": 12.0,
+        "tErr": 10.75,
+        "rMarginVegas": 0.9626,
+        "rTotalVegas": 0.8426,
+        "brierScore": 0.4036,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": 6800.8,
+        "avgLatencySec": 88.26,
+        "totalCostUsd": null
+      }
+    },
+    "ensemble": {
+      "overall": {
+        "n": 15,
+        "su": "6-8-1",
+        "suWinPct": 0.4,
+        "ats": "3-10-2",
+        "atsWinPct": 0.2308,
+        "ou": "7-8-0",
+        "ouWinPct": 0.4667,
+        "underRate": 0.2,
+        "avgAlgoScore": 36.93,
+        "avgOfficialScore": null,
+        "mErr": 9.93,
+        "tErr": 9.27,
+        "rMarginVegas": 0.9405,
+        "rTotalVegas": 0.8484,
+        "brierScore": 0.2823,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": null
+      },
+      "chalk": {
+        "n": 7,
+        "su": "6-1-0",
+        "suWinPct": 0.8571,
+        "ats": "2-4-1",
+        "atsWinPct": 0.3333,
+        "ou": "4-3-0",
+        "ouWinPct": 0.5714,
+        "underRate": 0.1429,
+        "avgAlgoScore": 57.0,
+        "avgOfficialScore": null,
+        "mErr": 7.57,
+        "tErr": 7.57,
+        "rMarginVegas": 0.9346,
+        "rTotalVegas": 0.846,
+        "brierScore": 0.1436,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": null
+      },
+      "chaos": {
+        "n": 8,
+        "su": "0-7-1",
+        "suWinPct": 0.0,
+        "ats": "1-6-1",
+        "atsWinPct": 0.1429,
+        "ou": "3-5-0",
+        "ouWinPct": 0.375,
+        "underRate": 0.25,
+        "avgAlgoScore": 19.38,
+        "avgOfficialScore": null,
+        "mErr": 12.0,
+        "tErr": 10.75,
+        "rMarginVegas": 0.9626,
+        "rTotalVegas": 0.8426,
+        "brierScore": 0.4036,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": null
+      }
+    },
+    "marketConsensus": {
+      "overall": {
+        "n": 15,
+        "su": "7-7-1",
+        "suWinPct": 0.4667,
+        "ats": "0-0-15",
+        "atsWinPct": null,
+        "ou": "0-0-15",
+        "ouWinPct": null,
+        "underRate": null,
+        "avgAlgoScore": 42.67,
+        "avgOfficialScore": null,
+        "mErr": 9.13,
+        "tErr": 8.07,
+        "rMarginVegas": 1.0,
+        "rTotalVegas": 1.0,
+        "brierScore": 0.2679,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": null
+      },
+      "chalk": {
+        "n": 7,
+        "su": "7-0-0",
+        "suWinPct": 1.0,
+        "ats": "0-0-7",
+        "atsWinPct": null,
+        "ou": "0-0-7",
+        "ouWinPct": null,
+        "underRate": null,
+        "avgAlgoScore": 63.71,
+        "avgOfficialScore": null,
+        "mErr": 6.21,
+        "tErr": 6.71,
+        "rMarginVegas": 1.0,
+        "rTotalVegas": 1.0,
+        "brierScore": 0.0793,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": null
+      },
+      "chaos": {
+        "n": 8,
+        "su": "0-7-1",
+        "suWinPct": 0.0,
+        "ats": "0-0-8",
+        "atsWinPct": null,
+        "ou": "0-0-8",
+        "ouWinPct": null,
+        "underRate": null,
+        "avgAlgoScore": 24.25,
+        "avgOfficialScore": null,
+        "mErr": 11.69,
+        "tErr": 9.25,
+        "rMarginVegas": 1.0,
+        "rTotalVegas": 1.0,
+        "brierScore": 0.433,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": null
+      }
+    },
+    "perModel": {
+      "mistral-large-4": {
+        "overall": {
+          "n": 15,
+          "su": "6-8-1",
+          "suWinPct": 0.4,
+          "ats": "3-10-2",
+          "atsWinPct": 0.2308,
+          "ou": "7-8-0",
+          "ouWinPct": 0.4667,
+          "underRate": 0.2,
+          "avgAlgoScore": 36.93,
+          "avgOfficialScore": null,
+          "mErr": 9.93,
+          "tErr": 9.27,
+          "rMarginVegas": 0.9405,
+          "rTotalVegas": 0.8484,
+          "brierScore": 0.2823,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": 6728.3,
+          "avgLatencySec": 85.68,
+          "totalCostUsd": null
+        },
+        "chalk": {
+          "n": 7,
+          "su": "6-1-0",
+          "suWinPct": 0.8571,
+          "ats": "2-4-1",
+          "atsWinPct": 0.3333,
+          "ou": "4-3-0",
+          "ouWinPct": 0.5714,
+          "underRate": 0.1429,
+          "avgAlgoScore": 57.0,
+          "avgOfficialScore": null,
+          "mErr": 7.57,
+          "tErr": 7.57,
+          "rMarginVegas": 0.9346,
+          "rTotalVegas": 0.846,
+          "brierScore": 0.1436,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": 6645.6,
+          "avgLatencySec": 82.74,
+          "totalCostUsd": null
+        },
+        "chaos": {
+          "n": 8,
+          "su": "0-7-1",
+          "suWinPct": 0.0,
+          "ats": "1-6-1",
+          "atsWinPct": 0.1429,
+          "ou": "3-5-0",
+          "ouWinPct": 0.375,
+          "underRate": 0.25,
+          "avgAlgoScore": 19.38,
+          "avgOfficialScore": null,
+          "mErr": 12.0,
+          "tErr": 10.75,
+          "rMarginVegas": 0.9626,
+          "rTotalVegas": 0.8426,
+          "brierScore": 0.4036,
+          "rule1142Count": 0,
+          "fg55PlusCount": 0,
+          "avgThoughtTokens": 6800.8,
+          "avgLatencySec": 88.26,
+          "totalCostUsd": null
+        }
+      }
+    },
+    "diversity": {
+      "gamesWithMultiModel": 0,
+      "unanimousSuCount": 0,
+      "unanimousSuRate": null,
+      "avgPairwiseSu": null,
+      "avgPairwiseSpread": null,
+      "avgPairwiseTotal": null
+    },
+    "gameRecords": {
+      "seahawks-at-eagles": [
+        {
+          "gameId": "seahawks-at-eagles",
+          "split": "chalk",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 27,
+            "home": 17
+          },
+          "projMarginHome": -10,
+          "projTotal": 44,
+          "marketMarginHome": -11.5,
+          "marketTotal": 39.5,
+          "su": "W",
+          "ats": "W",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 83,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 18,
+            "spreadTotal": 15,
+            "winScriptRef": 15,
+            "orgSentiment": 15,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 2,
+          "tErr": 2,
+          "brier": 0.0324,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 8451,
+          "latencySec": 94.13,
+          "costUsd": null
+        }
+      ],
+      "bears-at-bills": [
+        {
+          "gameId": "bears-at-bills",
+          "split": "chalk",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 24,
+            "home": 27
+          },
+          "projMarginHome": 3,
+          "projTotal": 51,
+          "marketMarginHome": 3.0,
+          "marketTotal": 55.5,
+          "su": "W",
+          "ats": "P",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 61,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 14,
+            "spreadTotal": 4,
+            "winScriptRef": 15,
+            "orgSentiment": 8,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 3,
+          "tErr": 11,
+          "brier": 0.16810000000000003,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 7460,
+          "latencySec": 81.31,
+          "costUsd": null
+        }
+      ],
+      "bengals-at-panthers": [
+        {
+          "gameId": "bengals-at-panthers",
+          "split": "chaos",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 28,
+            "home": 24
+          },
+          "projMarginHome": -4,
+          "projTotal": 52,
+          "marketMarginHome": -3.5,
+          "marketTotal": 55.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 0,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 0,
+            "spreadTotal": 0,
+            "winScriptRef": 0,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 29,
+          "tErr": 13,
+          "brier": 0.4096,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 6221,
+          "latencySec": 72.2,
+          "costUsd": null
+        }
+      ],
+      "browns-at-giants": [
+        {
+          "gameId": "browns-at-giants",
+          "split": "chalk",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 24,
+            "home": 20
+          },
+          "projMarginHome": -4,
+          "projTotal": 44,
+          "marketMarginHome": 3.0,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": false,
+          "algoScore": 10,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 9,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 12,
+          "tErr": 10,
+          "brier": 0.3721,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 7833,
+          "latencySec": 83.8,
+          "costUsd": null
+        }
+      ],
+      "colts-at-titans": [
+        {
+          "gameId": "colts-at-titans",
+          "split": "chaos",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "IND",
+          "projectedScore": {
+            "away": 26,
+            "home": 24
+          },
+          "projMarginHome": -2,
+          "projTotal": 50,
+          "marketMarginHome": -1.5,
+          "marketTotal": 47.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": false,
+          "algoScore": 10,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 9,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 8,
+          "tErr": 16,
+          "brier": 0.31360000000000005,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 8043,
+          "latencySec": 82.88,
+          "costUsd": null
+        }
+      ],
+      "dolphins-at-packers": [
+        {
+          "gameId": "dolphins-at-packers",
+          "split": "chalk",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 16,
+            "home": 27
+          },
+          "projMarginHome": 11,
+          "projTotal": 43,
+          "marketMarginHome": 13.5,
+          "marketTotal": 42.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": false,
+          "algoScore": 48,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 11,
+            "spreadTotal": 0,
+            "winScriptRef": 11,
+            "orgSentiment": 6,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 10,
+          "tErr": 8,
+          "brier": 0.02560000000000001,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 5118,
+          "latencySec": 62.65,
+          "costUsd": null
+        }
+      ],
+      "falcons-at-commanders": [
+        {
+          "gameId": "falcons-at-commanders",
+          "split": "chaos",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 20,
+            "home": 27
+          },
+          "projMarginHome": 7,
+          "projTotal": 47,
+          "marketMarginHome": 5.5,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 25,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 13,
+            "spreadTotal": 7,
+            "winScriptRef": 1,
+            "orgSentiment": 4,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 8,
+          "tErr": 4,
+          "brier": 0.6400000000000001,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 5186,
+          "latencySec": 58.65,
+          "costUsd": null
+        }
+      ],
+      "jaguars-at-texans": [
+        {
+          "gameId": "jaguars-at-texans",
+          "split": "chaos",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 20,
+            "home": 23
+          },
+          "projMarginHome": 3,
+          "projTotal": 43,
+          "marketMarginHome": 3.0,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "P",
+          "ou": "L",
+          "isUnder": false,
+          "algoScore": 15,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 8,
+            "spreadTotal": 4,
+            "winScriptRef": 1,
+            "orgSentiment": 2,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 9,
+          "tErr": 17,
+          "brier": 0.3844,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 7414,
+          "latencySec": 85.6,
+          "costUsd": null
+        }
+      ],
+      "ravens-at-steelers": [
+        {
+          "gameId": "ravens-at-steelers",
+          "split": "chaos",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 20,
+            "home": 24
+          },
+          "projMarginHome": 4,
+          "projTotal": 44,
+          "marketMarginHome": 2.5,
+          "marketTotal": 39.5,
+          "su": "T",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": false,
+          "algoScore": 34,
+          "algoBreakdown": {
+            "winner": 10,
+            "scoreMargin": 11,
+            "spreadTotal": 0,
+            "winScriptRef": 10,
+            "orgSentiment": 3,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 4,
+          "tErr": 18,
+          "brier": 0.03240000000000002,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 5674,
+          "latencySec": 60.33,
+          "costUsd": null
+        }
+      ],
+      "saints-at-buccaneers": [
+        {
+          "gameId": "saints-at-buccaneers",
+          "split": "chaos",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 20,
+            "home": 24
+          },
+          "projMarginHome": 4,
+          "projTotal": 44,
+          "marketMarginHome": 6.5,
+          "marketTotal": 42.5,
+          "su": "L",
+          "ats": "W",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 36,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 7,
+            "spreadTotal": 15,
+            "winScriptRef": 5,
+            "orgSentiment": 9,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 16,
+          "tErr": 8,
+          "brier": 0.36,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 7844,
+          "latencySec": 121.43,
+          "costUsd": null
+        }
+      ],
+      "jets-at-cardinals": [
+        {
+          "gameId": "jets-at-cardinals",
+          "split": "chalk",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "NYJ",
+          "projectedScore": {
+            "away": 24,
+            "home": 20
+          },
+          "projMarginHome": -4,
+          "projTotal": 44,
+          "marketMarginHome": -5.5,
+          "marketTotal": 43.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 54,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 7,
+            "spreadTotal": 7,
+            "winScriptRef": 10,
+            "orgSentiment": 10,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 17,
+          "tErr": 5,
+          "brier": 0.17639999999999997,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 6567,
+          "latencySec": 125.2,
+          "costUsd": null
+        }
+      ],
+      "broncos-at-raiders": [
+        {
+          "gameId": "broncos-at-raiders",
+          "split": "chalk",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "DEN",
+          "projectedScore": {
+            "away": 27,
+            "home": 20
+          },
+          "projMarginHome": -7,
+          "projTotal": 47,
+          "marketMarginHome": -6.5,
+          "marketTotal": 45.0,
+          "su": "W",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 61,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 11,
+            "spreadTotal": 7,
+            "winScriptRef": 13,
+            "orgSentiment": 10,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 6,
+          "tErr": 14,
+          "brier": 0.07840000000000001,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 4784,
+          "latencySec": 57.1,
+          "costUsd": null
+        }
+      ],
+      "cowboys-at-rams": [
+        {
+          "gameId": "cowboys-at-rams",
+          "split": "chalk",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "LAR",
+          "projectedScore": {
+            "away": 26,
+            "home": 30
+          },
+          "projMarginHome": 4,
+          "projTotal": 56,
+          "marketMarginHome": 3.5,
+          "marketTotal": 51.5,
+          "su": "W",
+          "ats": "W",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 82,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 17,
+            "spreadTotal": 15,
+            "winScriptRef": 15,
+            "orgSentiment": 15,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 3,
+          "tErr": 3,
+          "brier": 0.1521,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 6306,
+          "latencySec": 74.97,
+          "costUsd": null
+        }
+      ],
+      "lions-at-vikings": [
+        {
+          "gameId": "lions-at-vikings",
+          "split": "chaos",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "MIN",
+          "projectedScore": {
+            "away": 21,
+            "home": 26
+          },
+          "projMarginHome": 5,
+          "projTotal": 47,
+          "marketMarginHome": 4.5,
+          "marketTotal": 44.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 25,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 13,
+            "spreadTotal": 7,
+            "winScriptRef": 1,
+            "orgSentiment": 4,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 8,
+          "tErr": 4,
+          "brier": 0.4489000000000001,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 4180,
+          "latencySec": 48.12,
+          "costUsd": null
+        }
+      ],
+      "patriots-at-chiefs": [
+        {
+          "gameId": "patriots-at-chiefs",
+          "split": "chaos",
+          "modelId": "mistral-large-4",
+          "winnerAbbr": "KC",
+          "projectedScore": {
+            "away": 13,
+            "home": 24
+          },
+          "projMarginHome": 11,
+          "projTotal": 37,
+          "marketMarginHome": 10.5,
+          "marketTotal": 38.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 10,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 9,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": null,
+          "mErr": 14,
+          "tErr": 6,
+          "brier": 0.6400000000000001,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 9844,
+          "latencySec": 176.85,
+          "costUsd": null
+        }
+      ]
+    }
+  },
+  "v2BaselineMetrics": {
+    "gameSplits": {
+      "seahawks-at-eagles": "chalk",
+      "bears-at-bills": "chalk",
+      "bengals-at-panthers": "chaos",
+      "browns-at-giants": "chalk",
+      "colts-at-titans": "chaos",
+      "dolphins-at-packers": "chalk",
+      "falcons-at-commanders": "chaos",
+      "jaguars-at-texans": "chaos",
+      "ravens-at-steelers": "chaos",
+      "saints-at-buccaneers": "chaos",
+      "jets-at-cardinals": "chalk",
+      "broncos-at-raiders": "chalk",
+      "cowboys-at-rams": "chalk",
+      "lions-at-vikings": "chaos",
+      "patriots-at-chiefs": "chaos"
+    },
+    "pooled": {
+      "overall": {
+        "n": 60,
+        "su": "25-31-4",
+        "suWinPct": 0.4167,
+        "ats": "14-46-0",
+        "atsWinPct": 0.2333,
+        "ou": "27-33-0",
+        "ouWinPct": 0.45,
+        "underRate": 0.75,
+        "avgAlgoScore": 36.13,
+        "avgOfficialScore": 40.2,
+        "mErr": 10.92,
+        "tErr": 8.88,
+        "rMarginVegas": 0.9301,
+        "rTotalVegas": 0.8687,
+        "brierScore": null,
+        "rule1142Count": 8,
+        "fg55PlusCount": 28,
+        "avgThoughtTokens": 5347.8,
+        "avgLatencySec": 69.91,
+        "totalCostUsd": 6.4236
+      },
+      "chalk": {
+        "n": 28,
+        "su": "24-4-0",
+        "suWinPct": 0.8571,
+        "ats": "11-17-0",
+        "atsWinPct": 0.3929,
+        "ou": "16-12-0",
+        "ouWinPct": 0.5714,
+        "underRate": 0.7143,
+        "avgAlgoScore": 57.79,
+        "avgOfficialScore": 59.32,
+        "mErr": 7.39,
+        "tErr": 6.68,
+        "rMarginVegas": 0.924,
+        "rTotalVegas": 0.7617,
+        "brierScore": null,
+        "rule1142Count": 3,
+        "fg55PlusCount": 15,
+        "avgThoughtTokens": 5396.1,
+        "avgLatencySec": 70.98,
+        "totalCostUsd": 2.9145
+      },
+      "chaos": {
+        "n": 32,
+        "su": "1-27-4",
+        "suWinPct": 0.0312,
+        "ats": "3-29-0",
+        "atsWinPct": 0.0938,
+        "ou": "11-21-0",
+        "ouWinPct": 0.3438,
+        "underRate": 0.7812,
+        "avgAlgoScore": 17.19,
+        "avgOfficialScore": 23.47,
+        "mErr": 14.0,
+        "tErr": 10.81,
+        "rMarginVegas": 0.9523,
+        "rTotalVegas": 0.9595,
+        "brierScore": null,
+        "rule1142Count": 5,
+        "fg55PlusCount": 13,
+        "avgThoughtTokens": 5305.5,
+        "avgLatencySec": 68.98,
+        "totalCostUsd": 3.5091
+      }
+    },
+    "ensemble": {
+      "overall": {
+        "n": 15,
+        "su": "6-8-1",
+        "suWinPct": 0.4,
+        "ats": "3-11-1",
+        "atsWinPct": 0.2143,
+        "ou": "7-8-0",
+        "ouWinPct": 0.4667,
+        "underRate": 0.7333,
+        "avgAlgoScore": 35.53,
+        "avgOfficialScore": 40.2,
+        "mErr": 10.92,
+        "tErr": 8.88,
+        "rMarginVegas": 0.9443,
+        "rTotalVegas": 0.8834,
+        "brierScore": null,
+        "rule1142Count": 6,
+        "fg55PlusCount": 13,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": 6.4236
+      },
+      "chalk": {
+        "n": 7,
+        "su": "6-1-0",
+        "suWinPct": 0.8571,
+        "ats": "3-4-0",
+        "atsWinPct": 0.4286,
+        "ou": "4-3-0",
+        "ouWinPct": 0.5714,
+        "underRate": 0.7143,
+        "avgAlgoScore": 58.43,
+        "avgOfficialScore": 59.32,
+        "mErr": 7.39,
+        "tErr": 6.68,
+        "rMarginVegas": 0.9347,
+        "rTotalVegas": 0.7828,
+        "brierScore": null,
+        "rule1142Count": 3,
+        "fg55PlusCount": 7,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": 2.9145
+      },
+      "chaos": {
+        "n": 8,
+        "su": "0-7-1",
+        "suWinPct": 0.0,
+        "ats": "0-7-1",
+        "atsWinPct": 0.0,
+        "ou": "3-5-0",
+        "ouWinPct": 0.375,
+        "underRate": 0.75,
+        "avgAlgoScore": 15.5,
+        "avgOfficialScore": 23.47,
+        "mErr": 14.0,
+        "tErr": 10.81,
+        "rMarginVegas": 0.9785,
+        "rTotalVegas": 0.9721,
+        "brierScore": null,
+        "rule1142Count": 3,
+        "fg55PlusCount": 6,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": 3.5091
+      }
+    },
+    "marketConsensus": {
+      "overall": {
+        "n": 15,
+        "su": "7-7-1",
+        "suWinPct": 0.4667,
+        "ats": "0-0-15",
+        "atsWinPct": null,
+        "ou": "0-0-15",
+        "ouWinPct": null,
+        "underRate": null,
+        "avgAlgoScore": 42.67,
+        "avgOfficialScore": null,
+        "mErr": 9.13,
+        "tErr": 8.07,
+        "rMarginVegas": 1.0,
+        "rTotalVegas": 1.0,
+        "brierScore": 0.2679,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": null
+      },
+      "chalk": {
+        "n": 7,
+        "su": "7-0-0",
+        "suWinPct": 1.0,
+        "ats": "0-0-7",
+        "atsWinPct": null,
+        "ou": "0-0-7",
+        "ouWinPct": null,
+        "underRate": null,
+        "avgAlgoScore": 63.71,
+        "avgOfficialScore": null,
+        "mErr": 6.21,
+        "tErr": 6.71,
+        "rMarginVegas": 1.0,
+        "rTotalVegas": 1.0,
+        "brierScore": 0.0793,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": null
+      },
+      "chaos": {
+        "n": 8,
+        "su": "0-7-1",
+        "suWinPct": 0.0,
+        "ats": "0-0-8",
+        "atsWinPct": null,
+        "ou": "0-0-8",
+        "ouWinPct": null,
+        "underRate": null,
+        "avgAlgoScore": 24.25,
+        "avgOfficialScore": null,
+        "mErr": 11.69,
+        "tErr": 9.25,
+        "rMarginVegas": 1.0,
+        "rTotalVegas": 1.0,
+        "brierScore": 0.433,
+        "rule1142Count": 0,
+        "fg55PlusCount": 0,
+        "avgThoughtTokens": null,
+        "avgLatencySec": null,
+        "totalCostUsd": null
+      }
+    },
+    "perModel": {
+      "claude-opus-5-5": {
+        "overall": {
+          "n": 15,
+          "su": "7-7-1",
+          "suWinPct": 0.4667,
+          "ats": "4-11-0",
+          "atsWinPct": 0.2667,
+          "ou": "7-8-0",
+          "ouWinPct": 0.4667,
+          "underRate": 0.7333,
+          "avgAlgoScore": 39.33,
+          "avgOfficialScore": 42.27,
+          "mErr": 10.33,
+          "tErr": 8.87,
+          "rMarginVegas": 0.9319,
+          "rTotalVegas": 0.9157,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 9,
+          "avgThoughtTokens": null,
+          "avgLatencySec": 19.36,
+          "totalCostUsd": 6.4236
+        },
+        "chalk": {
+          "n": 7,
+          "su": "6-1-0",
+          "suWinPct": 0.8571,
+          "ats": "1-6-0",
+          "atsWinPct": 0.1429,
+          "ou": "4-3-0",
+          "ouWinPct": 0.5714,
+          "underRate": 0.7143,
+          "avgAlgoScore": 53.71,
+          "avgOfficialScore": 56.43,
+          "mErr": 7.86,
+          "tErr": 7.0,
+          "rMarginVegas": 0.9473,
+          "rTotalVegas": 0.8853,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 4,
+          "avgThoughtTokens": null,
+          "avgLatencySec": 19.29,
+          "totalCostUsd": 2.9145
+        },
+        "chaos": {
+          "n": 8,
+          "su": "1-6-1",
+          "suWinPct": 0.125,
+          "ats": "3-5-0",
+          "atsWinPct": 0.375,
+          "ou": "3-5-0",
+          "ouWinPct": 0.375,
+          "underRate": 0.75,
+          "avgAlgoScore": 26.75,
+          "avgOfficialScore": 29.88,
+          "mErr": 12.5,
+          "tErr": 10.5,
+          "rMarginVegas": 0.9152,
+          "rTotalVegas": 0.9668,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 5,
+          "avgThoughtTokens": null,
+          "avgLatencySec": 19.43,
+          "totalCostUsd": 3.5091
+        }
+      },
+      "gemini-4-carbon": {
+        "overall": {
+          "n": 15,
+          "su": "6-8-1",
+          "suWinPct": 0.4,
+          "ats": "4-11-0",
+          "atsWinPct": 0.2667,
+          "ou": "6-9-0",
+          "ouWinPct": 0.4,
+          "underRate": 0.8,
+          "avgAlgoScore": 35.2,
+          "avgOfficialScore": 38.67,
+          "mErr": 11.27,
+          "tErr": 8.87,
+          "rMarginVegas": 0.934,
+          "rTotalVegas": 0.8243,
+          "brierScore": null,
+          "rule1142Count": 6,
+          "fg55PlusCount": 7,
+          "avgThoughtTokens": 9151.9,
+          "avgLatencySec": 191.32,
+          "totalCostUsd": null
+        },
+        "chalk": {
+          "n": 7,
+          "su": "6-1-0",
+          "suWinPct": 0.8571,
+          "ats": "4-3-0",
+          "atsWinPct": 0.5714,
+          "ou": "4-3-0",
+          "ouWinPct": 0.5714,
+          "underRate": 0.7143,
+          "avgAlgoScore": 61.29,
+          "avgOfficialScore": 60.71,
+          "mErr": 6.71,
+          "tErr": 5.57,
+          "rMarginVegas": 0.9222,
+          "rTotalVegas": 0.6797,
+          "brierScore": null,
+          "rule1142Count": 3,
+          "fg55PlusCount": 5,
+          "avgThoughtTokens": 9284.9,
+          "avgLatencySec": 197.56,
+          "totalCostUsd": null
+        },
+        "chaos": {
+          "n": 8,
+          "su": "0-7-1",
+          "suWinPct": 0.0,
+          "ats": "0-8-0",
+          "atsWinPct": 0.0,
+          "ou": "2-6-0",
+          "ouWinPct": 0.25,
+          "underRate": 0.875,
+          "avgAlgoScore": 12.38,
+          "avgOfficialScore": 19.38,
+          "mErr": 15.25,
+          "tErr": 11.75,
+          "rMarginVegas": 0.9629,
+          "rTotalVegas": 0.9382,
+          "brierScore": null,
+          "rule1142Count": 3,
+          "fg55PlusCount": 2,
+          "avgThoughtTokens": 9035.6,
+          "avgLatencySec": 185.87,
+          "totalCostUsd": null
+        }
+      },
+      "gemini-4-neon": {
+        "overall": {
+          "n": 15,
+          "su": "6-8-1",
+          "suWinPct": 0.4,
+          "ats": "4-11-0",
+          "atsWinPct": 0.2667,
+          "ou": "7-8-0",
+          "ouWinPct": 0.4667,
+          "underRate": 0.7333,
+          "avgAlgoScore": 36.0,
+          "avgOfficialScore": 40.33,
+          "mErr": 10.93,
+          "tErr": 8.8,
+          "rMarginVegas": 0.9344,
+          "rTotalVegas": 0.8853,
+          "brierScore": null,
+          "rule1142Count": 1,
+          "fg55PlusCount": 6,
+          "avgThoughtTokens": 3353.3,
+          "avgLatencySec": 47.32,
+          "totalCostUsd": null
+        },
+        "chalk": {
+          "n": 7,
+          "su": "6-1-0",
+          "suWinPct": 0.8571,
+          "ats": "4-3-0",
+          "atsWinPct": 0.5714,
+          "ou": "4-3-0",
+          "ouWinPct": 0.5714,
+          "underRate": 0.7143,
+          "avgAlgoScore": 60.14,
+          "avgOfficialScore": 61.43,
+          "mErr": 7.29,
+          "tErr": 7.0,
+          "rMarginVegas": 0.9215,
+          "rTotalVegas": 0.7894,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 3,
+          "avgThoughtTokens": 3525.4,
+          "avgLatencySec": 48.11,
+          "totalCostUsd": null
+        },
+        "chaos": {
+          "n": 8,
+          "su": "0-7-1",
+          "suWinPct": 0.0,
+          "ats": "0-8-0",
+          "atsWinPct": 0.0,
+          "ou": "3-5-0",
+          "ouWinPct": 0.375,
+          "underRate": 0.75,
+          "avgAlgoScore": 14.88,
+          "avgOfficialScore": 21.88,
+          "mErr": 14.12,
+          "tErr": 10.38,
+          "rMarginVegas": 0.9798,
+          "rTotalVegas": 0.9787,
+          "brierScore": null,
+          "rule1142Count": 1,
+          "fg55PlusCount": 3,
+          "avgThoughtTokens": 3202.6,
+          "avgLatencySec": 46.63,
+          "totalCostUsd": null
+        }
+      },
+      "gemini-helium": {
+        "overall": {
+          "n": 15,
+          "su": "6-8-1",
+          "suWinPct": 0.4,
+          "ats": "2-13-0",
+          "atsWinPct": 0.1333,
+          "ou": "7-8-0",
+          "ouWinPct": 0.4667,
+          "underRate": 0.7333,
+          "avgAlgoScore": 34.0,
+          "avgOfficialScore": 39.53,
+          "mErr": 11.13,
+          "tErr": 9.0,
+          "rMarginVegas": 0.9323,
+          "rTotalVegas": 0.8578,
+          "brierScore": null,
+          "rule1142Count": 1,
+          "fg55PlusCount": 6,
+          "avgThoughtTokens": 3538.1,
+          "avgLatencySec": 21.64,
+          "totalCostUsd": null
+        },
+        "chalk": {
+          "n": 7,
+          "su": "6-1-0",
+          "suWinPct": 0.8571,
+          "ats": "2-5-0",
+          "atsWinPct": 0.2857,
+          "ou": "4-3-0",
+          "ouWinPct": 0.5714,
+          "underRate": 0.7143,
+          "avgAlgoScore": 56.0,
+          "avgOfficialScore": 58.71,
+          "mErr": 7.71,
+          "tErr": 7.14,
+          "rMarginVegas": 0.9337,
+          "rTotalVegas": 0.7237,
+          "brierScore": null,
+          "rule1142Count": 0,
+          "fg55PlusCount": 3,
+          "avgThoughtTokens": 3378.1,
+          "avgLatencySec": 18.96,
+          "totalCostUsd": null
+        },
+        "chaos": {
+          "n": 8,
+          "su": "0-7-1",
+          "suWinPct": 0.0,
+          "ats": "0-8-0",
+          "atsWinPct": 0.0,
+          "ou": "3-5-0",
+          "ouWinPct": 0.375,
+          "underRate": 0.75,
+          "avgAlgoScore": 14.75,
+          "avgOfficialScore": 22.75,
+          "mErr": 14.12,
+          "tErr": 10.62,
+          "rMarginVegas": 0.9803,
+          "rTotalVegas": 0.9696,
+          "brierScore": null,
+          "rule1142Count": 1,
+          "fg55PlusCount": 3,
+          "avgThoughtTokens": 3678.1,
+          "avgLatencySec": 23.99,
+          "totalCostUsd": null
+        }
+      }
+    },
+    "diversity": {
+      "gamesWithMultiModel": 15,
+      "unanimousSuCount": 14,
+      "unanimousSuRate": 0.9333,
+      "avgPairwiseSu": 0.9667,
+      "avgPairwiseSpread": 0.7778,
+      "avgPairwiseTotal": 0.9667
+    },
+    "gameRecords": {
+      "seahawks-at-eagles": [
+        {
+          "gameId": "seahawks-at-eagles",
+          "split": "chalk",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 26,
+            "home": 10
+          },
+          "projMarginHome": -16,
+          "projTotal": 36,
+          "marketMarginHome": -11.5,
+          "marketTotal": 39.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 50,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 13,
+            "spreadTotal": 0,
+            "winScriptRef": 11,
+            "orgSentiment": 6,
+            "surpriseBonus": 0
+          },
+          "officialScore": 50,
+          "mErr": 8,
+          "tErr": 6,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": null,
+          "latencySec": 21.81,
+          "costUsd": 0.366419
+        },
+        {
+          "gameId": "seahawks-at-eagles",
+          "split": "chalk",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 27,
+            "home": 9
+          },
+          "projMarginHome": -18,
+          "projTotal": 36,
+          "marketMarginHome": -11.5,
+          "marketTotal": 39.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 48,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 11,
+            "spreadTotal": 0,
+            "winScriptRef": 11,
+            "orgSentiment": 6,
+            "surpriseBonus": 0
+          },
+          "officialScore": 49,
+          "mErr": 10,
+          "tErr": 6,
+          "brier": null,
+          "hasRule1142": true,
+          "hasFg55Plus": true,
+          "thoughtTokens": 8248,
+          "latencySec": 144.07,
+          "costUsd": null
+        },
+        {
+          "gameId": "seahawks-at-eagles",
+          "split": "chalk",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 24,
+            "home": 10
+          },
+          "projMarginHome": -14,
+          "projTotal": 34,
+          "marketMarginHome": -11.5,
+          "marketTotal": 39.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 52,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 13,
+            "spreadTotal": 0,
+            "winScriptRef": 13,
+            "orgSentiment": 6,
+            "surpriseBonus": 0
+          },
+          "officialScore": 59,
+          "mErr": 6,
+          "tErr": 8,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 2995,
+          "latencySec": 41.73,
+          "costUsd": null
+        },
+        {
+          "gameId": "seahawks-at-eagles",
+          "split": "chalk",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 24,
+            "home": 10
+          },
+          "projMarginHome": -14,
+          "projTotal": 34,
+          "marketMarginHome": -11.5,
+          "marketTotal": 39.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 52,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 13,
+            "spreadTotal": 0,
+            "winScriptRef": 13,
+            "orgSentiment": 6,
+            "surpriseBonus": 0
+          },
+          "officialScore": 60,
+          "mErr": 6,
+          "tErr": 8,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 3128,
+          "latencySec": 18.31,
+          "costUsd": null
+        }
+      ],
+      "bears-at-bills": [
+        {
+          "gameId": "bears-at-bills",
+          "split": "chalk",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 24,
+            "home": 26
+          },
+          "projMarginHome": 2,
+          "projTotal": 50,
+          "marketMarginHome": 3.0,
+          "marketTotal": 55.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 54,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 13,
+            "spreadTotal": 0,
+            "winScriptRef": 15,
+            "orgSentiment": 6,
+            "surpriseBonus": 0
+          },
+          "officialScore": 59,
+          "mErr": 4,
+          "tErr": 12,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": null,
+          "latencySec": 19.34,
+          "costUsd": 0.364291
+        },
+        {
+          "gameId": "bears-at-bills",
+          "split": "chalk",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 23,
+            "home": 27
+          },
+          "projMarginHome": 4,
+          "projTotal": 50,
+          "marketMarginHome": 3.0,
+          "marketTotal": 55.5,
+          "su": "W",
+          "ats": "W",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 68,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 14,
+            "spreadTotal": 8,
+            "winScriptRef": 15,
+            "orgSentiment": 11,
+            "surpriseBonus": 0
+          },
+          "officialScore": 69,
+          "mErr": 2,
+          "tErr": 12,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 9621,
+          "latencySec": 410.89,
+          "costUsd": null
+        },
+        {
+          "gameId": "bears-at-bills",
+          "split": "chalk",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 23,
+            "home": 27
+          },
+          "projMarginHome": 4,
+          "projTotal": 50,
+          "marketMarginHome": 3.0,
+          "marketTotal": 55.5,
+          "su": "W",
+          "ats": "W",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 68,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 14,
+            "spreadTotal": 8,
+            "winScriptRef": 15,
+            "orgSentiment": 11,
+            "surpriseBonus": 0
+          },
+          "officialScore": 70,
+          "mErr": 2,
+          "tErr": 12,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 3346,
+          "latencySec": 43.94,
+          "costUsd": null
+        },
+        {
+          "gameId": "bears-at-bills",
+          "split": "chalk",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 23,
+            "home": 24
+          },
+          "projMarginHome": 1,
+          "projTotal": 47,
+          "marketMarginHome": 3.0,
+          "marketTotal": 55.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 51,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 12,
+            "spreadTotal": 0,
+            "winScriptRef": 13,
+            "orgSentiment": 6,
+            "surpriseBonus": 0
+          },
+          "officialScore": 57,
+          "mErr": 5,
+          "tErr": 15,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 5019,
+          "latencySec": 27.6,
+          "costUsd": null
+        }
+      ],
+      "bengals-at-panthers": [
+        {
+          "gameId": "bengals-at-panthers",
+          "split": "chaos",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 30,
+            "home": 27
+          },
+          "projMarginHome": -3,
+          "projTotal": 57,
+          "marketMarginHome": -3.5,
+          "marketTotal": 55.5,
+          "su": "L",
+          "ats": "W",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 29,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 0,
+            "spreadTotal": 15,
+            "winScriptRef": 5,
+            "orgSentiment": 9,
+            "surpriseBonus": 0
+          },
+          "officialScore": 34,
+          "mErr": 28,
+          "tErr": 8,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": null,
+          "latencySec": 21.0,
+          "costUsd": 0.383835
+        },
+        {
+          "gameId": "bengals-at-panthers",
+          "split": "chaos",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 31,
+            "home": 23
+          },
+          "projMarginHome": -8,
+          "projTotal": 54,
+          "marketMarginHome": -3.5,
+          "marketTotal": 55.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 0,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 0,
+            "spreadTotal": 0,
+            "winScriptRef": 0,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 12,
+          "mErr": 33,
+          "tErr": 11,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 12391,
+          "latencySec": 170.48,
+          "costUsd": null
+        },
+        {
+          "gameId": "bengals-at-panthers",
+          "split": "chaos",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 34,
+            "home": 27
+          },
+          "projMarginHome": -7,
+          "projTotal": 61,
+          "marketMarginHome": -3.5,
+          "marketTotal": 55.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 11,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 0,
+            "spreadTotal": 7,
+            "winScriptRef": 0,
+            "orgSentiment": 4,
+            "surpriseBonus": 0
+          },
+          "officialScore": 26,
+          "mErr": 32,
+          "tErr": 4,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 3069,
+          "latencySec": 37.0,
+          "costUsd": null
+        },
+        {
+          "gameId": "bengals-at-panthers",
+          "split": "chaos",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 34,
+            "home": 27
+          },
+          "projMarginHome": -7,
+          "projTotal": 61,
+          "marketMarginHome": -3.5,
+          "marketTotal": 55.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 11,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 0,
+            "spreadTotal": 7,
+            "winScriptRef": 0,
+            "orgSentiment": 4,
+            "surpriseBonus": 0
+          },
+          "officialScore": 26,
+          "mErr": 32,
+          "tErr": 4,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 3190,
+          "latencySec": 34.56,
+          "costUsd": null
+        }
+      ],
+      "browns-at-giants": [
+        {
+          "gameId": "browns-at-giants",
+          "split": "chalk",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 20,
+            "home": 17
+          },
+          "projMarginHome": -3,
+          "projTotal": 37,
+          "marketMarginHome": 3.0,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 24,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 12,
+            "spreadTotal": 7,
+            "winScriptRef": 1,
+            "orgSentiment": 4,
+            "surpriseBonus": 0
+          },
+          "officialScore": 33,
+          "mErr": 11,
+          "tErr": 3,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": null,
+          "latencySec": 19.8,
+          "costUsd": 0.361823
+        },
+        {
+          "gameId": "browns-at-giants",
+          "split": "chalk",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 20,
+            "home": 17
+          },
+          "projMarginHome": -3,
+          "projTotal": 37,
+          "marketMarginHome": 3.0,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 24,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 12,
+            "spreadTotal": 7,
+            "winScriptRef": 1,
+            "orgSentiment": 4,
+            "surpriseBonus": 0
+          },
+          "officialScore": 33,
+          "mErr": 11,
+          "tErr": 3,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 12053,
+          "latencySec": 211.95,
+          "costUsd": null
+        },
+        {
+          "gameId": "browns-at-giants",
+          "split": "chalk",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 20,
+            "home": 17
+          },
+          "projMarginHome": -3,
+          "projTotal": 37,
+          "marketMarginHome": 3.0,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 24,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 12,
+            "spreadTotal": 7,
+            "winScriptRef": 1,
+            "orgSentiment": 4,
+            "surpriseBonus": 0
+          },
+          "officialScore": 33,
+          "mErr": 11,
+          "tErr": 3,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 3007,
+          "latencySec": 40.75,
+          "costUsd": null
+        },
+        {
+          "gameId": "browns-at-giants",
+          "split": "chalk",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 20,
+            "home": 17
+          },
+          "projMarginHome": -3,
+          "projTotal": 37,
+          "marketMarginHome": 3.0,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 24,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 12,
+            "spreadTotal": 7,
+            "winScriptRef": 1,
+            "orgSentiment": 4,
+            "surpriseBonus": 0
+          },
+          "officialScore": 33,
+          "mErr": 11,
+          "tErr": 3,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 2711,
+          "latencySec": 12.03,
+          "costUsd": null
+        }
+      ],
+      "colts-at-titans": [
+        {
+          "gameId": "colts-at-titans",
+          "split": "chaos",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "TEN",
+          "projectedScore": {
+            "away": 24,
+            "home": 27
+          },
+          "projMarginHome": 3,
+          "projTotal": 51,
+          "marketMarginHome": -1.5,
+          "marketTotal": 47.5,
+          "su": "W",
+          "ats": "W",
+          "ou": "L",
+          "isUnder": false,
+          "algoScore": 66,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 12,
+            "spreadTotal": 8,
+            "winScriptRef": 15,
+            "orgSentiment": 11,
+            "surpriseBonus": 0
+          },
+          "officialScore": 61,
+          "mErr": 3,
+          "tErr": 17,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": null,
+          "latencySec": 16.63,
+          "costUsd": 0.370565
+        },
+        {
+          "gameId": "colts-at-titans",
+          "split": "chaos",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "IND",
+          "projectedScore": {
+            "away": 27,
+            "home": 24
+          },
+          "projMarginHome": -3,
+          "projTotal": 51,
+          "marketMarginHome": -1.5,
+          "marketTotal": 47.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": false,
+          "algoScore": 9,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 8,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 16,
+          "mErr": 9,
+          "tErr": 17,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 8490,
+          "latencySec": 129.16,
+          "costUsd": null
+        },
+        {
+          "gameId": "colts-at-titans",
+          "split": "chaos",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "IND",
+          "projectedScore": {
+            "away": 27,
+            "home": 24
+          },
+          "projMarginHome": -3,
+          "projTotal": 51,
+          "marketMarginHome": -1.5,
+          "marketTotal": 47.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": false,
+          "algoScore": 9,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 8,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 16,
+          "mErr": 9,
+          "tErr": 17,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 3293,
+          "latencySec": 75.71,
+          "costUsd": null
+        },
+        {
+          "gameId": "colts-at-titans",
+          "split": "chaos",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "IND",
+          "projectedScore": {
+            "away": 27,
+            "home": 24
+          },
+          "projMarginHome": -3,
+          "projTotal": 51,
+          "marketMarginHome": -1.5,
+          "marketTotal": 47.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": false,
+          "algoScore": 9,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 8,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 16,
+          "mErr": 9,
+          "tErr": 17,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 3961,
+          "latencySec": 21.02,
+          "costUsd": null
+        }
+      ],
+      "dolphins-at-packers": [
+        {
+          "gameId": "dolphins-at-packers",
+          "split": "chalk",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 13,
+            "home": 26
+          },
+          "projMarginHome": 13,
+          "projTotal": 39,
+          "marketMarginHome": 13.5,
+          "marketTotal": 42.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 61,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 13,
+            "spreadTotal": 7,
+            "winScriptRef": 11,
+            "orgSentiment": 10,
+            "surpriseBonus": 0
+          },
+          "officialScore": 62,
+          "mErr": 8,
+          "tErr": 4,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": null,
+          "latencySec": 20.25,
+          "costUsd": 0.360181
+        },
+        {
+          "gameId": "dolphins-at-packers",
+          "split": "chalk",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 10,
+            "home": 27
+          },
+          "projMarginHome": 17,
+          "projTotal": 37,
+          "marketMarginHome": 13.5,
+          "marketTotal": 42.5,
+          "su": "W",
+          "ats": "W",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 82,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 17,
+            "spreadTotal": 15,
+            "winScriptRef": 15,
+            "orgSentiment": 15,
+            "surpriseBonus": 0
+          },
+          "officialScore": 76,
+          "mErr": 4,
+          "tErr": 2,
+          "brier": null,
+          "hasRule1142": true,
+          "hasFg55Plus": true,
+          "thoughtTokens": 11127,
+          "latencySec": 153.98,
+          "costUsd": null
+        },
+        {
+          "gameId": "dolphins-at-packers",
+          "split": "chalk",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 13,
+            "home": 27
+          },
+          "projMarginHome": 14,
+          "projTotal": 40,
+          "marketMarginHome": 13.5,
+          "marketTotal": 42.5,
+          "su": "W",
+          "ats": "W",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 77,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 14,
+            "spreadTotal": 15,
+            "winScriptRef": 13,
+            "orgSentiment": 15,
+            "surpriseBonus": 0
+          },
+          "officialScore": 72,
+          "mErr": 7,
+          "tErr": 5,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 2972,
+          "latencySec": 44.61,
+          "costUsd": null
+        },
+        {
+          "gameId": "dolphins-at-packers",
+          "split": "chalk",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "GB",
+          "projectedScore": {
+            "away": 14,
+            "home": 27
+          },
+          "projMarginHome": 13,
+          "projTotal": 41,
+          "marketMarginHome": 13.5,
+          "marketTotal": 42.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 61,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 13,
+            "spreadTotal": 7,
+            "winScriptRef": 11,
+            "orgSentiment": 10,
+            "surpriseBonus": 0
+          },
+          "officialScore": 60,
+          "mErr": 8,
+          "tErr": 6,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 4153,
+          "latencySec": 18.7,
+          "costUsd": null
+        }
+      ],
+      "falcons-at-commanders": [
+        {
+          "gameId": "falcons-at-commanders",
+          "split": "chaos",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 13,
+            "home": 24
+          },
+          "projMarginHome": 11,
+          "projTotal": 37,
+          "marketMarginHome": 5.5,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 11,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 10,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 18,
+          "mErr": 12,
+          "tErr": 6,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": null,
+          "latencySec": 20.44,
+          "costUsd": 0.358669
+        },
+        {
+          "gameId": "falcons-at-commanders",
+          "split": "chaos",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 13,
+            "home": 24
+          },
+          "projMarginHome": 11,
+          "projTotal": 37,
+          "marketMarginHome": 5.5,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 11,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 10,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 18,
+          "mErr": 12,
+          "tErr": 6,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 8751,
+          "latencySec": 118.59,
+          "costUsd": null
+        },
+        {
+          "gameId": "falcons-at-commanders",
+          "split": "chaos",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 13,
+            "home": 23
+          },
+          "projMarginHome": 10,
+          "projTotal": 36,
+          "marketMarginHome": 5.5,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 11,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 10,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 19,
+          "mErr": 11,
+          "tErr": 7,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 3354,
+          "latencySec": 48.59,
+          "costUsd": null
+        },
+        {
+          "gameId": "falcons-at-commanders",
+          "split": "chaos",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "WAS",
+          "projectedScore": {
+            "away": 13,
+            "home": 23
+          },
+          "projMarginHome": 10,
+          "projTotal": 36,
+          "marketMarginHome": 5.5,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 11,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 10,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 19,
+          "mErr": 11,
+          "tErr": 7,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 5239,
+          "latencySec": 25.06,
+          "costUsd": null
+        }
+      ],
+      "jaguars-at-texans": [
+        {
+          "gameId": "jaguars-at-texans",
+          "split": "chaos",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 17,
+            "home": 19
+          },
+          "projMarginHome": 2,
+          "projTotal": 36,
+          "marketMarginHome": 3.0,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "W",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 40,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 11,
+            "spreadTotal": 15,
+            "winScriptRef": 5,
+            "orgSentiment": 9,
+            "surpriseBonus": 0
+          },
+          "officialScore": 43,
+          "mErr": 8,
+          "tErr": 10,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": null,
+          "latencySec": 19.35,
+          "costUsd": 0.476898
+        },
+        {
+          "gameId": "jaguars-at-texans",
+          "split": "chaos",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 16,
+            "home": 23
+          },
+          "projMarginHome": 7,
+          "projTotal": 39,
+          "marketMarginHome": 3.0,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 19,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 7,
+            "spreadTotal": 7,
+            "winScriptRef": 1,
+            "orgSentiment": 4,
+            "surpriseBonus": 0
+          },
+          "officialScore": 28,
+          "mErr": 13,
+          "tErr": 13,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 11026,
+          "latencySec": 203.58,
+          "costUsd": null
+        },
+        {
+          "gameId": "jaguars-at-texans",
+          "split": "chaos",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 16,
+            "home": 20
+          },
+          "projMarginHome": 4,
+          "projTotal": 36,
+          "marketMarginHome": 3.0,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 22,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 10,
+            "spreadTotal": 7,
+            "winScriptRef": 1,
+            "orgSentiment": 4,
+            "surpriseBonus": 0
+          },
+          "officialScore": 32,
+          "mErr": 10,
+          "tErr": 10,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 2877,
+          "latencySec": 31.82,
+          "costUsd": null
+        },
+        {
+          "gameId": "jaguars-at-texans",
+          "split": "chaos",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 16,
+            "home": 20
+          },
+          "projMarginHome": 4,
+          "projTotal": 36,
+          "marketMarginHome": 3.0,
+          "marketTotal": 41.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 22,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 10,
+            "spreadTotal": 7,
+            "winScriptRef": 1,
+            "orgSentiment": 4,
+            "surpriseBonus": 0
+          },
+          "officialScore": 32,
+          "mErr": 10,
+          "tErr": 10,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 3487,
+          "latencySec": 22.59,
+          "costUsd": null
+        }
+      ],
+      "ravens-at-steelers": [
+        {
+          "gameId": "ravens-at-steelers",
+          "split": "chaos",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 16,
+            "home": 20
+          },
+          "projMarginHome": 4,
+          "projTotal": 36,
+          "marketMarginHome": 2.5,
+          "marketTotal": 39.5,
+          "su": "T",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 48,
+          "algoBreakdown": {
+            "winner": 10,
+            "scoreMargin": 14,
+            "spreadTotal": 7,
+            "winScriptRef": 10,
+            "orgSentiment": 7,
+            "surpriseBonus": 0
+          },
+          "officialScore": 39,
+          "mErr": 4,
+          "tErr": 10,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": null,
+          "latencySec": 20.53,
+          "costUsd": 0.504198
+        },
+        {
+          "gameId": "ravens-at-steelers",
+          "split": "chaos",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 14,
+            "home": 20
+          },
+          "projMarginHome": 6,
+          "projTotal": 34,
+          "marketMarginHome": 2.5,
+          "marketTotal": 39.5,
+          "su": "T",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 45,
+          "algoBreakdown": {
+            "winner": 10,
+            "scoreMargin": 13,
+            "spreadTotal": 7,
+            "winScriptRef": 8,
+            "orgSentiment": 7,
+            "surpriseBonus": 0
+          },
+          "officialScore": 40,
+          "mErr": 6,
+          "tErr": 8,
+          "brier": null,
+          "hasRule1142": true,
+          "hasFg55Plus": false,
+          "thoughtTokens": 8161,
+          "latencySec": 409.15,
+          "costUsd": null
+        },
+        {
+          "gameId": "ravens-at-steelers",
+          "split": "chaos",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 16,
+            "home": 20
+          },
+          "projMarginHome": 4,
+          "projTotal": 36,
+          "marketMarginHome": 2.5,
+          "marketTotal": 39.5,
+          "su": "T",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 48,
+          "algoBreakdown": {
+            "winner": 10,
+            "scoreMargin": 14,
+            "spreadTotal": 7,
+            "winScriptRef": 10,
+            "orgSentiment": 7,
+            "surpriseBonus": 0
+          },
+          "officialScore": 40,
+          "mErr": 4,
+          "tErr": 10,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 3060,
+          "latencySec": 58.63,
+          "costUsd": null
+        },
+        {
+          "gameId": "ravens-at-steelers",
+          "split": "chaos",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "PIT",
+          "projectedScore": {
+            "away": 17,
+            "home": 20
+          },
+          "projMarginHome": 3,
+          "projTotal": 37,
+          "marketMarginHome": 2.5,
+          "marketTotal": 39.5,
+          "su": "T",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": true,
+          "algoScore": 48,
+          "algoBreakdown": {
+            "winner": 10,
+            "scoreMargin": 14,
+            "spreadTotal": 7,
+            "winScriptRef": 10,
+            "orgSentiment": 7,
+            "surpriseBonus": 0
+          },
+          "officialScore": 40,
+          "mErr": 3,
+          "tErr": 11,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 3254,
+          "latencySec": 18.72,
+          "costUsd": null
+        }
+      ],
+      "saints-at-buccaneers": [
+        {
+          "gameId": "saints-at-buccaneers",
+          "split": "chaos",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 16,
+            "home": 24
+          },
+          "projMarginHome": 8,
+          "projTotal": 40,
+          "marketMarginHome": 6.5,
+          "marketTotal": 42.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 3,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 3,
+            "spreadTotal": 0,
+            "winScriptRef": 0,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 12,
+          "mErr": 20,
+          "tErr": 12,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": null,
+          "latencySec": 19.3,
+          "costUsd": 0.481826
+        },
+        {
+          "gameId": "saints-at-buccaneers",
+          "split": "chaos",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 13,
+            "home": 23
+          },
+          "projMarginHome": 10,
+          "projTotal": 36,
+          "marketMarginHome": 6.5,
+          "marketTotal": 42.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 0,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 0,
+            "spreadTotal": 0,
+            "winScriptRef": 0,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 10,
+          "mErr": 22,
+          "tErr": 16,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 7741,
+          "latencySec": 140.89,
+          "costUsd": null
+        },
+        {
+          "gameId": "saints-at-buccaneers",
+          "split": "chaos",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 14,
+            "home": 24
+          },
+          "projMarginHome": 10,
+          "projTotal": 38,
+          "marketMarginHome": 6.5,
+          "marketTotal": 42.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 1,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 1,
+            "spreadTotal": 0,
+            "winScriptRef": 0,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 10,
+          "mErr": 22,
+          "tErr": 14,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 4010,
+          "latencySec": 36.54,
+          "costUsd": null
+        },
+        {
+          "gameId": "saints-at-buccaneers",
+          "split": "chaos",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 14,
+            "home": 24
+          },
+          "projMarginHome": 10,
+          "projTotal": 38,
+          "marketMarginHome": 6.5,
+          "marketTotal": 42.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 1,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 1,
+            "spreadTotal": 0,
+            "winScriptRef": 0,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 10,
+          "mErr": 22,
+          "tErr": 14,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 4052,
+          "latencySec": 32.7,
+          "costUsd": null
+        }
+      ],
+      "jets-at-cardinals": [
+        {
+          "gameId": "jets-at-cardinals",
+          "split": "chalk",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "NYJ",
+          "projectedScore": {
+            "away": 24,
+            "home": 20
+          },
+          "projMarginHome": -4,
+          "projTotal": 44,
+          "marketMarginHome": -5.5,
+          "marketTotal": 43.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 54,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 7,
+            "spreadTotal": 7,
+            "winScriptRef": 10,
+            "orgSentiment": 10,
+            "surpriseBonus": 0
+          },
+          "officialScore": 50,
+          "mErr": 17,
+          "tErr": 5,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": null,
+          "latencySec": 17.89,
+          "costUsd": 0.49793
+        },
+        {
+          "gameId": "jets-at-cardinals",
+          "split": "chalk",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "NYJ",
+          "projectedScore": {
+            "away": 26,
+            "home": 23
+          },
+          "projMarginHome": -3,
+          "projTotal": 49,
+          "marketMarginHome": -5.5,
+          "marketTotal": 43.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 55,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 8,
+            "spreadTotal": 7,
+            "winScriptRef": 10,
+            "orgSentiment": 10,
+            "surpriseBonus": 0
+          },
+          "officialScore": 54,
+          "mErr": 18,
+          "tErr": 0,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 9042,
+          "latencySec": 162.45,
+          "costUsd": null
+        },
+        {
+          "gameId": "jets-at-cardinals",
+          "split": "chalk",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "NYJ",
+          "projectedScore": {
+            "away": 24,
+            "home": 23
+          },
+          "projMarginHome": -1,
+          "projTotal": 47,
+          "marketMarginHome": -5.5,
+          "marketTotal": 43.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 53,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 6,
+            "spreadTotal": 7,
+            "winScriptRef": 10,
+            "orgSentiment": 10,
+            "surpriseBonus": 0
+          },
+          "officialScore": 52,
+          "mErr": 20,
+          "tErr": 2,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 5354,
+          "latencySec": 56.06,
+          "costUsd": null
+        },
+        {
+          "gameId": "jets-at-cardinals",
+          "split": "chalk",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "NYJ",
+          "projectedScore": {
+            "away": 24,
+            "home": 21
+          },
+          "projMarginHome": -3,
+          "projTotal": 45,
+          "marketMarginHome": -5.5,
+          "marketTotal": 43.5,
+          "su": "W",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 54,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 7,
+            "spreadTotal": 7,
+            "winScriptRef": 10,
+            "orgSentiment": 10,
+            "surpriseBonus": 0
+          },
+          "officialScore": 52,
+          "mErr": 18,
+          "tErr": 4,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 2548,
+          "latencySec": 14.84,
+          "costUsd": null
+        }
+      ],
+      "broncos-at-raiders": [
+        {
+          "gameId": "broncos-at-raiders",
+          "split": "chalk",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "DEN",
+          "projectedScore": {
+            "away": 27,
+            "home": 20
+          },
+          "projMarginHome": -7,
+          "projTotal": 47,
+          "marketMarginHome": -6.5,
+          "marketTotal": 45.0,
+          "su": "W",
+          "ats": "L",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 61,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 11,
+            "spreadTotal": 7,
+            "winScriptRef": 13,
+            "orgSentiment": 10,
+            "surpriseBonus": 0
+          },
+          "officialScore": 69,
+          "mErr": 6,
+          "tErr": 14,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": null,
+          "latencySec": 16.4,
+          "costUsd": 0.480034
+        },
+        {
+          "gameId": "broncos-at-raiders",
+          "split": "chalk",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "DEN",
+          "projectedScore": {
+            "away": 27,
+            "home": 24
+          },
+          "projMarginHome": -3,
+          "projTotal": 51,
+          "marketMarginHome": -6.5,
+          "marketTotal": 45.0,
+          "su": "W",
+          "ats": "W",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 80,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 15,
+            "spreadTotal": 15,
+            "winScriptRef": 15,
+            "orgSentiment": 15,
+            "surpriseBonus": 0
+          },
+          "officialScore": 72,
+          "mErr": 2,
+          "tErr": 10,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 6907,
+          "latencySec": 141.28,
+          "costUsd": null
+        },
+        {
+          "gameId": "broncos-at-raiders",
+          "split": "chalk",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "DEN",
+          "projectedScore": {
+            "away": 27,
+            "home": 21
+          },
+          "projMarginHome": -6,
+          "projTotal": 48,
+          "marketMarginHome": -6.5,
+          "marketTotal": 45.0,
+          "su": "W",
+          "ats": "W",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 75,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 12,
+            "spreadTotal": 15,
+            "winScriptRef": 13,
+            "orgSentiment": 15,
+            "surpriseBonus": 0
+          },
+          "officialScore": 73,
+          "mErr": 5,
+          "tErr": 13,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 3762,
+          "latencySec": 63.44,
+          "costUsd": null
+        },
+        {
+          "gameId": "broncos-at-raiders",
+          "split": "chalk",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "DEN",
+          "projectedScore": {
+            "away": 27,
+            "home": 23
+          },
+          "projMarginHome": -4,
+          "projTotal": 50,
+          "marketMarginHome": -6.5,
+          "marketTotal": 45.0,
+          "su": "W",
+          "ats": "W",
+          "ou": "W",
+          "isUnder": false,
+          "algoScore": 79,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 14,
+            "spreadTotal": 15,
+            "winScriptRef": 15,
+            "orgSentiment": 15,
+            "surpriseBonus": 0
+          },
+          "officialScore": 75,
+          "mErr": 3,
+          "tErr": 11,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 2995,
+          "latencySec": 20.02,
+          "costUsd": null
+        }
+      ],
+      "cowboys-at-rams": [
+        {
+          "gameId": "cowboys-at-rams",
+          "split": "chalk",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "LAR",
+          "projectedScore": {
+            "away": 21,
+            "home": 27
+          },
+          "projMarginHome": 6,
+          "projTotal": 48,
+          "marketMarginHome": 3.5,
+          "marketTotal": 51.5,
+          "su": "W",
+          "ats": "W",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 72,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 18,
+            "spreadTotal": 8,
+            "winScriptRef": 15,
+            "orgSentiment": 11,
+            "surpriseBonus": 0
+          },
+          "officialScore": 72,
+          "mErr": 1,
+          "tErr": 5,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": null,
+          "latencySec": 19.51,
+          "costUsd": 0.483816
+        },
+        {
+          "gameId": "cowboys-at-rams",
+          "split": "chalk",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "LAR",
+          "projectedScore": {
+            "away": 20,
+            "home": 27
+          },
+          "projMarginHome": 7,
+          "projTotal": 47,
+          "marketMarginHome": 3.5,
+          "marketTotal": 51.5,
+          "su": "W",
+          "ats": "W",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 72,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 18,
+            "spreadTotal": 8,
+            "winScriptRef": 15,
+            "orgSentiment": 11,
+            "surpriseBonus": 0
+          },
+          "officialScore": 72,
+          "mErr": 0,
+          "tErr": 6,
+          "brier": null,
+          "hasRule1142": true,
+          "hasFg55Plus": false,
+          "thoughtTokens": 7996,
+          "latencySec": 158.27,
+          "costUsd": null
+        },
+        {
+          "gameId": "cowboys-at-rams",
+          "split": "chalk",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "LAR",
+          "projectedScore": {
+            "away": 20,
+            "home": 27
+          },
+          "projMarginHome": 7,
+          "projTotal": 47,
+          "marketMarginHome": 3.5,
+          "marketTotal": 51.5,
+          "su": "W",
+          "ats": "W",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 72,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 18,
+            "spreadTotal": 8,
+            "winScriptRef": 15,
+            "orgSentiment": 11,
+            "surpriseBonus": 0
+          },
+          "officialScore": 71,
+          "mErr": 0,
+          "tErr": 6,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": 3242,
+          "latencySec": 46.22,
+          "costUsd": null
+        },
+        {
+          "gameId": "cowboys-at-rams",
+          "split": "chalk",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "LAR",
+          "projectedScore": {
+            "away": 23,
+            "home": 27
+          },
+          "projMarginHome": 4,
+          "projTotal": 50,
+          "marketMarginHome": 3.5,
+          "marketTotal": 51.5,
+          "su": "W",
+          "ats": "W",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 71,
+          "algoBreakdown": {
+            "winner": 20,
+            "scoreMargin": 17,
+            "spreadTotal": 8,
+            "winScriptRef": 15,
+            "orgSentiment": 11,
+            "surpriseBonus": 0
+          },
+          "officialScore": 74,
+          "mErr": 3,
+          "tErr": 3,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 3093,
+          "latencySec": 21.2,
+          "costUsd": null
+        }
+      ],
+      "lions-at-vikings": [
+        {
+          "gameId": "lions-at-vikings",
+          "split": "chaos",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "MIN",
+          "projectedScore": {
+            "away": 17,
+            "home": 23
+          },
+          "projMarginHome": 6,
+          "projTotal": 40,
+          "marketMarginHome": 4.5,
+          "marketTotal": 44.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 11,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 10,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 19,
+          "mErr": 9,
+          "tErr": 11,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": true,
+          "thoughtTokens": null,
+          "latencySec": 18.18,
+          "costUsd": 0.464288
+        },
+        {
+          "gameId": "lions-at-vikings",
+          "split": "chaos",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "MIN",
+          "projectedScore": {
+            "away": 16,
+            "home": 23
+          },
+          "projMarginHome": 7,
+          "projTotal": 39,
+          "marketMarginHome": 4.5,
+          "marketTotal": 44.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 10,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 9,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 18,
+          "mErr": 10,
+          "tErr": 12,
+          "brier": null,
+          "hasRule1142": true,
+          "hasFg55Plus": false,
+          "thoughtTokens": 8054,
+          "latencySec": 161.12,
+          "costUsd": null
+        },
+        {
+          "gameId": "lions-at-vikings",
+          "split": "chaos",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "MIN",
+          "projectedScore": {
+            "away": 17,
+            "home": 23
+          },
+          "projMarginHome": 6,
+          "projTotal": 40,
+          "marketMarginHome": 4.5,
+          "marketTotal": 44.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 11,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 10,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 19,
+          "mErr": 9,
+          "tErr": 11,
+          "brier": null,
+          "hasRule1142": true,
+          "hasFg55Plus": false,
+          "thoughtTokens": 2626,
+          "latencySec": 40.11,
+          "costUsd": null
+        },
+        {
+          "gameId": "lions-at-vikings",
+          "split": "chaos",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "MIN",
+          "projectedScore": {
+            "away": 16,
+            "home": 23
+          },
+          "projMarginHome": 7,
+          "projTotal": 39,
+          "marketMarginHome": 4.5,
+          "marketTotal": 44.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 10,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 9,
+            "spreadTotal": 0,
+            "winScriptRef": 1,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 18,
+          "mErr": 10,
+          "tErr": 12,
+          "brier": null,
+          "hasRule1142": true,
+          "hasFg55Plus": false,
+          "thoughtTokens": 2874,
+          "latencySec": 16.97,
+          "costUsd": null
+        }
+      ],
+      "patriots-at-chiefs": [
+        {
+          "gameId": "patriots-at-chiefs",
+          "split": "chaos",
+          "modelId": "claude-opus-5-5",
+          "winnerAbbr": "KC",
+          "projectedScore": {
+            "away": 10,
+            "home": 23
+          },
+          "projMarginHome": 13,
+          "projTotal": 33,
+          "marketMarginHome": 10.5,
+          "marketTotal": 38.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 6,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 6,
+            "spreadTotal": 0,
+            "winScriptRef": 0,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 13,
+          "mErr": 16,
+          "tErr": 10,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": null,
+          "latencySec": 20.04,
+          "costUsd": 0.4688
+        },
+        {
+          "gameId": "patriots-at-chiefs",
+          "split": "chaos",
+          "modelId": "gemini-4-carbon",
+          "winnerAbbr": "KC",
+          "projectedScore": {
+            "away": 9,
+            "home": 23
+          },
+          "projMarginHome": 14,
+          "projTotal": 32,
+          "marketMarginHome": 10.5,
+          "marketTotal": 38.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 5,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 5,
+            "spreadTotal": 0,
+            "winScriptRef": 0,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 13,
+          "mErr": 17,
+          "tErr": 11,
+          "brier": null,
+          "hasRule1142": true,
+          "hasFg55Plus": false,
+          "thoughtTokens": 7671,
+          "latencySec": 153.97,
+          "costUsd": null
+        },
+        {
+          "gameId": "patriots-at-chiefs",
+          "split": "chaos",
+          "modelId": "gemini-4-neon",
+          "winnerAbbr": "KC",
+          "projectedScore": {
+            "away": 10,
+            "home": 23
+          },
+          "projMarginHome": 13,
+          "projTotal": 33,
+          "marketMarginHome": 10.5,
+          "marketTotal": 38.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 6,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 6,
+            "spreadTotal": 0,
+            "winScriptRef": 0,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 13,
+          "mErr": 16,
+          "tErr": 10,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 3332,
+          "latencySec": 44.62,
+          "costUsd": null
+        },
+        {
+          "gameId": "patriots-at-chiefs",
+          "split": "chaos",
+          "modelId": "gemini-helium",
+          "winnerAbbr": "KC",
+          "projectedScore": {
+            "away": 10,
+            "home": 23
+          },
+          "projMarginHome": 13,
+          "projTotal": 33,
+          "marketMarginHome": 10.5,
+          "marketTotal": 38.5,
+          "su": "L",
+          "ats": "L",
+          "ou": "L",
+          "isUnder": true,
+          "algoScore": 6,
+          "algoBreakdown": {
+            "winner": 0,
+            "scoreMargin": 6,
+            "spreadTotal": 0,
+            "winScriptRef": 0,
+            "orgSentiment": 0,
+            "surpriseBonus": 0
+          },
+          "officialScore": 21,
+          "mErr": 16,
+          "tErr": 10,
+          "brier": null,
+          "hasRule1142": false,
+          "hasFg55Plus": false,
+          "thoughtTokens": 3368,
+          "latencySec": 20.29,
+          "costUsd": null
+        }
+      ]
+    }
+  },
+  "v3Consensus": {
+    "seahawks-at-eagles": {
+      "winnerAbbr": "SEA",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 27.0,
+        "home": 17.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Milton Pick-Six Avalanche",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": 8.5,
+      "fairTotalAvg": 45.5,
+      "winProbHomeAvg": 0.18,
+      "edgeVsMarket": {
+        "marketSpreadHome": 11.5,
+        "marketTotal": 39.5,
+        "signedHomeSpreadEdge": 3.0,
+        "spreadPts": 3.0,
+        "signedTotalEdge": 6.0,
+        "totalPts": 6.0
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": false
+    },
+    "bears-at-bills": {
+      "winnerAbbr": "BUF",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 24.0,
+        "home": 27.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Strip-Sack Avalanche & Pick-Six Swing",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": -2.5,
+      "fairTotalAvg": 49.5,
+      "winProbHomeAvg": 0.59,
+      "edgeVsMarket": {
+        "marketSpreadHome": -3.0,
+        "marketTotal": 55.5,
+        "signedHomeSpreadEdge": -0.5,
+        "spreadPts": 0.5,
+        "signedTotalEdge": -6.0,
+        "totalPts": 6.0
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": true
+    },
+    "bengals-at-panthers": {
+      "winnerAbbr": "CIN",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 28.0,
+        "home": 24.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "4th-Qtr Strip-Sack Cascade on Bryce Young Behind Questionable Carolina OL",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": 3.5,
+      "fairTotalAvg": 52.5,
+      "winProbHomeAvg": 0.36,
+      "edgeVsMarket": {
+        "marketSpreadHome": 3.5,
+        "marketTotal": 55.5,
+        "signedHomeSpreadEdge": 0.0,
+        "spreadPts": 0.0,
+        "signedTotalEdge": -3.0,
+        "totalPts": 3.0
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": true
+    },
+    "browns-at-giants": {
+      "winnerAbbr": "CLE",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 24.0,
+        "home": 20.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": 3.5,
+      "fairTotalAvg": 45.0,
+      "winProbHomeAvg": 0.39,
+      "edgeVsMarket": {
+        "marketSpreadHome": -3.0,
+        "marketTotal": 41.5,
+        "signedHomeSpreadEdge": -6.5,
+        "spreadPts": 6.5,
+        "signedTotalEdge": 3.5,
+        "totalPts": 3.5
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": false
+    },
+    "colts-at-titans": {
+      "winnerAbbr": "IND",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 26.0,
+        "home": 24.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Strip-Sack Cascade on JC Latham",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": 2.0,
+      "fairTotalAvg": 50.0,
+      "winProbHomeAvg": 0.44,
+      "edgeVsMarket": {
+        "marketSpreadHome": 1.5,
+        "marketTotal": 47.5,
+        "signedHomeSpreadEdge": -0.5,
+        "spreadPts": 0.5,
+        "signedTotalEdge": 2.5,
+        "totalPts": 2.5
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": true
+    },
+    "dolphins-at-packers": {
+      "winnerAbbr": "GB",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 16.0,
+        "home": 27.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Turnover Avalanche: Strip-Sack Scoop-and-Score + Back-to-Back Pick-Six",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": -10.5,
+      "fairTotalAvg": 43.0,
+      "winProbHomeAvg": 0.84,
+      "edgeVsMarket": {
+        "marketSpreadHome": -13.5,
+        "marketTotal": 42.5,
+        "signedHomeSpreadEdge": -3.0,
+        "spreadPts": 3.0,
+        "signedTotalEdge": 0.5,
+        "totalPts": 0.5
+      },
+      "volatilityTier": "MOD",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": false
+    },
+    "falcons-at-commanders": {
+      "winnerAbbr": "WAS",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 20.0,
+        "home": 27.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "3rd-Quarter Blackout Turnover Avalanche",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": -7.0,
+      "fairTotalAvg": 46.5,
+      "winProbHomeAvg": 0.8,
+      "edgeVsMarket": {
+        "marketSpreadHome": -5.5,
+        "marketTotal": 41.5,
+        "signedHomeSpreadEdge": 1.5,
+        "spreadPts": 1.5,
+        "signedTotalEdge": 5.0,
+        "totalPts": 5.0
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": true
+    },
+    "jaguars-at-texans": {
+      "winnerAbbr": "HOU",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 20.0,
+        "home": 23.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": -3.0,
+      "fairTotalAvg": 42.0,
+      "winProbHomeAvg": 0.62,
+      "edgeVsMarket": {
+        "marketSpreadHome": -3.0,
+        "marketTotal": 41.5,
+        "signedHomeSpreadEdge": 0.0,
+        "spreadPts": 0.0,
+        "signedTotalEdge": 0.5,
+        "totalPts": 0.5
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": true
+    },
+    "ravens-at-steelers": {
+      "winnerAbbr": "PIT",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 20.0,
+        "home": 24.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": -4.5,
+      "fairTotalAvg": 43.5,
+      "winProbHomeAvg": 0.68,
+      "edgeVsMarket": {
+        "marketSpreadHome": -2.5,
+        "marketTotal": 39.5,
+        "signedHomeSpreadEdge": 2.0,
+        "spreadPts": 2.0,
+        "signedTotalEdge": 4.0,
+        "totalPts": 4.0
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": true
+    },
+    "saints-at-buccaneers": {
+      "winnerAbbr": "TB",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 20.0,
+        "home": 24.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": -3.5,
+      "fairTotalAvg": 46.0,
+      "winProbHomeAvg": 0.6,
+      "edgeVsMarket": {
+        "marketSpreadHome": -6.5,
+        "marketTotal": 42.5,
+        "signedHomeSpreadEdge": -3.0,
+        "spreadPts": 3.0,
+        "signedTotalEdge": 3.5,
+        "totalPts": 3.5
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": true
+    },
+    "jets-at-cardinals": {
+      "winnerAbbr": "NYJ",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 24.0,
+        "home": 20.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Strip-Sack and Pick-Six Avalanche",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": 2.5,
+      "fairTotalAvg": 48.5,
+      "winProbHomeAvg": 0.42,
+      "edgeVsMarket": {
+        "marketSpreadHome": 5.5,
+        "marketTotal": 43.5,
+        "signedHomeSpreadEdge": 3.0,
+        "spreadPts": 3.0,
+        "signedTotalEdge": 5.0,
+        "totalPts": 5.0
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": true
+    },
+    "broncos-at-raiders": {
+      "winnerAbbr": "DEN",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 27.0,
+        "home": 20.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Double-Turnover Avalanche: McMillian Pick-Six + Strip-Sack on Mendoza",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": 6.5,
+      "fairTotalAvg": 46.5,
+      "winProbHomeAvg": 0.28,
+      "edgeVsMarket": {
+        "marketSpreadHome": 6.5,
+        "marketTotal": 45.0,
+        "signedHomeSpreadEdge": 0.0,
+        "spreadPts": 0.0,
+        "signedTotalEdge": 1.5,
+        "totalPts": 1.5
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": true
+    },
+    "cowboys-at-rams": {
+      "winnerAbbr": "LAR",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 26.0,
+        "home": 30.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Turnover Avalanche Collapse",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": -4.0,
+      "fairTotalAvg": 55.5,
+      "winProbHomeAvg": 0.61,
+      "edgeVsMarket": {
+        "marketSpreadHome": -3.5,
+        "marketTotal": 51.5,
+        "signedHomeSpreadEdge": 0.5,
+        "spreadPts": 0.5,
+        "signedTotalEdge": 4.0,
+        "totalPts": 4.0
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": true
+    },
+    "lions-at-vikings": {
+      "winnerAbbr": "MIN",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 21.0,
+        "home": 26.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Strip-Sack Avalanche & Scoop-and-Score",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": -4.5,
+      "fairTotalAvg": 47.0,
+      "winProbHomeAvg": 0.67,
+      "edgeVsMarket": {
+        "marketSpreadHome": -4.5,
+        "marketTotal": 44.5,
+        "signedHomeSpreadEdge": 0.0,
+        "spreadPts": 0.0,
+        "signedTotalEdge": 2.5,
+        "totalPts": 2.5
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": true
+    },
+    "patriots-at-chiefs": {
+      "winnerAbbr": "KC",
+      "agreement": "1/1",
+      "isSplit": false,
+      "avgScore": {
+        "away": 13.0,
+        "home": 24.0
+      },
+      "confidenceTier": "LEAN",
+      "topSurpriseCall": "Q3 Strip-Sack Scoop-and-Score Cascade",
+      "engineVersion": "3.0.0",
+      "fairSpreadAvg": -7.0,
+      "fairTotalAvg": 43.0,
+      "winProbHomeAvg": 0.8,
+      "edgeVsMarket": {
+        "marketSpreadHome": -10.5,
+        "marketTotal": 38.5,
+        "signedHomeSpreadEdge": -3.5,
+        "spreadPts": 3.5,
+        "signedTotalEdge": 4.5,
+        "totalPts": 4.5
+      },
+      "volatilityTier": "HIGH",
+      "disagreementIndex": 0.0,
+      "consensusTrapFlag": false
+    }
+  },
+  "rawV3Predictions": {
+    "seahawks-at-eagles": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "26a38d597109e9fde142beb7dbc0f7b462e18a44abc9fc9888e90f78e54830b5",
+          "runAtUtc": "2026-12-23T15:17:53Z",
+          "latencySec": 94.13,
+          "usage": {
+            "totalTokens": 17658,
+            "thoughtTokens": 8451,
+            "outputTokens": 9381,
+            "inputTokens": 8277
+          },
+          "stage1Usage": {
+            "inputTokens": 3705,
+            "outputTokens": 3064,
+            "thoughtTokens": 2821,
+            "totalTokens": 6769,
+            "latencySec": 33.47
+          },
+          "stage2Usage": {
+            "inputTokens": 4572,
+            "outputTokens": 6317,
+            "thoughtTokens": 5630,
+            "totalTokens": 10889,
+            "latencySec": 60.66
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:17:53Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "SEA",
+        "projectedScore": {
+          "away": 27,
+          "home": 17
+        },
+        "spreadLean": "PHI +11.5 \u2014 Seattle wins but the 10-point projected margin falls short of the 11.5 chalk due to home-field desperation and turnover variance",
+        "totalLean": "Over 39.5 \u2014 40\u00b0F dry air with 3-7 mph wind does not suppress scoring; the EPA mismatch drives the total toward 44-45",
+        "primaryKey": "Seattle's #3 defensive EPA/play (-0.068) against Philadelphia's #31 offensive EPA/play (-0.079) with backup QB Joe Milton III creates a turnover-fueled separation that lands just under the 11.5-point market line",
+        "refCall": "Brad Allen \u2014 below-average offensive holding rate (~12.4 flags/gm, lowest yardage footprint) gives Seattle's backup RT breathing room against Clint Hurtt's rush while keeping the clock moving toward a physical road win",
+        "sentimentEdge": "AWAY +3.5 vs HOME -3.5 \u2014 public steam overreacted to Philadelphia's 27-0 shutout; Seattle's elite defense is the true story but 11.5 is slightly inflated by the injury crisis narrative",
+        "hiddenMismatch": "PHI Assoc. HC/DL Clint Hurtt vs SEA OL Coach John Benton \u2014 Hurtt's Seahawks tenure knowledge targets the backup RT filling in for Abraham Lucas (OUT ankle)",
+        "surpriseCall": {
+          "title": "Q3 Milton Pick-Six Avalanche",
+          "detail": "Joe Milton III, benched after throwing an INT in a 27-0 loss, presses against Seattle's disguised #3 defense in the third quarter and throws a pick-six to Aden Durde's unit, triggering a multi-score swing that breaks the game open but keeps the final margin under 11.5 due to subsequent conservative Seattle offense",
+          "ingredients": [
+            "Joe Milton III's 1 INT in 18 attempts and benching in Week 14 27-0 loss to IND",
+            "Seattle #3 defensive EPA/play (-0.068) vs Philadelphia #31 offensive EPA/play (-0.079)",
+            "Depleted Eagles receiving corps (Wicks, Wilson on IR) forcing Milton into tight windows against Seattle's secondary",
+            "Cold 40\u00b0F air increasing fumble/INT risk for a raw backup QB under playoff-race pressure"
+          ],
+          "probability": "~18%"
+        },
+        "bonusSleeper": {
+          "title": "Blocked Punt Scoop-and-Score",
+          "detail": "Seattle's Jay Harbaugh special teams unit blocks a punt in the second quarter and recovers in the end zone for a special-teams TD, adding to the turnover avalanche against Philadelphia's depleted coverage units",
+          "probability": "~7%"
+        },
+        "stage1Prior": {
+          "fairSpread": 8.5,
+          "fairTotal": 45.5,
+          "winProbHome": 0.18,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "Seattle's #3 defensive EPA/play (-0.068) vs Philadelphia's #31 offensive EPA/play (-0.079) creates a massive +0.237 net matchup advantage",
+            "Sam Darnold's 158.3 passer rating and 5-TD dismantling of NYG vs Joe Milton III's 1-INT benching in a 27-0 shutout loss",
+            "Jalen Hurts on IR and depleted Eagles roster (multiple starters out) vs Seattle's veteran 8-5 squad fighting for wild-card positioning"
+          ],
+          "stage1Rationale": "Seattle's elite defense and red-hot quarterback should overwhelm Philadelphia's backup-led offense in a must-win December road game where the Seahawks cannot afford a stumble."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": 11.5,
+          "marketTotal": 39.5,
+          "signedHomeSpreadEdge": 3.0,
+          "spreadPts": 3.0,
+          "signedTotalEdge": 6.0,
+          "totalPts": 6.0,
+          "spreadGateOpen": true,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "MED",
+          "home": "HIGH"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.18,
+        "grade": null
+      }
+    },
+    "bears-at-bills": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "c1ce36f7d1364b1b99329eeb5cce5333d666bbdf899cb7764190fc244a8ad49a",
+          "runAtUtc": "2026-12-23T15:17:40Z",
+          "latencySec": 81.31,
+          "usage": {
+            "totalTokens": 16821,
+            "thoughtTokens": 7460,
+            "outputTokens": 8360,
+            "inputTokens": 8461
+          },
+          "stage1Usage": {
+            "inputTokens": 3763,
+            "outputTokens": 2939,
+            "thoughtTokens": 2644,
+            "totalTokens": 6702,
+            "latencySec": 31.74
+          },
+          "stage2Usage": {
+            "inputTokens": 4698,
+            "outputTokens": 5421,
+            "thoughtTokens": 4816,
+            "totalTokens": 10119,
+            "latencySec": 49.57
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:17:40Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "BUF",
+        "projectedScore": {
+          "away": 24,
+          "home": 27
+        },
+        "spreadLean": "PASS \u2014 BUF -3 (low conviction)",
+        "totalLean": "Under 55.5",
+        "primaryKey": "Carl Cheffers' historically strict offensive-holding whistle against Chicago's depleted offensive line (Trapilo OUT) combined with Dennis Allen's Saints-tree schematic familiarity with Pete Carmichael Jr.'s protection rules caps the total well below the market's 55.5.",
+        "refCall": "Carl Cheffers \u2014 his 13.2-13.5 flags/game and road-OL holding bias will generate 3-4 drive-killing penalties against Chicago's makeshift line, directly suppressing scoring and third-down conversions.",
+        "sentimentEdge": "AWAY +4.5 vs HOME +4.0 \u2014 both locker rooms at peak euphoria creates contrarian Under value as the 55.5 total ignores the #8 defensive EPA matchup and referee-driven stoppages.",
+        "hiddenMismatch": "CHI DC Dennis Allen & DL Coach Jeremy Garrett vs. BUF OC Pete Carmichael Jr. & OL Coach Pat Meyer \u2014 years of New Orleans practice-field reps against Carmichael's protection rules fuel Chicago's simulated pressures on third-and-long.",
+        "surpriseCall": {
+          "title": "Q3 Strip-Sack Avalanche & Pick-Six Swing",
+          "detail": "Buffalo's defensive front exploits Chicago's backup OT (Trapilo OUT) under Cheffers' holding pressure to force a strip-sack on Caleb Williams, followed by a pick-six from Chicago's depleted secondary (Phillips III/Lewis OUT) on the ensuing desperation heave.",
+          "ingredients": [
+            "Chicago OT Ozzy Trapilo OUT (foot) forcing a backup into high-leverage pass sets",
+            "Carl Cheffers' historically strict offensive-holding whistle against road offensive lines",
+            "Buffalo's #17 defense generating takeaways in a turnover-prone situation",
+            "Chicago secondary missing CB Clark Phillips III and DB Cam Lewis"
+          ],
+          "probability": "~12%"
+        },
+        "bonusSleeper": {
+          "title": "Rousseau Early Exit Opens Scramble Lanes",
+          "detail": "DE Greg Rousseau (knee) is carted off in the 1st quarter, forcing Buffalo to blitz more and opening Caleb Williams' scramble lanes for a 25-yard chain-mover.",
+          "probability": "~18%"
+        },
+        "stage1Prior": {
+          "fairSpread": -2.5,
+          "fairTotal": 49.5,
+          "winProbHome": 0.59,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "Buffalo's #4 EPA/play offense (+0.116) attacking Chicago's depleted secondary missing CB Clark Phillips III and DB Cam Lewis",
+            "Carl Cheffers' historically strict offensive-holding whistle against road offensive lines directly testing Chicago's OL depth without OT Ozzy Trapilo",
+            "CHI DC Dennis Allen's deep Saints coaching-tree familiarity with BUF OC Pete Carmichael Jr.'s protection rules and red-zone tendencies",
+            "Heated Kentucky bluegrass with underground snow-melt neutralizing 28\u00b0F sub-freezing air impact on footing and ball handling",
+            "DE Greg Rousseau (knee) questionable for Buffalo reducing edge-rush pressure on Caleb Williams' scramble lanes"
+          ],
+          "stage1Rationale": "Buffalo's elite offensive EPA and home-field advantage in Orchard Park slightly outweigh Chicago's defensive EPA edge and coaching advantages, but Chicago's depleted offensive line against Carl Cheffers' holding sensitivity and Dennis Allen's schematic familiarity with Buffalo's offense keeps this within a field goal."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": -3.0,
+          "marketTotal": 55.5,
+          "signedHomeSpreadEdge": -0.5,
+          "spreadPts": 0.5,
+          "signedTotalEdge": -6.0,
+          "totalPts": 6.0,
+          "spreadGateOpen": false,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "MED",
+          "home": "MED"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.59,
+        "grade": null
+      }
+    },
+    "bengals-at-panthers": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "8ac0f48acec596eddf92e20d0cc68c98f7a304162c86d1608cfec8b796a418c5",
+          "runAtUtc": "2026-12-23T15:17:31Z",
+          "latencySec": 72.2,
+          "usage": {
+            "totalTokens": 15208,
+            "thoughtTokens": 6221,
+            "outputTokens": 7064,
+            "inputTokens": 8144
+          },
+          "stage1Usage": {
+            "inputTokens": 3640,
+            "outputTokens": 3240,
+            "thoughtTokens": 3002,
+            "totalTokens": 6880,
+            "latencySec": 36.49
+          },
+          "stage2Usage": {
+            "inputTokens": 4504,
+            "outputTokens": 3824,
+            "thoughtTokens": 3219,
+            "totalTokens": 8328,
+            "latencySec": 35.71
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:17:31Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "CIN",
+        "projectedScore": {
+          "away": 28,
+          "home": 24
+        },
+        "spreadLean": "PASS \u2014 low-conviction, spread gate closed at 0.0 pts (no dog fade manufactured)",
+        "totalLean": "Under 55.5 \u2014 3.0-pt edge vs market, total gate open",
+        "primaryKey": "Joe Burrow's NFL-leading passing attack (3,759 yds, 30 TDs) exploits Carolina's depleted front seven (Lloyd/Jones II OUT) in calm 54\u00b0F dry conditions on fast FieldTurf.",
+        "refCall": "John Hussey \u2014 lenient 11-12 flags/gm whistle keeps tempo uninterrupted and eliminates clock-killing drive-stalling penalties, sustaining offensive rhythm for both clubs.",
+        "sentimentEdge": "AWAY +3.5 vs HOME +3.5 \u2014 equal peak euphoria on both sides makes the division-clinching home dog (+3.5) a classic emotional fade spot if Carolina controls rushing downs.",
+        "hiddenMismatch": "CAR Interim DC/DL Coach Todd Wash vs. CIN OC Dan Pitcher & WR Coach Troy Walters \u2014 dual-hatted Wash must scheme interior pressure without Devin Lloyd/Pat Jones II while protecting a questionable Jaycee Horn against Chase/Higgins.",
+        "surpriseCall": {
+          "title": "4th-Qtr Strip-Sack Cascade on Bryce Young Behind Questionable Carolina OL",
+          "detail": "With Ikem Ekwonu and Damien Lewis questionable, Cincinnati's defensive front (Dexter Lawrence) generates a strip-sack in the 4th quarter during division-clinching pressure, leading to a short-field touchdown that breaks the game open.",
+          "ingredients": [
+            "Carolina OT Ikem Ekwonu QUESTIONABLE (knee \u2014 IR window)",
+            "Carolina LG Damien Lewis QUESTIONABLE (ankle)",
+            "CIN DL Dexter Lawrence acquired from NYG (April 2026) generating interior pressure",
+            "4th-quarter division-clinching stakes for Carolina with Tampa Bay result pending"
+          ],
+          "probability": "~12%"
+        },
+        "bonusSleeper": {
+          "title": "Ja'Marr Chase 140+ Receiving Yards",
+          "detail": "Chase (1,176 yds) torches a potentially Horn-less Carolina secondary on fast FieldTurf in calm, dry 54\u00b0F passing conditions.",
+          "probability": "~35%"
+        },
+        "stage1Prior": {
+          "fairSpread": 3.5,
+          "fairTotal": 52.5,
+          "winProbHome": 0.36,
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "Cincinnati's two-sided EPA/play advantage (Off +0.110 vs CAR Def +0.055; Def +0.012 vs CAR Off +0.073) creates a structural matchup edge in 54\u00b0F calm, dry passing conditions on fast FieldTurf",
+            "Carolina's depleted front seven (Lloyd/Jones II OUT; Horn/Ekwonu/Lewis questionable) cannot contain Burrow/Chase/Higgins despite home-field division-clinching urgency and John Hussey's lenient whistle"
+          ],
+          "stage1Rationale": "Bengals' defensive superiority and Burrow's league-leading production project as the separator against a banged-up Panthers defense in a high-scoring interconference shootout."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": 3.5,
+          "marketTotal": 55.5,
+          "signedHomeSpreadEdge": 0.0,
+          "spreadPts": 0.0,
+          "signedTotalEdge": -3.0,
+          "totalPts": 3.0,
+          "spreadGateOpen": false,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "LOW",
+          "home": "MED"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.36,
+        "grade": null
+      }
+    },
+    "browns-at-giants": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "7a2668b446b6c3ad00aad71f719ee13ad339324779c2b9f2dccee4dcbb033383",
+          "runAtUtc": "2026-12-23T15:17:43Z",
+          "latencySec": 83.8,
+          "usage": {
+            "totalTokens": 17268,
+            "thoughtTokens": 7833,
+            "outputTokens": 8748,
+            "inputTokens": 8520
+          },
+          "stage1Usage": {
+            "inputTokens": 3800,
+            "outputTokens": 3024,
+            "thoughtTokens": 2706,
+            "totalTokens": 6824,
+            "latencySec": 31.03
+          },
+          "stage2Usage": {
+            "inputTokens": 4720,
+            "outputTokens": 5724,
+            "thoughtTokens": 5127,
+            "totalTokens": 10444,
+            "latencySec": 52.76
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:17:43Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "CLE",
+        "projectedScore": {
+          "away": 24,
+          "home": 20
+        },
+        "spreadLean": "CLE +3 \u2014 against Giants -3",
+        "totalLean": "Over 41.5 \u2014 against listed total",
+        "primaryKey": "Cleveland's #9 EPA defense and Shedeur Sanders' 30-of-33 hot streak overwhelm a Giants offensive line missing Francis Mauigoa against Jared Verse's edge rush at MetLife.",
+        "refCall": "Clete Blakeman \u2014 his league-high 15.9 flags/game will spike delay-of-game calls on both second-year QBs and defensive holding on Denzel Ward vs Malik Nabers, extending drives but disrupting rhythm.",
+        "sentimentEdge": "AWAY +3.0 vs HOME -1.5 \u2014 contrarian backing of surging Browns against shaken Giants public leaning NYG -3 after Seattle blowout.",
+        "hiddenMismatch": "George Warhop (CLE OL, ex-Ravens) vs Mike Bloomgren (NYG OL) with Mauigoa out \u2014 Warhop knows Harbaugh's protection calls and will scheme chips to neutralize Brian Burns.",
+        "surpriseCall": {
+          "title": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+          "detail": "Jared Verse strips J.J. McCarthy on a blindside rush as backup OT (Mauigoa out) fails to slide protection, with Clete Blakeman's pre-snap chaos forcing a delay-of-game, resulting in a defensive fumble recovery for TD in the third quarter.",
+          "ingredients": [
+            "NYG backup offensive line (Francis Mauigoa OUT) facing Cleveland's Jared Verse edge rush",
+            "Clete Blakeman's 15.9 penalties/game creating delay-of-game and pre-snap disruption on McCarthy",
+            "Cleveland's #9 EPA defense takeaway ability vs McCarthy coming off 38-10 Seattle loss",
+            "Artificial turf at MetLife allowing Verse's quick first step off the edge"
+          ],
+          "probability": "~14%"
+        },
+        "bonusSleeper": {
+          "title": "Ex-Ravens 4th-Down Ambush",
+          "detail": "Todd Monken and George Warhop anticipate John Harbaugh's conservative 4th-down tendencies from their Baltimore days, forcing a turnover on downs or failed aggressive attempt late in the 4th quarter.",
+          "probability": "~22%"
+        },
+        "stage1Prior": {
+          "fairSpread": 3.5,
+          "fairTotal": 45.0,
+          "winProbHome": 0.39,
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "Cleveland's #9 EPA defense (-0.021) versus New York's #20 unit (+0.042) creates a -0.063 EPA/play matchup advantage favoring the Browns",
+            "Shedeur Sanders enters red-hot (30-of-33, 16 straight completions vs ATL) while J.J. McCarthy seeks bounce-back from 38-10 loss at Seattle",
+            "Clete Blakeman's league-high 15.9 penalties/game elevates delay-of-game and defensive holding risks for both second-year QBs and Denzel Ward vs Malik Nabers",
+            "Ex-Ravens coaching tree (Monken, Switzer, Warhop) holds schematic familiarity with Harbaugh's situational habits and Chris Horton's special teams",
+            "Giants missing starting OL Francis Mauigoa and WR Darnell Mooney against Cleveland's Jared Verse-led edge rush"
+          ],
+          "stage1Rationale": "Cleveland's elite defense and Sanders' current form overcome MetLife home field and Harbaugh's bounce-back narrative, but Blakeman's whistle and turnover variance keep this within one-score territory."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": -3.0,
+          "marketTotal": 41.5,
+          "signedHomeSpreadEdge": -6.5,
+          "spreadPts": 6.5,
+          "signedTotalEdge": 3.5,
+          "totalPts": 3.5,
+          "spreadGateOpen": true,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "LOW",
+          "home": "MED"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.39,
+        "grade": null
+      }
+    },
+    "colts-at-titans": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "f48eb42cc82342a3f0535065b9a4029fdb43680a06b381a29cbbb4cd8a7cd5f3",
+          "runAtUtc": "2026-12-23T15:18:54Z",
+          "latencySec": 82.88,
+          "usage": {
+            "totalTokens": 17456,
+            "thoughtTokens": 8043,
+            "outputTokens": 8890,
+            "inputTokens": 8566
+          },
+          "stage1Usage": {
+            "inputTokens": 3846,
+            "outputTokens": 3528,
+            "thoughtTokens": 3294,
+            "totalTokens": 7374,
+            "latencySec": 35.98
+          },
+          "stage2Usage": {
+            "inputTokens": 4720,
+            "outputTokens": 5362,
+            "thoughtTokens": 4749,
+            "totalTokens": 10082,
+            "latencySec": 46.91
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:18:54Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "IND",
+        "projectedScore": {
+          "away": 26,
+          "home": 24
+        },
+        "spreadLean": "PASS \u2014 IND -1.5 (low conviction, edge 0.5 < 2.0 gate)",
+        "totalLean": "Over 47.5 \u2014 total gate open at +2.5 edge with 54\u00b0F/8mph breeze on fast synthetic turf supporting offensive explosion",
+        "primaryKey": "Tennessee's trio of questionable offensive linemen (Latham, Skoronski, Slater) against Indianapolis' aggressive Anarumo front under Alan Eck's high flag rate creates the decisive protection mismatch.",
+        "refCall": "Alan Eck \u2014 his 14.33 accepted penalties/gm pace will disproportionately flag Tennessee's patched-up offensive line for holding, disrupting Cam Ward's rhythm and extending Indianapolis' drives.",
+        "sentimentEdge": "AWAY +1.0 vs HOME +0.5 \u2014 contrarian takeaway that both young QBs are playing top-10 December football despite 6-20 combined records, with public action missing the offensive surge on fast mild turf.",
+        "hiddenMismatch": "Titans AHC/STC John Fassel vs Colts STC Brian Mason \u2014 Fassel's special-teams trickery (Week 6 blocked punt) against Mason's coverage units, amplified by Titans punter Tommy Townsend's questionable status.",
+        "surpriseCall": {
+          "title": "Strip-Sack Cascade on JC Latham",
+          "detail": "Lou Anarumo's overload blitzes exploit Tennessee's questionable left tackle JC Latham (shoulder), forcing a strip-sack that cascades into a defensive touchdown or immediate scoring drive, swinging momentum despite Ward's ball security.",
+          "ingredients": [
+            "OT JC Latham questionable with shoulder injury",
+            "Lou Anarumo's aggressive Colts front under high-flag referee Alan Eck",
+            "Cam Ward holding ball behind compromised protection against mobile QB Anthony Richardson",
+            "Week 6 rematch revenge narrative for Indianapolis after 26-20 loss"
+          ],
+          "probability": "~18%"
+        },
+        "bonusSleeper": {
+          "title": "Tony Pollard 100-Yard Rushing Explosion",
+          "detail": "Tony Pollard exploits Indianapolis' depleted linebacker corps (James Williams Sr. questionable) and questionable edge depth for a 100+ yard rushing performance and a late go-ahead touchdown.",
+          "probability": "~22%"
+        },
+        "stage1Prior": {
+          "fairSpread": 2.0,
+          "fairTotal": 50.0,
+          "winProbHome": 0.44,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "LOW"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "Tennessee's offensive line health crisis (OT JC Latham, G Peter Skoronski, G Jackson Slater all questionable) against Indianapolis' defensive front under Lou Anarumo and referee Alan Eck's high flag rate",
+            "Cam Ward's elite ball security (160+ consecutive pass attempts without an INT, 108.4 passer rating since Week 8) contrasting with Anthony Richardson Sr.'s breakout 27-0 shutout momentum against Philadelphia"
+          ],
+          "stage1Rationale": "Indianapolis holds a slight road edge due to Tennessee's compromised pass protection and Richardson's recent dominance, though Ward's turnover-free efficiency and John Fassel's special-teams threat keep this a high-variance divisional rematch."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": 1.5,
+          "marketTotal": 47.5,
+          "signedHomeSpreadEdge": -0.5,
+          "spreadPts": 0.5,
+          "signedTotalEdge": 2.5,
+          "totalPts": 2.5,
+          "spreadGateOpen": false,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "MED",
+          "home": "LOW"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.44,
+        "grade": null
+      }
+    },
+    "dolphins-at-packers": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "3203e749b5e600df10d6a656d655e0e033446cef16578398877ebd4adfcb52dc",
+          "runAtUtc": "2026-12-23T15:18:43Z",
+          "latencySec": 62.65,
+          "usage": {
+            "totalTokens": 14682,
+            "thoughtTokens": 5118,
+            "outputTokens": 6132,
+            "inputTokens": 8550
+          },
+          "stage1Usage": {
+            "inputTokens": 3829,
+            "outputTokens": 2071,
+            "thoughtTokens": 1787,
+            "totalTokens": 5900,
+            "latencySec": 21.26
+          },
+          "stage2Usage": {
+            "inputTokens": 4721,
+            "outputTokens": 4061,
+            "thoughtTokens": 3331,
+            "totalTokens": 8782,
+            "latencySec": 41.39
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:18:43Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "GB",
+        "projectedScore": {
+          "away": 16,
+          "home": 27
+        },
+        "spreadLean": "MIA +13.5 \u2014 Green Bay wins by 11, so Dolphins cover the two-touchdown number against the market's -13.5",
+        "totalLean": "Over 42.5 \u2014 low conviction (totalGateOpen=false; anchored to Stage 1 fairTotal 43.0, not a manufactured edge)",
+        "primaryKey": "Cleared Micah Parsons and Lukas Van Ness feast on Miami's youngest-in-NFL offensive line protecting backup QB Kyle McCord, forcing the turnover avalanche that decides this reunion game.",
+        "refCall": "Ron Torbert \u2014 his steady, slightly road-punishing whistle on procedural and holding calls will not bail out Miami's young OL against GB's cleared edge rush, adding 1-2 extra GB defensive stops.",
+        "sentimentEdge": "AWAY -3.5 vs HOME +1.5 \u2014 heavy public parlay liability on GB -13.5 / -1010 creates backdoor-cover value on MIA +13.5 despite Hafley's ex-Packer intel.",
+        "hiddenMismatch": "GB OLB/Run Coord. DeMarcus Covington vs. MIA OL Coach Zach Yenser \u2014 Parsons/Van Ness rush plan against the NFL's youngest offensive line protecting a backup QB.",
+        "surpriseCall": {
+          "title": "Q3 Turnover Avalanche: Strip-Sack Scoop-and-Score + Back-to-Back Pick-Six",
+          "detail": "With 18-20 mph crosswind gusts forcing Kyle McCord into hurried, high-arcing throws, Micah Parsons strip-sacks him in the third quarter and a Packers DB scoops-and-scores; on the ensuing Miami possession, Lukas Van Ness pressures McCord into a panic interception returned for a TD, swinging a 10-7 GB lead to 24-7 before Miami's offense touches the ball again.",
+          "ingredients": [
+            "Backup QB Kyle McCord (2nd-year, 5 straight starts) under immediate pressure",
+            "Cleared elite pass rush (Micah Parsons, Lukas Van Ness) vs. Miami's youngest-in-NFL offensive line",
+            "18-20 mph SW/W gusts at Lambeau disrupting deep timing and forcing quick, high-risk throws",
+            "Green Bay playoff desperation (7-6, must win) vs. eliminated Miami spoiler motivation"
+          ],
+          "probability": "~15% \u2014 estimated from verified trench mismatch, backup QB vulnerability, and wind-aided turnover cascade"
+        },
+        "bonusSleeper": {
+          "title": "De'Von Achane Edge-Toss Breakaway",
+          "detail": "Miami feeds De'Von Achane on edge tosses and screens away from Parsons, breaking a 55+ yard chunk run to keep the game within two scores late.",
+          "probability": "~20% \u2014 explosive RB talent against a shorthanded GB front-seven missing Karl Brooks, Warren Brinson, and Collin Oliver"
+        },
+        "stage1Prior": {
+          "fairSpread": -10.5,
+          "fairTotal": 43.0,
+          "winProbHome": 0.84,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "LOW"
+          },
+          "volatilityTier": "MOD",
+          "rawEdgeFactors": [
+            "Massive EPA chasm: GB Off +0.037/Def +0.007 vs MIA Off -0.074/Def +0.072 creates +0.111 offensive and +0.065 defensive advantage",
+            "Elite pass rush (cleared Micah Parsons/Lukas Van Ness) vs Miami's youngest-in-NFL offensive line protecting backup QB Kyle McCord",
+            "18-20 mph crosswind gusts at Lambeau trim deep passing and field goals, slightly capping explosive ceiling despite dry 39\u00b0F conditions",
+            "Green Bay playoff desperation (7-6, must win for Wild Card) vs mathematically eliminated Miami (1-12) reunion spoiler motivation"
+          ],
+          "stage1Rationale": "Green Bay's top-12 EPA units and cleared defensive front overwhelm Miami's league-worst offense despite the ex-Packer coaching reunion intel. Wind gusts cap the total slightly but not enough to prevent a comfortable Packers home win."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": -13.5,
+          "marketTotal": 42.5,
+          "signedHomeSpreadEdge": -3.0,
+          "spreadPts": 3.0,
+          "signedTotalEdge": 0.5,
+          "totalPts": 0.5,
+          "spreadGateOpen": true,
+          "totalGateOpen": false,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "HIGH",
+          "home": "LOW"
+        },
+        "volatilityTier": "MOD",
+        "winProbHome": 0.84,
+        "grade": null
+      }
+    },
+    "falcons-at-commanders": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "c81da22ae43eb50c0b05ea1e5acc8c80f68bc7614f01f280b9587ff8954948ab",
+          "runAtUtc": "2026-12-23T15:18:41Z",
+          "latencySec": 58.65,
+          "usage": {
+            "totalTokens": 14770,
+            "thoughtTokens": 5186,
+            "outputTokens": 6124,
+            "inputTokens": 8646
+          },
+          "stage1Usage": {
+            "inputTokens": 3858,
+            "outputTokens": 1600,
+            "thoughtTokens": 1291,
+            "totalTokens": 5458,
+            "latencySec": 16.39
+          },
+          "stage2Usage": {
+            "inputTokens": 4788,
+            "outputTokens": 4524,
+            "thoughtTokens": 3895,
+            "totalTokens": 9312,
+            "latencySec": 42.26
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:18:41Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "WAS",
+        "projectedScore": {
+          "away": 20,
+          "home": 27
+        },
+        "spreadLean": "WAS -5.5 \u2014 low-conviction/PASS (Stage 1 fair -7.0, gate closed at 1.5<2.0)",
+        "totalLean": "Over 41.5 \u2014 Rule B: 45\u00b0F/9mph cold dry air does not suppress scoring; 5-pt market drop unjustified",
+        "primaryKey": "Jayden Daniels' dual-threat floor against Andy Dalton and Atlanta's injury-depleted front seven in a flag-heavy environment overwhelms the checked-out Falcons.",
+        "refCall": "Craig Wrolstad \u2014 17.0 accepted penalties/game whistle forces Atlanta's aging offense into constant 3rd-and-long chains and late-game field-goal variance while scrutinizing Washington's questionable guard Sam Cosmi.",
+        "sentimentEdge": "AWAY -3.5 vs HOME +2.5 \u2014 Washington's playoff urgency and surging locker room vs Atlanta's checked-out evaluation stretch",
+        "hiddenMismatch": "ATL OL Coach Bill Callahan vs WAS DL/Run Game Coord. Eric Henderson \u2014 Callahan's protection craft vs Henderson's front without Charles Omenihu decides if Dalton stays inside +5.5",
+        "surpriseCall": {
+          "title": "3rd-Quarter Blackout Turnover Avalanche",
+          "detail": "Northwest Stadium's verified 3rd-quarter power outage quirk coincides with Craig Wrolstad's 17-flag whistle and Andy Dalton's protection breakdown against K'Lavon Chaisson, triggering a strip-sack or pick-six during the blackout window that swings momentum.",
+          "ingredients": [
+            "Northwest Stadium 3rd-quarter blackout infrastructure quirk (MNF 2026 incident)",
+            "Craig Wrolstad's league-leading 17.0 accepted penalties/game creating chaotic late-half sequences",
+            "Andy Dalton facing fresh pass rush with Atlanta OL Cameron Williams OUT and DL LaCale London questionable",
+            "Washington's turnover-creating defense vs Atlanta's MED turnoverRisk"
+          ],
+          "probability": "~12%"
+        },
+        "bonusSleeper": {
+          "title": "3rd-Quarter Blackout Blocked Punt Return",
+          "detail": "During Northwest Stadium's verified 3rd-quarter power outage, a Wrolstad-flagged Washington punt unit muffs the snap and Atlanta's depleted coverage team recovers in the end zone for a defensive TD.",
+          "probability": "~4%"
+        },
+        "stage1Prior": {
+          "fairSpread": -7.0,
+          "fairTotal": 46.5,
+          "winProbHome": 0.8,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "LOW"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "Jayden Daniels' verified dual-threat floor (75 rush yds in Wk 14 OT win) against Andy Dalton and an injury-depleted Atlanta front seven (LaCale London questionable, Billy Bowman Jr. out)",
+            "Craig Wrolstad's league-leading 17.0 accepted penalties/game whistle forcing Atlanta's aging offense into constant 3rd-and-long chains and late-game field-goal variance",
+            "Northwest Stadium's verified 3rd-quarter blackout power outage infrastructure quirk (MNF 2026 incident) creating a unique freak-play disruption window",
+            "Washington's 5-wins-in-last-7 surge and NFC East playoff urgency versus Atlanta's 6-game losing streak, eliminated status, and checked-out locker room sentiment"
+          ],
+          "stage1Rationale": "Washington's dynamic quarterback play and organizational depth across all four coaching tiers overwhelm a depleted, aging Atlanta roster in a flag-heavy environment with unique stadium volatility, while Andy Dalton's protection against a fresh Washington pass rush remains the primary upset pathway."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": -5.5,
+          "marketTotal": 41.5,
+          "signedHomeSpreadEdge": 1.5,
+          "spreadPts": 1.5,
+          "signedTotalEdge": 5.0,
+          "totalPts": 5.0,
+          "spreadGateOpen": false,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "MED",
+          "home": "LOW"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.8,
+        "grade": null
+      }
+    },
+    "jaguars-at-texans": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "2870a66946264b9e01f45295e963cf96c97d0548c155851fcb5040233d0019d3",
+          "runAtUtc": "2026-12-23T15:19:18Z",
+          "latencySec": 85.6,
+          "usage": {
+            "totalTokens": 16643,
+            "thoughtTokens": 7414,
+            "outputTokens": 8391,
+            "inputTokens": 8252
+          },
+          "stage1Usage": {
+            "inputTokens": 3674,
+            "outputTokens": 3351,
+            "thoughtTokens": 3059,
+            "totalTokens": 7025,
+            "latencySec": 34.31
+          },
+          "stage2Usage": {
+            "inputTokens": 4578,
+            "outputTokens": 5040,
+            "thoughtTokens": 4355,
+            "totalTokens": 9618,
+            "latencySec": 51.29
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:19:18Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "HOU",
+        "projectedScore": {
+          "away": 20,
+          "home": 23
+        },
+        "spreadLean": "HOU -3 \u2014 low-conviction PASS (spreadGateOpen=false, signedHomeSpreadEdge 0.0 vs Stage 1 fairSpread -3.0)",
+        "totalLean": "Over 41.5 \u2014 low-conviction (totalGateOpen=false, Stage 1 fairTotal 42.0 vs market 41.5, indoor dead-calm dome)",
+        "primaryKey": "DeMeco Ryans' defensive play-calling against backup QB Quinn Ewers' first Jaguars start, amplified by Houston's home-field edge and Jacksonville's HIGH turnover risk, decides this divisional rematch.",
+        "refCall": "Clay Martin \u2014 strict offensive holding/false-start enforcement (12-14+ flags/gm) will bury Houston's injury-depleted offensive line (Ingram OUT, Brown/Ersery Q) and force Ewers into 2nd/3rd-and-15, extending drives for JAX's #2 defense.",
+        "sentimentEdge": "AWAY +1.0 vs HOME -1.0 \u2014 market overreacted to Lawrence's concussion by flipping to HOU -3, slightly underrating JAX's elite #2 defense and Cam Little's indoor 68-yd range in a 41.5 total.",
+        "hiddenMismatch": "HOU Def. Play-Caller DeMeco Ryans & DL Coach Rod Wright (11.5-sack Will Anderson Jr.) vs. JAX QB Coach Spencer Whipple rushing Quinn Ewers into his first Jaguars start.",
+        "surpriseCall": {
+          "title": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+          "detail": "Will Anderson Jr. strips Ewers on a Clay Martin-induced 3rd-and-18, a JAX defender scoops the loose ball and scores to erase Houston's lead and trigger a multi-turnover swing.",
+          "ingredients": [
+            "Backup QB Quinn Ewers making his first Jaguars start under NRG dome pressure with HIGH turnover risk",
+            "HOU OT Trent Brown/Aireontae Ersery questionable with Ed Ingram OUT",
+            "Clay Martin's 12-14+ flags/gm strict holding/false-start enforcement forcing long 3rd downs",
+            "JAX #2 defense (18.2 PPG allowed, elite takeaway unit) capitalizing on HOU's vulnerable pocket"
+          ],
+          "probability": "~12%"
+        },
+        "bonusSleeper": {
+          "title": "Blocked Punt Return TD in 4th Quarter",
+          "detail": "JAX special teams blocks a Houston punt in the 4th quarter and returns it for a touchdown to cover the -3 spread in a low-scoring dome affair.",
+          "probability": "~7%"
+        },
+        "stage1Prior": {
+          "fairSpread": -3.0,
+          "fairTotal": 42.0,
+          "winProbHome": 0.6,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "LOW"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "JAX elite #2 defense (EPA/play -0.083, 18.2 PPG allowed) vs HOU's #10 offense caps Houston's scoring ceiling despite Stroud's talent",
+            "HOU QB C.J. Stroud (3,400+ yds, 26 TDs) vs JAX backup Quinn Ewers (1st JAX start, 4th career) creates decisive experience gap favoring home",
+            "Clay Martin's strict holding/false-start enforcement (12-14+ flags/gm) exacerbates HOU's injury-depleted OL (Ingram OUT, Brown/Ersery Q)",
+            "Cam Little's 68-yd career long in dead-calm NRG dome gives JAX legitimate 55+ yard FG weapon to capitalize on defensive stops"
+          ],
+          "stage1Rationale": "Houston's established quarterback and home field outweigh Jacksonville's elite defense, but Ewers' debut uncertainty and division-clinch motivation keep this within a one-score game."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": -3.0,
+          "marketTotal": 41.5,
+          "signedHomeSpreadEdge": 0.0,
+          "spreadPts": 0.0,
+          "signedTotalEdge": 0.5,
+          "totalPts": 0.5,
+          "spreadGateOpen": false,
+          "totalGateOpen": false,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "HIGH",
+          "home": "LOW"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.62,
+        "grade": null
+      }
+    },
+    "ravens-at-steelers": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "83a4dfb8b9777ff5199267c1ca3d870e79396e2374060bfca93f0175c990e329",
+          "runAtUtc": "2026-12-23T15:19:42Z",
+          "latencySec": 60.33,
+          "usage": {
+            "totalTokens": 15541,
+            "thoughtTokens": 5674,
+            "outputTokens": 6695,
+            "inputTokens": 8846
+          },
+          "stage1Usage": {
+            "inputTokens": 3955,
+            "outputTokens": 2562,
+            "thoughtTokens": 2255,
+            "totalTokens": 6517,
+            "latencySec": 23.8
+          },
+          "stage2Usage": {
+            "inputTokens": 4891,
+            "outputTokens": 4133,
+            "thoughtTokens": 3419,
+            "totalTokens": 9024,
+            "latencySec": 36.53
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:19:42Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "PIT",
+        "projectedScore": {
+          "away": 20,
+          "home": 24
+        },
+        "spreadLean": "PIT -2.5 \u2014 Pittsburgh covers with the 2.0-pt spread edge gate open and turnover risk heavily favoring the home defense",
+        "totalLean": "Over 39.5 \u2014 38\u00b0F cold air with only 10-15 mph wind does not materially suppress scoring; fair total sits 4 pts above market",
+        "primaryKey": "Pittsburgh's #6 EPA defense (-0.039) feasts on Jacoby Brissett's HIGH turnover risk while Referee Alex Moore's road-heavy holding whistle cripples Baltimore's protection inside Acrisure Stadium.",
+        "refCall": "Alex Moore \u2014 his 15.3 flags/game pace and 2026 road tilt (~92 away vs ~76 home) will generate 4+ offensive holding calls against Baltimore, repeatedly killing Ravens drives and setting up Pittsburgh short fields.",
+        "sentimentEdge": "AWAY -4.0 vs HOME +0.5 \u2014 Baltimore's 8-game losing streak misery meets Pittsburgh's short-week unease after the JAX flop, creating classic divisional dog value that sharps exploited at +3 before the line settled at -2.5.",
+        "hiddenMismatch": "BAL Sr. ST Randy Brown / Ben Kotwica managing Tyler Loop's groin IR-return vs PIT STC Danny Crossman scrambling around Chris Boswell's back injury with emergency kickers (Badgley/Havrisik/Wright) on standby in 38\u00b0F swirling wind.",
+        "surpriseCall": {
+          "title": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+          "detail": "T.J. Watt strips Jacoby Brissett behind a Baltimore offensive line already disrupted by Alex Moore's 4+ offensive holding calls per game; Cam Heyward recovers and laterals to a defensive back for a scoop-and-score, triggering a multi-score third-quarter swing that breaks the game open.",
+          "ingredients": [
+            "Jacoby Brissett's HIGH turnover risk and shaky ball security behind a depleted Ravens offensive line",
+            "T.J. Watt / Cam Heyward pass rush generating strip-sack opportunities against Baltimore's protection",
+            "Referee Alex Moore's 2026 road-penalty tilt (~92 away flags) and 4+ OH/gm rate disrupting Baltimore's blocking schemes",
+            "Pittsburgh's #6 EPA defense (-0.039) creating takeaway and defensive touchdown opportunities"
+          ],
+          "probability": "~18%"
+        },
+        "bonusSleeper": {
+          "title": "Kicker Roulette Forces 4th-Down Aggression",
+          "detail": "Tyler Loop's groin limits him to short field goals, forcing Baltimore into aggressive 4th-down attempts that Pittsburgh's elite defense (17.5 PPG allowed) stuffs, flipping field position late in the fourth quarter.",
+          "probability": "~25%"
+        },
+        "stage1Prior": {
+          "fairSpread": -4.5,
+          "fairTotal": 43.5,
+          "winProbHome": 0.68,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "Pittsburgh's #6 EPA defense (-0.039) vs Jacoby Brissett's shaky ball security and Baltimore's depleted CB room (Wiggins/Martin OUT) facing T.J. Watt and Cam Heyward",
+            "Referee Alex Moore's 2026 road-penalty tilt (~92 away vs ~76 home flags) and 4+ offensive holding/game rate disrupting Baltimore's OL in noisy Acrisure Stadium",
+            "Playoff stakes urgency for Pittsburgh (#7 seed, ~94% win probability boost) vs Baltimore's 8-game losing streak spoiler role with Lamar Jackson and Trey Hendrickson on IR",
+            "Both kickers questionable (Loop groin IR-return, Boswell back) on 38\u00b0F natural grass with 10-15 mph wind creating special teams volatility"
+          ],
+          "stage1Rationale": "Pittsburgh's elite defense and home-field advantage should control this divisional matchup against a turnover-prone backup QB and injury-depleted Ravens secondary, with cold dry air not materially suppressing scoring."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": -2.5,
+          "marketTotal": 39.5,
+          "signedHomeSpreadEdge": 2.0,
+          "spreadPts": 2.0,
+          "signedTotalEdge": 4.0,
+          "totalPts": 4.0,
+          "spreadGateOpen": true,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "HIGH",
+          "home": "MED"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.68,
+        "grade": null
+      }
+    },
+    "saints-at-buccaneers": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "dca120346a10efa25e991eec3628843c9587bee52919b67efb2a5d44d7ce7c9e",
+          "runAtUtc": "2026-12-23T15:20:44Z",
+          "latencySec": 121.43,
+          "usage": {
+            "totalTokens": 17476,
+            "thoughtTokens": 7844,
+            "outputTokens": 8793,
+            "inputTokens": 8683
+          },
+          "stage1Usage": {
+            "inputTokens": 3819,
+            "outputTokens": 3464,
+            "thoughtTokens": 3147,
+            "totalTokens": 7283,
+            "latencySec": 29.85
+          },
+          "stage2Usage": {
+            "inputTokens": 4864,
+            "outputTokens": 5329,
+            "thoughtTokens": 4697,
+            "totalTokens": 10193,
+            "latencySec": 91.57
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:20:44Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "TB",
+        "projectedScore": {
+          "away": 20,
+          "home": 24
+        },
+        "spreadLean": "NO +6.5",
+        "totalLean": "Over 42.5",
+        "primaryKey": "Tampa Bay's NFL-leading rushing attack (148.2 yds/gm) against a Saints linebacker corps missing Pete Werner and Kaden Elliss will control early-down efficiency and force Spencer Rattler into high-leverage third-down mistakes despite the Bucs' depleted backfield.",
+        "refCall": "Shawn Hochuli's mid-tier 13.4 accepted flags/game pace and consistent pocket enforcement will favor Tampa Bay's disciplined run blocking while limiting drive-extending penalties for either side in this NFC South clash.",
+        "sentimentEdge": "AWAY -3.0 vs HOME +1.5 \u2014 Saints locker room is checked out on a five-game losing skid while Bucs ride walk-off momentum, but sharp money already faded the public Over chase after Week 14 shootouts.",
+        "hiddenMismatch": "TB Run Game Coord./OL Coach Kevin Carberry vs. NO LB Coach Peter Sirmon \u2014 Carberry's league-leading run scheme attacks a Saints linebacker room down Werner (OUT) and questionable Elliss, while Zac Robinson's familiarity with Brandon Staley's two-high rules from their Rams days gives Tampa Bay a schematic edge in exploiting light boxes.",
+        "surpriseCall": {
+          "title": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+          "detail": "Late in the third quarter, a Bucs edge rusher strips Spencer Rattler on a blindside hit, and the loose ball is scooped and returned for a defensive touchdown, swinging a one-score game into a two-possession lead before halftime adjustments.",
+          "ingredients": [
+            "Spencer Rattler's 3rd career start with HIGH turnover risk against a Bucs defense owning a +8 turnover margin",
+            "Saints offensive line depth depleted with Tyler Shough OUT and no established blindside protector for Rattler",
+            "Antoine Winfield Jr. OUT removes a reliable box defender, forcing Tampa Bay to rely on strip-sack mechanics rather than sure tackling"
+          ],
+          "probability": "~12%"
+        },
+        "bonusSleeper": {
+          "title": "Sean Tucker 100-Yard Rushing Game",
+          "detail": "With Bucky Irving sidelined, Sean Tucker absorbs lead-back volume and posts a 100-yard, two-touchdown performance against the Saints' injury-thinned front seven.",
+          "probability": "~28%"
+        },
+        "stage1Prior": {
+          "fairSpread": -3.5,
+          "fairTotal": 46.0,
+          "winProbHome": 0.62,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "LOW"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "Tampa Bay's +8 turnover margin vs New Orleans' -13 with Spencer Rattler making his 3rd career start against a defense generating takeaways at an elite rate",
+            "Bucs' NFL-leading 148.2 rushing yds/gm attacking a Saints LB corps missing Pete Werner (OUT) and Kaden Elliss (questionable), forcing Sean Tucker/Josh Williams to absorb Bucky Irving's volume",
+            "Baker Mayfield's walk-off momentum (306 yds, 4 TDs vs Baltimore) against a Saints defense surrendering 42.5 PPG over its last two contests",
+            "Antoine Winfield Jr. (OUT) absence creates deep-middle vulnerability, but Saints missing WR Barion Brown and CB Martin Emerson Jr. limits their ability to exploit the banged-up secondary"
+          ],
+          "stage1Rationale": "Tampa Bay's trench dominance and turnover-forcing identity should overwhelm a depleted Saints squad in this divisional rematch, though New Orleans' 2025 road upset in Tampa and Rattler's developmental flashes keep this within a competitive one-score range."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": -6.5,
+          "marketTotal": 42.5,
+          "signedHomeSpreadEdge": -3.0,
+          "spreadPts": 3.0,
+          "signedTotalEdge": 3.5,
+          "totalPts": 3.5,
+          "spreadGateOpen": true,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "HIGH",
+          "home": "LOW"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.6,
+        "grade": null
+      }
+    },
+    "jets-at-cardinals": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "e04646e7ca87ddac6b752348ef8baa91575b4fc31110423658c9987273ad64af",
+          "runAtUtc": "2026-12-23T15:20:59Z",
+          "latencySec": 125.2,
+          "usage": {
+            "totalTokens": 16129,
+            "thoughtTokens": 6567,
+            "outputTokens": 7381,
+            "inputTokens": 8748
+          },
+          "stage1Usage": {
+            "inputTokens": 3858,
+            "outputTokens": 3489,
+            "thoughtTokens": 3235,
+            "totalTokens": 7347,
+            "latencySec": 44.41
+          },
+          "stage2Usage": {
+            "inputTokens": 4890,
+            "outputTokens": 3892,
+            "thoughtTokens": 3332,
+            "totalTokens": 8782,
+            "latencySec": 80.79
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:20:59Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "NYJ",
+        "projectedScore": {
+          "away": 24,
+          "home": 20
+        },
+        "spreadLean": "ARI +5.5 \u2014 Cardinals cover against Jets -5.5",
+        "totalLean": "Over 43.5 \u2014 combined 44 points clears the market total",
+        "primaryKey": "Geno Smith's veteran ball security and NYJ's health advantage neutralize Kedon Slovis's first career start despite Arizona's rest edge in a Scott Novak flag-fest.",
+        "refCall": "Scott Novak \u2014 19.23 flags/game pace inflates DPI/holding yardage against Adonai Mitchell and extends Jets drives in the climate-controlled dome.",
+        "sentimentEdge": "AWAY -1.0 vs HOME +0.5 \u2014 sharp money overreacted to NYJ's Denver performance while underrating ARI's post-bye juice and Slovis's 39-point outburst.",
+        "hiddenMismatch": "NYJ WR Coach Shawn Jefferson and QB Coach Bill Musgrave vs ARI CB Coach Zac Etheridge \u2014 veteran Geno Smith and healthy Adonai Mitchell attacking a secondary retooling under interim DC Teryl Austin.",
+        "surpriseCall": {
+          "title": "Q3 Strip-Sack and Pick-Six Avalanche",
+          "detail": "Jets edge rusher strips Kedon Slovis on a third-down blitz in the third quarter, followed by a defensive back scoop-and-score or pick-six as Arizona's interim defense gambles on a Novak-flagged drive.",
+          "ingredients": [
+            "Kedon Slovis's first career start under national spotlight pressure",
+            "NYJ healthy defensive front seven vs ARI offensive line communication questions",
+            "Scott Novak's 19.23 flags/game pace extending drives and forcing predictable passing downs",
+            "Climate-controlled fast Bermuda grass at State Farm Stadium favoring explosive turnover returns"
+          ],
+          "probability": "~12%"
+        },
+        "bonusSleeper": {
+          "title": "Adonai Mitchell DPI Magnet",
+          "detail": "Healthy WR Adonai Mitchell draws 3+ pass interference or defensive holding flags against Arizona's rebuilt secondary, generating 80+ penalty yards for NYJ in Novak's high-flag environment.",
+          "probability": "~28%"
+        },
+        "stage1Prior": {
+          "fairSpread": 2.5,
+          "fairTotal": 48.5,
+          "winProbHome": 0.42,
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "NYJ health advantage: only LB McCrary-Ball questionable vs ARI's multiple RB/TE/S questionables including Jeremiyah Love and Teagan Quitoriano",
+            "Veteran QB edge: Geno Smith's experience and ball security vs Kedon Slovis's first career start under pressure",
+            "Scott Novak's 19.23 flags/game pace (2nd-highest in NFL 2026) inflating penalty variance and red-zone drive extensions",
+            "Rest vs travel disparity: ARI off Week 14 bye vs NYJ traveling cross-country after physical 24-22 loss to Denver"
+          ],
+          "stage1Rationale": "Jets' superior roster health and veteran QB play should overcome Arizona's rest advantage in a high-penalty dome environment where Slovis faces his first start."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": 5.5,
+          "marketTotal": 43.5,
+          "signedHomeSpreadEdge": 3.0,
+          "spreadPts": 3.0,
+          "signedTotalEdge": 5.0,
+          "totalPts": 5.0,
+          "spreadGateOpen": true,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "LOW",
+          "home": "MED"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.42,
+        "grade": null
+      }
+    },
+    "broncos-at-raiders": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "c0f2f907511120c70bff736eea899b6d81206c430f658797af5d1eaf6ea105cc",
+          "runAtUtc": "2026-12-23T15:20:16Z",
+          "latencySec": 57.1,
+          "usage": {
+            "totalTokens": 14668,
+            "thoughtTokens": 4784,
+            "outputTokens": 5695,
+            "inputTokens": 8973
+          },
+          "stage1Usage": {
+            "inputTokens": 4052,
+            "outputTokens": 1710,
+            "thoughtTokens": 1471,
+            "totalTokens": 5762,
+            "latencySec": 17.5
+          },
+          "stage2Usage": {
+            "inputTokens": 4921,
+            "outputTokens": 3985,
+            "thoughtTokens": 3313,
+            "totalTokens": 8906,
+            "latencySec": 39.59
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:20:16Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "DEN",
+        "projectedScore": {
+          "away": 27,
+          "home": 20
+        },
+        "spreadLean": "DEN -6.5 \u2014 low-conviction chalk (spreadGate closed at 0.0 edge)",
+        "totalLean": "Over 45.0 \u2014 1.5-pt edge below 2.5 gate, anchored to Stage 1 fairTotal 46.5",
+        "primaryKey": "Bo Nix's 17 career game-winning drives and Vance Joseph's turnover-forcing defense overwhelm rookie Fernando Mendoza's late-game vulnerability inside Allegiant Stadium's windless dome with playoff-clinching stakes.",
+        "refCall": "Bill Vinovich \u2014 11.67 accepted penalties/gm 'let them play' whistle allows Denver's physical DBs to contest Brock Bowers and lets Raiders OL hold without constant flags, favoring disciplined execution.",
+        "sentimentEdge": "AWAY +3.5 vs HOME -2.0 \u2014 Denver's playoff-clinching surge vs Raiders' post-41-18 blowout volatility; contrarian backdoor cover watch if ex-Broncos staff pushes line to +7.",
+        "hiddenMismatch": "Raiders OL coach Rick Dennison (ex-Broncos) vs Broncos OL coach Chris Morgan trench duel amplified by Vinovich's low-flag physicality, with DeCamillis vs Rizzi special-teams chess as the hidden coordinator war.",
+        "surpriseCall": {
+          "title": "Q3 Double-Turnover Avalanche: McMillian Pick-Six + Strip-Sack on Mendoza",
+          "detail": "Vance Joseph baits rookie Fernando Mendoza into consecutive interceptions/strip-sacks in the third quarter inside the windless dome, with Vinovich's lenient contact whistle allowing Hufanga/McMillian to play physical on Bowers while Denver's playoff urgency forces Mendoza into panic throws.",
+          "ingredients": [
+            "Fernando Mendoza's demonstrated late-game turnover vulnerability (Ja'Quan McMillian pick-six in Week 12 rematch)",
+            "Vance Joseph's opportunistic secondary (Hufanga/McMillian) under Bill Vinovich's lowest-tier 11.67 accepted-penalty/gm physical coverage allowance",
+            "Denver's playoff-clinching desperation creating aggressive Q3 blitz packages against a Raiders offense missing WR Jack Bech"
+          ],
+          "probability": "~16%"
+        },
+        "bonusSleeper": {
+          "title": "DeCamillis Fake-Punt Return Chaos",
+          "detail": "Raiders STC Joe DeCamillis (ex-Broncos) executes a fake punt for a 35+ yard return against Darren Rizzi's aggressive unit under Vinovich's lenient blocking whistle in the fixed-roof dome.",
+          "probability": "~9%"
+        },
+        "stage1Prior": {
+          "fairSpread": 6.5,
+          "fairTotal": 46.5,
+          "winProbHome": 0.28,
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "Bo Nix's 17 career game-winning drives and undefeated 2026 one-score record against rookie Fernando Mendoza's demonstrated late-game turnover vulnerability (Ja'Quan McMillian pick-six in the Week 12 rematch)",
+            "Denver's superior roster health (only OLB Jonathon Cooper out) and Vance Joseph's opportunistic defense against a Raiders offense missing WR Jack Bech and facing playoff-clinching motivation in a windless dome"
+          ],
+          "stage1Rationale": "Denver's championship-caliber roster and Bo Nix's clutch pedigree overwhelm a rookie QB in a divisional rematch inside Allegiant Stadium's windless dome, with turnover variance and playoff urgency heavily favoring the Broncos."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": 6.5,
+          "marketTotal": 45.0,
+          "signedHomeSpreadEdge": 0.0,
+          "spreadPts": 0.0,
+          "signedTotalEdge": 1.5,
+          "totalPts": 1.5,
+          "spreadGateOpen": false,
+          "totalGateOpen": false,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "LOW",
+          "home": "HIGH"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.28,
+        "grade": null
+      }
+    },
+    "cowboys-at-rams": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "5009fc8261ea49c657589a20308c906dbbf4cc9a6d928775d93dcb6f5ccd4716",
+          "runAtUtc": "2026-12-23T15:20:57Z",
+          "latencySec": 74.97,
+          "usage": {
+            "totalTokens": 15442,
+            "thoughtTokens": 6306,
+            "outputTokens": 7209,
+            "inputTokens": 8233
+          },
+          "stage1Usage": {
+            "inputTokens": 3654,
+            "outputTokens": 3019,
+            "thoughtTokens": 2694,
+            "totalTokens": 6673,
+            "latencySec": 28.87
+          },
+          "stage2Usage": {
+            "inputTokens": 4579,
+            "outputTokens": 4190,
+            "thoughtTokens": 3612,
+            "totalTokens": 8769,
+            "latencySec": 46.09
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:20:57Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "LAR",
+        "projectedScore": {
+          "away": 26,
+          "home": 30
+        },
+        "spreadLean": "LAR -3.5 \u2014 low-conviction/PASS (spread gate closed at +0.5 edge)",
+        "totalLean": "Over 51.5 \u2014 total gate open (+4.0 edge), indoor fast-track shootout with zero weather drag",
+        "primaryKey": "Myles Garrett and Aaron Donald generating strip-sacks against Dak Prescott while Kyren Williams and Blake Corum exploit Dallas' league-worst run defense.",
+        "refCall": "Land Clark \u2014 ~12.3 flags/gm with suppressed DPI/defensive holding allows Trent McDuffie to play physical press coverage against CeeDee Lamb without penalty risk.",
+        "sentimentEdge": "AWAY -1.5 vs HOME +0.5 \u2014 public heavily backing rested Dallas +3.5 while sharps lean LAR -3.5, creating contrarian value on the Rams' defensive mismatch.",
+        "hiddenMismatch": "LAR Def. Run/DL Coach Giff Smith (directing Garrett/Donald) vs. DAL OL Coach Conor Riley \u2014 the trench battle decides whether Dak survives four quarters.",
+        "surpriseCall": {
+          "title": "Q3 Turnover Avalanche Collapse",
+          "detail": "Dak Prescott commits three turnovers in the third quarter (strip-sack by Myles Garrett, pick-six by Trent McDuffie, and a fumble on a scramble) as the Rams' elite pass rush collapses the pocket and Dallas' depleted WR corps cannot sustain drives, swinging momentum 14 points before LA closes on the ground.",
+          "ingredients": [
+            "Myles Garrett + Aaron Donald pass rush vs DAL offensive line",
+            "Trent McDuffie physical coverage vs injury-depleted DAL WRs",
+            "Dak Prescott HIGH turnover risk under obvious passing downs"
+          ],
+          "probability": "~12%"
+        },
+        "bonusSleeper": {
+          "title": "Backup OT Exploitation Strip-Sack",
+          "detail": "Cowboys edge rushers exploit the Rams' backup right tackle (Warren McClendon Jr. out) for a strip-sack on Matthew Stafford in the red zone, flipping field position late in the fourth quarter.",
+          "probability": "~8%"
+        },
+        "stage1Prior": {
+          "fairSpread": -4.0,
+          "fairTotal": 55.5,
+          "winProbHome": 0.61,
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "LOW"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "LAR elite pass rush (Myles Garrett + Aaron Donald) vs DAL offensive line creates strip-sack vulnerability for Dak Prescott in obvious passing downs",
+            "DAL #32 rush defense allowing 149.5 ypg vs LAR RB duo Kyren Williams/Blake Corum projects 200+ team rushing yards and clock control",
+            "SoFi Stadium climate-controlled canopy (68\u00b0F, 0-2 mph wind, dry Matrix Turf) eliminates weather drag and maximizes Brandon Aubrey's 65+ yard FG ceiling",
+            "Land Clark's suppressed DPI/defensive holding flag rate (~12.3 flags/gm) rewards LAR physical secondary (Trent McDuffie) against DAL's injury-depleted WR corps",
+            "LAR IR losses to Puka Nacua and Davante Adams force run-heavy offensive script against league-worst run defense, hiding offensive limitations"
+          ],
+          "stage1Rationale": "Los Angeles holds the structural edge via elite defense, home field, and Dallas' historically poor run defense, but the indoor shootout environment and Dak Prescott's post-bye rest create a viable Cowboys upset path through turnover variance and special teams explosiveness."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": -3.5,
+          "marketTotal": 51.5,
+          "signedHomeSpreadEdge": 0.5,
+          "spreadPts": 0.5,
+          "signedTotalEdge": 4.0,
+          "totalPts": 4.0,
+          "spreadGateOpen": false,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "HIGH",
+          "home": "LOW"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.61,
+        "grade": null
+      }
+    },
+    "lions-at-vikings": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "6108ad058940e1cced62d9cebef5b690a48393a3ee273b7abbb978d5f44aaffd",
+          "runAtUtc": "2026-12-23T15:21:04Z",
+          "latencySec": 48.12,
+          "usage": {
+            "totalTokens": 13655,
+            "thoughtTokens": 4180,
+            "outputTokens": 5260,
+            "inputTokens": 8395
+          },
+          "stage1Usage": {
+            "inputTokens": 3723,
+            "outputTokens": 1426,
+            "thoughtTokens": 1108,
+            "totalTokens": 5149,
+            "latencySec": 15.78
+          },
+          "stage2Usage": {
+            "inputTokens": 4672,
+            "outputTokens": 3834,
+            "thoughtTokens": 3072,
+            "totalTokens": 8506,
+            "latencySec": 32.34
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:21:04Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "MIN",
+        "projectedScore": {
+          "away": 21,
+          "home": 26
+        },
+        "spreadLean": "MIN -4.5 \u2014 low-conviction PASS (spreadGateOpen=false; 0.0 pt edge < 2.0 threshold); anchored to Stage 1 fair spread",
+        "totalLean": "Over 44.5 \u2014 totalGateOpen=true with 2.5 pt edge; indoor 72\u00b0F dome with 0 mph wind confirms no scoring suppression per Rule B",
+        "primaryKey": "Brian Flores' #1 EPA defense unleashing disguised A-gap mug pressures against Detroit's emergency tackle unit (Sewell IR + 3 OTs out) inside the loudest dome in football creates imminent strip-sack and pressure-INT risk that decides this divisional rematch.",
+        "refCall": "Alex Kemp \u2014 his slight above-median RTP/defensive-holding rate (~12.8 flags/gm) offers Jared Goff marginal protection if Flores' blitzes arrive late, but provides no shelter for Detroit's backup tackles against clean speed-to-power wins.",
+        "sentimentEdge": "AWAY +1.5 vs HOME +3.0 \u2014 public money heavily backing Detroit +4.5 despite losing four offensive tackles highlights sharp confidence in Flores at home, yet the Lions' #2 offense with Gibbs back keeps low-total upset intrigue live.",
+        "hiddenMismatch": "MIN Def. Run Coord. Ryan Nielsen & OLB Coach Thad Bogardus vs. DET OL Coach Hank Fraley & Asst. Dan Skipper \u2014 simulated front pressures and mug looks targeting emergency tackles replacing Penei Sewell (IR).",
+        "surpriseCall": {
+          "title": "Q3 Strip-Sack Avalanche & Scoop-and-Score",
+          "detail": "In the third quarter, Minnesota's defense baits Jared Goff into a deep drop against Detroit's shuffled backup tackles, with the U.S. Bank Stadium crowd noise forcing a silent-count miscommunication; a strip-sack is recovered in the end zone or a fumble is scooped and scored, creating a double-score swing that breaks the game open.",
+          "ingredients": [
+            "Detroit OT Penei Sewell on IR plus Blake Miller, Devin Cochran, and Giovanni Manu all OUT (verified injury report)",
+            "U.S. Bank Stadium's glass-roofed dome amplifying crowd noise to disrupt silent-count cadence for emergency tackles (verified venue quirk)",
+            "Minnesota's #1 EPA defense (-0.088) under Brian Flores deploying disguised A-gap mug looks (verified efficiency edge)",
+            "Jared Goff's HIGH turnoverRisk profile under pressure against a league-best defense (Stage 1 prior)"
+          ],
+          "probability": "~18%"
+        },
+        "bonusSleeper": {
+          "title": "Jahmyr Gibbs 2-Point Walk-Off Conversion",
+          "detail": "Trailing by two in the final minute, Dan Campbell elects to go for the win, and Jahmyr Gibbs powers through Minnesota's goal-line defense on a 2-point conversion to steal the NFC North tiebreaker.",
+          "probability": "~7%"
+        },
+        "stage1Prior": {
+          "fairSpread": -4.5,
+          "fairTotal": 47.0,
+          "winProbHome": 0.67,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "LOW"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "Minnesota's #1 EPA defense (-0.088) against Detroit's offensive line missing Penei Sewell (IR) plus three additional OTs creates imminent strip-sack and pressure-INT risk for Jared Goff",
+            "Detroit's #2 EPA offense (+0.126) with Jahmyr Gibbs tracking to return supplies explosive screen/check-down counters that can neutralize Brian Flores' blitz looks despite trench attrition",
+            "U.S. Bank Stadium's loud indoor dome amplifies silent-count cadence disruption for Detroit's emergency tackles while unlocking 60+ yard field goal range for both kickers",
+            "Kirk Cousins' mid-season reunion with Kevin O'Connell provides calm divisional operation against his former team, contrasting with Detroit's #25 defense that must stop Justin Jefferson vertically"
+          ],
+          "stage1Rationale": "Minnesota's league-best defense faces Detroit's most depleted offensive line of the season, creating a high-volatility divisional rematch where turnover variance and third-down pressure could decide a tight NFC North crown despite Detroit's offensive EPA advantage."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": -4.5,
+          "marketTotal": 44.5,
+          "signedHomeSpreadEdge": 0.0,
+          "spreadPts": 0.0,
+          "signedTotalEdge": 2.5,
+          "totalPts": 2.5,
+          "spreadGateOpen": false,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "HIGH",
+          "home": "LOW"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.67,
+        "grade": null
+      }
+    },
+    "patriots-at-chiefs": {
+      "mistral-large-4": {
+        "modelId": "mistral-large-4",
+        "modelLabel": "Mistral Large 4",
+        "modelMeta": {
+          "provider": "mistral",
+          "requestedSpec": "mistral:mistral-large-4@medium",
+          "requestedModel": "mistral-large-4",
+          "exactModelId": "mistral-large-4",
+          "harness": "arena-cli-mistral-api",
+          "engineVersion": "3.0.0",
+          "webSearchEnabled": false,
+          "promptSha256": "341114ab1e6e6c83b9beabce92a3703e197d526878f59b0309bb83a09fe2dc5a",
+          "runAtUtc": "2026-12-23T15:23:41Z",
+          "latencySec": 176.85,
+          "usage": {
+            "totalTokens": 19117,
+            "thoughtTokens": 9844,
+            "outputTokens": 10618,
+            "inputTokens": 8499
+          },
+          "stage1Usage": {
+            "inputTokens": 3778,
+            "outputTokens": 2758,
+            "thoughtTokens": 2554,
+            "totalTokens": 6536,
+            "latencySec": 27.46
+          },
+          "stage2Usage": {
+            "inputTokens": 4721,
+            "outputTokens": 7860,
+            "thoughtTokens": 7290,
+            "totalTokens": 12581,
+            "latencySec": 149.39
+          },
+          "effort": "medium",
+          "afterKickoff": true
+        },
+        "engineVersion": "3.0.0",
+        "status": "locked",
+        "publishedAtUtc": "2026-12-23T15:23:41Z",
+        "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week15-weekend-v3-mistral-pilot.json",
+        "winnerAbbr": "KC",
+        "projectedScore": {
+          "away": 13,
+          "home": 24
+        },
+        "spreadLean": "KC -10.5",
+        "totalLean": "Under 38.5",
+        "primaryKey": "Steve Spagnuolo's exotic Arrowhead blitz packages feast on Tommy DeVito's bruised ribs behind doubtful OT Caleb Lomu, generating strip-sacks that break New England's offensive rhythm.",
+        "refCall": "Shawn Smith \u2014 his high-impact Unnecessary Roughness and DPI enforcement will bail out KC's secondary on deep shots while protecting a battered DeVito, swinging hidden field position.",
+        "sentimentEdge": "AWAY -0.5 vs HOME +2.0 \u2014 public is hammering KC -10.5 after the Tucker promotion, but NE's 4-0 AFC East grit and Vrabel's rock-fight identity provide a contrarian locker-room edge.",
+        "hiddenMismatch": "KC DL Coach Joe Cullen & LB Coach Brendan Daly vs. NE OL Coach Doug Marrone & Asst. Jason Houghtaling \u2014 Cullen's interior pressure will exploit Lomu's doubtful status on the blind side.",
+        "surpriseCall": {
+          "title": "Q3 Strip-Sack Scoop-and-Score Cascade",
+          "detail": "Spagnuolo times a delayed slot blitz at Lomu's edge, DeVito fumbles in the 30-mph gusts, and KC's defense recovers in the end zone for a defensive TD, swinging the margin past 10.5.",
+          "ingredients": [
+            "Tommy DeVito playing through chest/ribs with limited mobility",
+            "OT Caleb Lomu listed DOUBTFUL on the blind side",
+            "Steve Spagnuolo's exotic Arrowhead blitz packages vs. backup QB",
+            "30-35 mph swirling gusts disrupting DeVito's ball security and reads"
+          ],
+          "probability": "~18%"
+        },
+        "bonusSleeper": {
+          "title": "Late Mahomes Blindside Strip",
+          "detail": "In Q4 with KC protecting a two-score lead, a blindside hit from NE's defensive line forces a Mahomes fumble that NE recovers to keep the backdoor cover alive.",
+          "probability": "~12%"
+        },
+        "stage1Prior": {
+          "fairSpread": -7.0,
+          "fairTotal": 43.0,
+          "winProbHome": 0.78,
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "LOW"
+          },
+          "volatilityTier": "HIGH",
+          "rawEdgeFactors": [
+            "KC +0.158 net EPA/play advantage vs NE backup QB Tommy DeVito (chest/ribs) behind doubtful OT Caleb Lomu",
+            "Arrowhead 30-35 mph gusts disrupting deep passing lanes and trimming FG range, favoring KC run-heavy script"
+          ],
+          "stage1Rationale": "Kansas City's elite home EPA edge and Spagnuolo's blitz packages overwhelm New England's injury-depleted backup QB situation, while swirling Arrowhead gusts cap the total but favor the Chiefs' ball-control approach."
+        },
+        "edgeVsMarket": {
+          "marketSpreadHome": -10.5,
+          "marketTotal": 38.5,
+          "signedHomeSpreadEdge": -3.5,
+          "spreadPts": 3.5,
+          "signedTotalEdge": 4.5,
+          "totalPts": 4.5,
+          "spreadGateOpen": true,
+          "totalGateOpen": true,
+          "edgeGatePts": 2.0,
+          "totalGatePts": 2.5
+        },
+        "turnoverRisk": {
+          "away": "HIGH",
+          "home": "LOW"
+        },
+        "volatilityTier": "HIGH",
+        "winProbHome": 0.8,
+        "grade": null
+      }
+    }
+  }
+}

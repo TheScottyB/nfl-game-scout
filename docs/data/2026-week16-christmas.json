@@ -4,7 +4,7 @@
   "subtitle": "Week 16 \u00b7 Thu Dec 24 \u2013 Mon Dec 28, 2026 \u00b7 Christmas Eve, Christmas Day Tripleheader, Saturday Doubleheader, Sunday & MNF",
   "season": 2026,
   "week": "Week 16",
-  "updatedAtUtc": "2026-12-23T06:10:30Z",
+  "updatedAtUtc": "2026-12-23T15:30:52Z",
   "games": [
     {
       "id": "texans-at-eagles",
@@ -579,32 +579,133 @@
           "volatilityTier": "HIGH",
           "winProbHome": 0.38,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "7eea3eb5e9afc979131a62eee3c94c74f711cf55842e894f3d5949a60ff03f36",
+            "runAtUtc": "2026-12-23T15:26:29Z",
+            "latencySec": 161.7,
+            "usage": {
+              "thoughtTokens": 9592,
+              "totalTokens": 18281,
+              "outputTokens": 10272,
+              "inputTokens": 8009
+            },
+            "stage1Usage": {
+              "inputTokens": 3553,
+              "outputTokens": 3807,
+              "thoughtTokens": 3619,
+              "totalTokens": 7360,
+              "latencySec": 39.84
+            },
+            "stage2Usage": {
+              "inputTokens": 4456,
+              "outputTokens": 6465,
+              "thoughtTokens": 5973,
+              "totalTokens": 10921,
+              "latencySec": 121.86
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:26:29Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "HOU",
+          "projectedScore": {
+            "away": 20,
+            "home": 17
+          },
+          "spreadLean": "PHI +6.5 \u2014 Eagles cover in a narrow Houston win",
+          "totalLean": "Over 36.5 \u2014 37 combined points projected in wet conditions",
+          "primaryKey": "Houston's elite edge rush forces wet-ball turnovers from third-string QB Tanner McKee, deciding a low-scoring rain game.",
+          "refCall": "Carl Cheffers \u2014 strict DPI and defensive holding calls in slippery coverage will extend Houston drives on deep underthrows",
+          "sentimentEdge": "AWAY -1.0 vs HOME -3.5 \u2014 public overreacts to Eagles QB injuries while steady rain compresses the talent mismatch",
+          "hiddenMismatch": "Clint Hurtt's defensive line attacking Ed Ingram's backup against Will Anderson Jr. and Danielle Hunter harassing McKee's blindside on slick grass",
+          "surpriseCall": {
+            "title": "Q3 Pick-Six Avalanche After McKee Benching",
+            "detail": "Tanner McKee is benched at halftime after two first-half turnovers in the rain; Cole Payton enters and immediately throws a pick-six to Derek Stingley Jr. in the third quarter, triggering a multi-turnover avalanche that breaks the game open.",
+            "ingredients": [
+              "Backup QB exit/benching (McKee to Cole Payton at halftime)",
+              "Defensive TD / pick-six (Stingley Jr. returns INT for TD)",
+              "Q3 turnover avalanche / double-score swing"
+            ],
+            "probability": "~12%"
+          },
+          "bonusSleeper": {
+            "title": "Blocked Punt Return TD in Q4 Rain",
+            "detail": "Houston blocks a punt in the fourth-quarter downpour and returns it for a touchdown to ice the cover.",
+            "probability": "~8%"
+          },
+          "stage1Prior": {
+            "fairSpread": 4.0,
+            "fairTotal": 40.5,
+            "winProbHome": 0.36,
+            "turnoverRisk": {
+              "away": "MED",
+              "home": "HIGH"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Tanner McKee's first career start in steady rain and 20 mph gusts against Houston's elite edge duo of Will Anderson Jr. and Danielle Hunter",
+              "C.J. Stroud's veteran processing advantage over a third-string QB on a short-week Thursday turnaround with wet-ball handling hazards"
+            ],
+            "stage1Rationale": "Houston's quarterback stability and defensive front overwhelm Philadelphia's emergency QB situation in a low-scoring, high-variance rain game at Lincoln Financial Field."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": 6.5,
+            "marketTotal": 36.5,
+            "signedHomeSpreadEdge": 2.5,
+            "spreadPts": 2.5,
+            "signedTotalEdge": 4.0,
+            "totalPts": 4.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.35,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "HOU",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
           "away": 19.8,
-          "home": 16.5
+          "home": 16.6
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Q3 Wet-Ball Strip-Sack Scoop-and-Score Cascade",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": 3.5,
-        "fairTotalAvg": 36.75,
-        "winProbHomeAvg": 0.3775,
+        "fairSpreadAvg": 3.6,
+        "fairTotalAvg": 37.5,
+        "winProbHomeAvg": 0.372,
         "edgeVsMarket": {
           "marketSpreadHome": 6.5,
           "marketTotal": 36.5,
-          "signedHomeSpreadEdge": 3.0,
-          "spreadPts": 3.0,
-          "signedTotalEdge": 0.25,
-          "totalPts": 0.25
+          "signedHomeSpreadEdge": 2.9,
+          "spreadPts": 2.9,
+          "signedTotalEdge": 1.0,
+          "totalPts": 1.0
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.022,
+        "disagreementIndex": 0.02,
         "consensusTrapFlag": true
       },
       "studioNarration": {
@@ -1205,32 +1306,136 @@
           "volatilityTier": "HIGH",
           "winProbHome": 0.54,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "6481c40785b6bf6e60328a8bfba9c30e372554154f06c22008b59ad73c655470",
+            "runAtUtc": "2026-12-23T15:25:22Z",
+            "latencySec": 95.02,
+            "usage": {
+              "thoughtTokens": 8600,
+              "totalTokens": 17623,
+              "outputTokens": 9610,
+              "inputTokens": 8013
+            },
+            "stage1Usage": {
+              "inputTokens": 3544,
+              "outputTokens": 4290,
+              "thoughtTokens": 3969,
+              "totalTokens": 7834,
+              "latencySec": 43.44
+            },
+            "stage2Usage": {
+              "inputTokens": 4469,
+              "outputTokens": 5320,
+              "thoughtTokens": 4631,
+              "totalTokens": 9789,
+              "latencySec": 51.58
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:25:22Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "CHI",
+          "projectedScore": {
+            "away": 21,
+            "home": 24
+          },
+          "spreadLean": "PASS \u2014 low-conviction (spreadGateOpen=False, edge 1.0 < 2.0 threshold)",
+          "totalLean": "Under 48.5 \u2014 totalGateOpen=True, verified 10-15 mph sustained wind with 23 mph gusts meets Rule B threshold",
+          "primaryKey": "Green Bay's healthy Micah Parsons-led pass rush against Chicago's offensive line missing Jonah Jackson meets a Bears secondary missing four defensive backs, capping scoring despite Chicago's 11-3 home-field edge.",
+          "refCall": "Clay Martin \u2014 his ~13.3 flags/gm strict holding whistle will generate DPI and holding penalties against Chicago's backup corners in coverage, extending Green Bay drives while keeping the Bears' offense honest against the Packers' edge rush.",
+          "sentimentEdge": "AWAY +2.5 vs HOME +3.0 \u2014 public leans on 11-3 Chicago at home on Christmas, but sharp money already bought Green Bay +4.5 early, signaling the market overcorrected toward the Bears despite the secondary crisis.",
+          "hiddenMismatch": "Green Bay's WR coach Noah Pauley and pass coordinator Jason Vrable against Chicago's depleted DB room (Al Harris coaching backups) \u2014 a Tier 3 position coach duel where Love's play-action shots exploit mismatches.",
+          "surpriseCall": {
+            "title": "Third-Quarter Wind Avalanche: Strip-Sack + Scoop-and-Score Cascade",
+            "detail": "With 23 mph gusts whipping off Lake Michigan, Micah Parsons strips Caleb Williams behind a Bears offensive line missing Jonah Jackson, and the loose ball is scooped and scored by Green Bay's defense while Chicago's four-DNP secondary (Gordon, Hicks, Phillips, Thieneman) is exposed on the ensuing quick-strike drive, creating a 14-point swing in the third quarter.",
+            "ingredients": [
+              "Sustained 10-15 mph wind with gusts to 23 mph increasing fumble risk",
+              "Micah Parsons full vs. Bears OL missing Jonah Jackson (limited)",
+              "Chicago secondary missing Kyler Gordon, Elijah Hicks, Clark Phillips III, Dillon Thieneman (all DNP Tuesday)",
+              "Clay Martin's ~13.3 flags/gm strict holding whistle forcing hurried throws"
+            ],
+            "probability": "~22%"
+          },
+          "bonusSleeper": {
+            "title": "Late Wind-Adjusted Field Goal Decides One-Score Game",
+            "detail": "Cairo Santos nails a 48-yard game-tying or go-ahead field goal in the fourth quarter by playing the Soldier Field crosswind, keeping the total under 48.5 despite the offensive mismatch.",
+            "probability": "~18%"
+          },
+          "stage1Prior": {
+            "fairSpread": -2.5,
+            "fairTotal": 45.0,
+            "winProbHome": 0.55,
+            "turnoverRisk": {
+              "away": "MED",
+              "home": "HIGH"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Chicago's secondary is decimated with four defensive backs (Kyler Gordon, Elijah Hicks, Clark Phillips III, Dillon Thieneman) DNP Tuesday, creating a severe mismatch against Jordan Love's vertical play-action attack.",
+              "Sustained 10-15 mph winds with gusts to 23 mph off Lake Michigan meaningfully challenge 50+ yard field goals and deep outside timing routes while increasing ball-security risk for both quarterbacks.",
+              "Micah Parsons is full and Green Bay's defensive front is healthier, pressuring Caleb Williams behind a Bears offensive line missing Aaron Banks-equivalent protection with Jonah Jackson limited.",
+              "Clay Martin's historically strict holding whistle (~13.3 flags/gm) creates high DPI and penalty exposure for Chicago's backup corners in coverage against Green Bay's receiving corps."
+            ],
+            "stage1Rationale": "Green Bay's healthy pass rush and Love's recent sharp play exploit Chicago's severely depleted secondary despite the Bears' home-field advantage and 11-3 record, while Lake Michigan wind gusts cap the total and elevate turnover volatility in this high-stakes NFC North divisional clash."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.5,
+            "marketTotal": 48.5,
+            "signedHomeSpreadEdge": -1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": -3.5,
+            "totalPts": 3.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.56,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "CHI",
-        "agreement": "3/4",
+        "agreement": "4/5",
         "isSplit": true,
         "avgScore": {
-          "away": 22.0,
-          "home": 22.8
+          "away": 21.8,
+          "home": 23.0
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Parsons Strip-Sack Scoop-and-Score Triggers Q3 Swing",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": -1.0,
-        "fairTotalAvg": 44.75,
-        "winProbHomeAvg": 0.5225,
+        "fairSpreadAvg": -1.3,
+        "fairTotalAvg": 44.8,
+        "winProbHomeAvg": 0.53,
         "edgeVsMarket": {
           "marketSpreadHome": -3.5,
           "marketTotal": 48.5,
-          "signedHomeSpreadEdge": -2.5,
-          "spreadPts": 2.5,
-          "signedTotalEdge": -3.75,
-          "totalPts": 3.75
+          "signedHomeSpreadEdge": -2.2,
+          "spreadPts": 2.2,
+          "signedTotalEdge": -3.7,
+          "totalPts": 3.7
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.233,
+        "disagreementIndex": 0.207,
         "consensusTrapFlag": true
       },
       "studioNarration": {
@@ -1834,32 +2039,134 @@
           "volatilityTier": "HIGH",
           "winProbHome": 0.4,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "aa1b62b37287d36a2b0d31403215996c13b239de87beb229e7d2bb7279c87df2",
+            "runAtUtc": "2026-12-23T15:25:01Z",
+            "latencySec": 74.26,
+            "usage": {
+              "thoughtTokens": 7434,
+              "totalTokens": 16045,
+              "outputTokens": 8241,
+              "inputTokens": 7804
+            },
+            "stage1Usage": {
+              "inputTokens": 3492,
+              "outputTokens": 3720,
+              "thoughtTokens": 3500,
+              "totalTokens": 7212,
+              "latencySec": 37.52
+            },
+            "stage2Usage": {
+              "inputTokens": 4312,
+              "outputTokens": 4521,
+              "thoughtTokens": 3934,
+              "totalTokens": 8833,
+              "latencySec": 36.74
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:25:01Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "BUF",
+          "projectedScore": {
+            "away": 28,
+            "home": 23
+          },
+          "spreadLean": "BUF -3.5 \u2014 PASS (low-conviction, spreadGateOpen=false; 1.0-pt edge below 2.0 threshold)",
+          "totalLean": "Under 52.5 \u2014 PASS (low-conviction, totalGateOpen=false; 1.5-pt edge below 2.5 threshold)",
+          "primaryKey": "Buffalo's #3-ranked Josh Allen-led offense exploits Denver's backup right tackle and depleted linebacker corps at Mile High while Craig Wrolstad's flag-heavy crew inflates scoring variance.",
+          "refCall": "Craig Wrolstad \u2014 ~16.8 accepted flags/gm extends drives for both offenses and penalizes Denver's backup RT holding, boosting total scoring and turnover variance.",
+          "sentimentEdge": "AWAY +4.5 vs HOME +3.0 \u2014 fading Denver's 11-3 home shine amid McGlinchey/Singleton/Cooper absences and Bo Nix's recent turnover spike.",
+          "hiddenMismatch": "Denver's emergency RT replacing Mike McGlinchey vs. Buffalo's rotating defensive line under Wrolstad's strict holding enforcement.",
+          "surpriseCall": {
+            "title": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+            "detail": "Buffalo's pass rush strips Bo Nix behind the backup RT, scoops and scores, then forces a back-to-back turnover on the ensuing drive to blow the game open in the third quarter.",
+            "ingredients": [
+              "Denver backup RT replacing Mike McGlinchey (high-ankle sprain) against Buffalo's rotating pass rush",
+              "Craig Wrolstad's league-high ~16.8 flags/gm crew penalizing holding and forcing clean rush angles",
+              "Bo Nix's 2-INT Week 15 performance and HIGH turnoverRisk profile",
+              "Mile High 5,280-ft altitude flattening pass trajectory for strip opportunities"
+            ],
+            "probability": "~22%"
+          },
+          "bonusSleeper": {
+            "title": "Blocked Punt Return TD",
+            "detail": "Denver's Darren Rizzi-led special teams unit blocks a punt and returns it for a touchdown in the second half to keep the Broncos within striking distance.",
+            "probability": "~9%"
+          },
+          "stage1Prior": {
+            "fairSpread": 4.5,
+            "fairTotal": 51.0,
+            "winProbHome": 0.38,
+            "turnoverRisk": {
+              "away": "LOW",
+              "home": "HIGH"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Denver RT Mike McGlinchey's high-ankle sprain forces a backup right tackle against Buffalo's rotating pass rush, creating strip-sack vulnerability under Craig Wrolstad's strict holding enforcement.",
+              "Buffalo's #3-ranked offense (+0.127 EPA/play) with Josh Allen (+0.208 EPA/dropback) exploits Denver's defense missing starting LBs Alex Singleton and Jonathon Cooper."
+            ],
+            "stage1Rationale": "Buffalo's elite offensive efficiency and Denver's depleted offensive line and linebacker corps outweigh Mile High home-field advantage, while Wrolstad's league-high flag rate inflates total scoring variance."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": 3.5,
+            "marketTotal": 52.5,
+            "signedHomeSpreadEdge": -1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": -1.5,
+            "totalPts": 1.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.38,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "BUF",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
-          "away": 27.2,
-          "home": 24.5
+          "away": 27.4,
+          "home": 24.2
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Q3 Strip-Sack Scoop-and-Score Cascade Off Denver's Compromised Right Edge",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": 2.38,
-        "fairTotalAvg": 51.25,
-        "winProbHomeAvg": 0.425,
+        "fairSpreadAvg": 2.8,
+        "fairTotalAvg": 51.2,
+        "winProbHomeAvg": 0.416,
         "edgeVsMarket": {
           "marketSpreadHome": 3.5,
           "marketTotal": 52.5,
-          "signedHomeSpreadEdge": 1.12,
-          "spreadPts": 1.12,
-          "signedTotalEdge": -1.25,
-          "totalPts": 1.25
+          "signedHomeSpreadEdge": 0.7,
+          "spreadPts": 0.7,
+          "signedTotalEdge": -1.3,
+          "totalPts": 1.3
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.022,
+        "disagreementIndex": 0.049,
         "consensusTrapFlag": true
       },
       "studioNarration": {
@@ -2461,32 +2768,135 @@
           "volatilityTier": "MOD",
           "winProbHome": 0.57,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "51a9c748e83d667df8710fc51e34e2c301353657834fcf6833ddcfb7194a569d",
+            "runAtUtc": "2026-12-23T15:25:06Z",
+            "latencySec": 78.95,
+            "usage": {
+              "thoughtTokens": 7409,
+              "totalTokens": 16334,
+              "outputTokens": 8503,
+              "inputTokens": 7831
+            },
+            "stage1Usage": {
+              "inputTokens": 3426,
+              "outputTokens": 3969,
+              "thoughtTokens": 3589,
+              "totalTokens": 7395,
+              "latencySec": 42.26
+            },
+            "stage2Usage": {
+              "inputTokens": 4405,
+              "outputTokens": 4534,
+              "thoughtTokens": 3820,
+              "totalTokens": 8939,
+              "latencySec": 36.69
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:25:06Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "SEA",
+          "projectedScore": {
+            "away": 20,
+            "home": 23
+          },
+          "spreadLean": "PASS \u2014 low-conviction (spread gate closed at 1.0 pt < 2.0 threshold; anchored to Stage 1 -2.5 fair line, no manufactured dog fade)",
+          "totalLean": "Over 40.5 \u2014 total gate open (+3.0 pts edge); verified calm 4-5 mph wind at 44\u00b0F with only 10-39% mist does not materially suppress scoring per Rule B",
+          "primaryKey": "Seattle's fully healthy defensive front seven (Lawrence, Knight, Okada, Pritchett) overwhelms the Rams' injury-depleted LB/EDGE corps, generating strip-sacks and hidden-yardage swings against Matthew Stafford in a low-possession divisional war.",
+          "refCall": "Adrian Hill \u2014 ~16.1 flags/gm crew will generate multiple DPI calls against both depleted secondaries (Jobe DNP; Adams ramping), creating sudden 40+ yard swings and extending drives on Christmas night.",
+          "sentimentEdge": "AWAY +2.0 vs HOME +3.0 \u2014 Seattle's locker room is rising on four defensive returns while Rams' beat is fixated on Garrett's DNP status; contrarian lean is toward Seattle's home-field resilience in a tight NFC West rematch.",
+          "hiddenMismatch": "Tier 3 DL/ILB coaching: Seattle's Justin Hinds and Zachary Orr vs. Los Angeles's Giff Smith and depleted LB corps (Speights/Young DNP) \u2014 Seattle's disguised pressures will win the trench battle and force quick Stafford decisions.",
+          "surpriseCall": {
+            "title": "Q4 Strip-Sack Scoop-and-Score on Stafford",
+            "detail": "With Seattle's DeMarcus Lawrence fresh and the Lumen Field canopy amplifying crowd noise, a disguised Aden Durde pressure forces a strip-sack on Stafford in the 4th quarter that is scooped and returned for a TD, breaking the game open late.",
+            "ingredients": [
+              "Seattle's returning EDGE/LB corps (Lawrence, Knight) vs. Rams' offensive line under silent-count duress in a loud divisional environment",
+              "Adrian Hill's high-volume flag profile extending drives and forcing high-leverage passing situations late",
+              "Lumen Field's overhanging canopy trapping 12th Man decibels to disrupt Rams' cadence on critical 3rd-and-long"
+            ],
+            "probability": "~7%"
+          },
+          "bonusSleeper": {
+            "title": "First-Half DPI Avalanche",
+            "detail": "Adrian Hill's crew throws 3+ DPI flags in the opening half against Seattle's depleted secondary (Jobe DNP) and Rams' press corners, inflating hidden yardage and pushing the total past 40.5 before halftime.",
+            "probability": "~32%"
+          },
+          "stage1Prior": {
+            "fairSpread": -2.5,
+            "fairTotal": 43.5,
+            "winProbHome": 0.57,
+            "turnoverRisk": {
+              "away": "LOW",
+              "home": "MED"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Seattle's defensive front seven returns DeMarcus Lawrence, Tyrice Knight, Ty Okada, and Nehemiah Pritchett to full health against a Rams LB/EDGE corps missing Myles Garrett, Omar Speights, and Byron Young (all DNP Tuesday), creating strip-sack and defensive TD vulnerability",
+              "Adrian Hill's high-volume flag crew (16.1 flags/gm, 128 yds/gm) will likely generate multiple DPI calls against Seattle's depleted secondary (Josh Jobe DNP) and Rams' press corners, creating sudden hidden-yardage swings and extended drives",
+              "Calm 4-5 mph wind at 44\u00b0F preserves full kicking range for both Brandon McManus and Jason Myers (61-yd career longs) and does not materially suppress offensive EPA despite 10-39% light mist potential",
+              "Lumen Field's overhanging canopy traps 12th Man decibels to disrupt Rams' offensive cadence on Christmas night, amplifying Seattle's silent-count advantage in this low-possession divisional rematch"
+            ],
+            "stage1Rationale": "Seattle holds a modest home edge in this NFC West grudge match thanks to a healthier defensive front against Los Angeles's injury-depleted front seven, though Matthew Stafford's surgical efficiency (24/28, 0 INT vs. DAL) and potential Davante Adams return keep the game within a field goal."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": -3.5,
+            "marketTotal": 40.5,
+            "signedHomeSpreadEdge": -1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 3.0,
+            "totalPts": 3.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.57,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "SEA",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
-          "away": 21.0,
-          "home": 23.5
+          "away": 20.8,
+          "home": 23.4
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Silent-Count Strip-Sack Scoop-and-Score Swings Q3",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": -2.38,
-        "fairTotalAvg": 44.5,
+        "fairSpreadAvg": -2.4,
+        "fairTotalAvg": 44.3,
         "winProbHomeAvg": 0.57,
         "edgeVsMarket": {
           "marketSpreadHome": -3.5,
           "marketTotal": 40.5,
-          "signedHomeSpreadEdge": -1.12,
-          "spreadPts": 1.12,
-          "signedTotalEdge": 4.0,
-          "totalPts": 4.0
+          "signedHomeSpreadEdge": -1.1,
+          "spreadPts": 1.1,
+          "signedTotalEdge": 3.8,
+          "totalPts": 3.8
         },
         "volatilityTier": "MOD",
-        "disagreementIndex": 0.025,
+        "disagreementIndex": 0.024,
         "consensusTrapFlag": true
       },
       "studioNarration": {
@@ -3088,32 +3498,134 @@
           "volatilityTier": "MOD",
           "winProbHome": 0.28,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "0c4e930ae39674ec75de2702029ec56b1e9ffc7cc0f066ff932cd88aab3f4475",
+            "runAtUtc": "2026-12-23T15:26:13Z",
+            "latencySec": 71.82,
+            "usage": {
+              "thoughtTokens": 6556,
+              "totalTokens": 14710,
+              "outputTokens": 7413,
+              "inputTokens": 7297
+            },
+            "stage1Usage": {
+              "inputTokens": 3244,
+              "outputTokens": 2721,
+              "thoughtTokens": 2491,
+              "totalTokens": 5965,
+              "latencySec": 24.69
+            },
+            "stage2Usage": {
+              "inputTokens": 4053,
+              "outputTokens": 4692,
+              "thoughtTokens": 4065,
+              "totalTokens": 8745,
+              "latencySec": 47.13
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:26:13Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "CIN",
+          "projectedScore": {
+            "away": 28,
+            "home": 21
+          },
+          "spreadLean": "CIN -7.5 \u2014 low-conviction/PASS (spread gate closed at 0.5 < 2.0 threshold)",
+          "totalLean": "Under 53.5 \u2014 market total 4.0 pts above Stage 1 fair total (49.5) with indoor zero-wind conditions offering no weather suppression and IND offensive EPA bottom-tier",
+          "primaryKey": "Cincinnati's #5 EPA/play passing attack exploits Indianapolis' concussion-depleted secondary on fast indoor turf while the Colts' anemic offense (145 yds, 0 TD in Week 15) caps the game below the market's 53.5 total.",
+          "refCall": "Alex Kemp \u2014 lenient 2026 flag pace (~12.6/gm) allows Bengals' timing routes to operate without stoppage clutter indoors, boosting offensive efficiency.",
+          "sentimentEdge": "AWAY +0.5 vs HOME -3.0 \u2014 Cincinnati's urgent bounce-back from the Carolina rout outweighs Indianapolis' eliminated-season fade.",
+          "hiddenMismatch": "Tier 3 CB coach Charles Burks (CIN) vs Jerome Henderson (IND) \u2014 Bengals must fix communication busts from Week 15 against Richardson's play-action shots while Walley sits.",
+          "surpriseCall": {
+            "title": "Bengals pick-six off Anthony Richardson Sr. in the 2nd quarter",
+            "detail": "With CB Justin Walley (concussion) out, a backup defender jumps a Richardson slant, returning it 60+ yards for a TD as the Bengals defense seeks redemption after the 45-point Carolina debacle.",
+            "ingredients": [
+              "Anthony Richardson Sr. posted 18/32, 145 yds, 0 TD in Week 15, showing inaccuracy under pressure",
+              "CB Justin Walley is sidelined with a concussion, forcing a backup into coverage mismatches",
+              "Bengals DC Al Golden's unit is desperate to erase the 45-20 Week 15 collapse and will gamble on aggressive coverage indoors"
+            ],
+            "probability": "~12%"
+          },
+          "bonusSleeper": {
+            "title": "Joe Burrow exits with rib re-injury in the 3rd quarter",
+            "detail": "Burrow's tender rib (limited in practice) gives out on a blindside hit, forcing the backup QB into a tight game and threatening the Bengals' lead.",
+            "probability": "~8%"
+          },
+          "stage1Prior": {
+            "fairSpread": 7.0,
+            "fairTotal": 49.5,
+            "winProbHome": 0.24,
+            "turnoverRisk": {
+              "away": "MED",
+              "home": "MED"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Cincinnati's #5 offensive EPA/play (+0.111) with Joe Burrow exploiting Indianapolis' secondary down CB Justin Walley (concussion) on fast indoor turf",
+              "AFC North playoff urgency (9-5 Bengals vs eliminated 4-10 Colts) creating motivation gap after Cincinnati's 45-20 loss at Carolina",
+              "Anthony Richardson Sr.'s passing limitations (145 yds, 0 TD in Week 15) against a Bengals defense seeking redemption"
+            ],
+            "stage1Rationale": "Bengals' elite passing attack and divisional stakes overwhelm an eliminated Colts squad in a climate-controlled dome, outweighing Cincinnati's defensive struggles from Week 15."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": 7.5,
+            "marketTotal": 53.5,
+            "signedHomeSpreadEdge": 0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": -4.0,
+            "totalPts": 4.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.24,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "CIN",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
-          "away": 27.2,
+          "away": 27.4,
           "home": 21.0
         },
         "confidenceTier": "LOCK",
         "topSurpriseCall": "Q3 Pick-Six & Double-Score Dome Avalanche",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": 6.25,
-        "fairTotalAvg": 48.25,
-        "winProbHomeAvg": 0.2875,
+        "fairSpreadAvg": 6.4,
+        "fairTotalAvg": 48.5,
+        "winProbHomeAvg": 0.278,
         "edgeVsMarket": {
           "marketSpreadHome": 7.5,
           "marketTotal": 53.5,
-          "signedHomeSpreadEdge": 1.25,
-          "spreadPts": 1.25,
-          "signedTotalEdge": -5.25,
-          "totalPts": 5.25
+          "signedHomeSpreadEdge": 1.1,
+          "spreadPts": 1.1,
+          "signedTotalEdge": -5.0,
+          "totalPts": 5.0
         },
         "volatilityTier": "MOD",
-        "disagreementIndex": 0.022,
+        "disagreementIndex": 0.024,
         "consensusTrapFlag": false
       },
       "studioNarration": {
@@ -3712,32 +4224,135 @@
           "volatilityTier": "MOD",
           "winProbHome": 0.72,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "d41b1ecd7d3c67fb3ce406b74b0d19c01d03f5e8c9a57f36d6adca9f60dad3c4",
+            "runAtUtc": "2026-12-23T15:26:01Z",
+            "latencySec": 54.61,
+            "usage": {
+              "thoughtTokens": 5484,
+              "totalTokens": 14111,
+              "outputTokens": 6403,
+              "inputTokens": 7708
+            },
+            "stage1Usage": {
+              "inputTokens": 3416,
+              "outputTokens": 2646,
+              "thoughtTokens": 2357,
+              "totalTokens": 6062,
+              "latencySec": 22.87
+            },
+            "stage2Usage": {
+              "inputTokens": 4292,
+              "outputTokens": 3757,
+              "thoughtTokens": 3127,
+              "totalTokens": 8049,
+              "latencySec": 31.74
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:26:01Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "MIN",
+          "projectedScore": {
+            "away": 19,
+            "home": 27
+          },
+          "spreadLean": "MIN -6.5 \u2014 low-conviction/PASS (spreadGateOpen=False, edge 1.0 < 2.0 threshold)",
+          "totalLean": "Over 42.5",
+          "primaryKey": "Minnesota's #2 Def EPA/play (-0.087) suffocates Washington's injury-depleted offensive line (Sam Cosmi DNP, Diggs/Burks out) in the loud dome, forcing Jayden Daniels into high-risk throws against Brian Flores' disguised pressures.",
+          "refCall": "Clete Blakeman \u2014 his above-average 15.6 penalties/gm rate will flag multiple pre-snap false starts on Washington's patched OL in the silent-count dome, extending Vikings drives and inflating total penalty yardage.",
+          "sentimentEdge": "AWAY -2.0 vs HOME +1.5 \u2014 Minnesota's urgent 10-4 bounce-back locker-room edge overwhelms Washington's deflated post-Atlanta hangover.",
+          "hiddenMismatch": "MIN DC Brian Flores' zero-blitz packages vs WAS third-string OT/OL depth (Sam Cosmi DNP) with both starting WRs sidelined \u2014 a Tier 3 trench duel where Flores' simulated pressures feast on Washington's thinnest position group.",
+          "surpriseCall": {
+            "title": "Q3 Strip-Sack Cascade & Scoop-and-Score",
+            "detail": "Brian Flores dials up a disguised edge blitz that beats Washington's backup tackle (Sam Cosmi DNP) off the edge in the loud dome, stripping Jayden Daniels (HIGH turnoverRisk, 2 INTs last week) while a Vikings defender scoops the loose ball for a defensive TD in the third quarter.",
+            "ingredients": [
+              "Jayden Daniels' HIGH turnoverRisk and 2 INTs in Week 15 vs Atlanta",
+              "Minnesota's #2 Def EPA/play (-0.087) and Brian Flores' disguised pressures vs WAS OL missing Sam Cosmi",
+              "Loud U.S. Bank Stadium crowd noise disrupting Daniels' protection calls on silent counts"
+            ],
+            "probability": "~15%"
+          },
+          "bonusSleeper": {
+            "title": "Muffed Punt Return in the Dome",
+            "detail": "Washington's depth-thin return unit muffs a punt inside the glass-roofed dome, gifting Minnesota a short field and an easy field goal.",
+            "probability": "~20%"
+          },
+          "stage1Prior": {
+            "fairSpread": -7.5,
+            "fairTotal": 46.0,
+            "winProbHome": 0.81,
+            "turnoverRisk": {
+              "away": "HIGH",
+              "home": "MED"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Minnesota's #2 Def EPA/play (-0.087) against a Washington offense potentially missing Stefon Diggs, Treylon Burks, and starting OL Sam Cosmi",
+              "Loud U.S. Bank Stadium crowd noise disrupting Washington's patched offensive line on silent counts against Brian Flores' disguised pressures and Clete Blakeman's above-average penalty rate",
+              "Jayden Daniels' turnover proneness (2 INTs in Week 15) combined with Minnesota's takeaway-capable defense creating a high-variance turnover script",
+              "Kirk Cousins' dome proficiency (35/44, 3 TDs vs DET) facing a Washington defense missing Frankie Luvu and Charles Omenihu"
+            ],
+            "stage1Rationale": "Minnesota's elite defense and punishing home-field dome advantage overwhelm a Washington offense missing multiple starters, projecting a turnover-heavy game favoring the Vikings despite Jayden Daniels' mobility."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": -6.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": 1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": 3.5,
+            "totalPts": 3.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.81,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "MIN",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
-          "away": 18.0,
-          "home": 25.0
+          "away": 18.2,
+          "home": 25.4
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Q3 Strip-Sack Scoop-and-Score Avalanche",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": -6.75,
-        "fairTotalAvg": 43.12,
-        "winProbHomeAvg": 0.7275,
+        "fairSpreadAvg": -6.9,
+        "fairTotalAvg": 43.7,
+        "winProbHomeAvg": 0.744,
         "edgeVsMarket": {
           "marketSpreadHome": -6.5,
           "marketTotal": 42.5,
-          "signedHomeSpreadEdge": 0.25,
-          "spreadPts": 0.25,
-          "signedTotalEdge": 0.62,
-          "totalPts": 0.62
+          "signedHomeSpreadEdge": 0.4,
+          "spreadPts": 0.4,
+          "signedTotalEdge": 1.2,
+          "totalPts": 1.2
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.061,
+        "disagreementIndex": 0.058,
         "consensusTrapFlag": true
       },
       "studioNarration": {
@@ -4332,32 +4947,133 @@
           "volatilityTier": "HIGH",
           "winProbHome": 0.4,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "589c8de16b8cbb48d4c6764a63f23c339836caabf6d39d8c6dd5dcc4829de916",
+            "runAtUtc": "2026-12-23T15:28:41Z",
+            "latencySec": 199.03,
+            "usage": {
+              "thoughtTokens": 9078,
+              "totalTokens": 16745,
+              "outputTokens": 9832,
+              "inputTokens": 6913
+            },
+            "stage1Usage": {
+              "inputTokens": 3017,
+              "outputTokens": 2651,
+              "thoughtTokens": 2450,
+              "totalTokens": 5668,
+              "latencySec": 25.28
+            },
+            "stage2Usage": {
+              "inputTokens": 3896,
+              "outputTokens": 7181,
+              "thoughtTokens": 6628,
+              "totalTokens": 11077,
+              "latencySec": 173.75
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:28:41Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "TB",
+          "projectedScore": {
+            "away": 24,
+            "home": 20
+          },
+          "spreadLean": "TB -2.5 \u2014 verified defensive mismatch vs. Daniel Jones' first start",
+          "totalLean": "Over 42.5 \u2014 indoor fast turf and EPA baseline support 45+ points",
+          "primaryKey": "Tampa Bay's #7 defensive EPA/play and November 16-0 shutout blueprint against Daniel Jones' first career start creates a schematic mismatch that overwhelms Atlanta's debut uncertainty in the dome.",
+          "refCall": "Alex Moore \u2014 ~15.2 flags/gm will penalize Atlanta's pass protection holds and Tampa's aggressive line stunts, creating stop-start rhythm that favors TB's ball-control approach.",
+          "sentimentEdge": "AWAY -1.5 vs HOME -0.5 \u2014 Tampa's eliminated locker room is flat while Atlanta carries a fresh win and QB intrigue, but the market already priced the Jones move into the -2.5 line.",
+          "hiddenMismatch": "Tampa Bay's Marcus West (DL) and Larry Foote (Run/OLB) against Atlanta's interior offensive line (Bill Callahan's unit) with Daniel Jones holding the ball on first reads.",
+          "surpriseCall": {
+            "title": "Strip-Sack Scoop-and-Score in the Second Quarter",
+            "detail": "Tampa Bay's defensive front strips Daniel Jones on a blitz during his first Atlanta start, with the loose ball scooped up and returned for a touchdown, swinging momentum before halftime.",
+            "ingredients": [
+              "Daniel Jones' first career start for Atlanta creating timing hesitation under pressure",
+              "Baker Mayfield's Week 15 turnover regression (2 INTs) indicating offensive line pressure leaks",
+              "Tampa Bay's #7 defensive EPA/play and prior 16-0 shutout showing takeaway capability indoors"
+            ],
+            "probability": "~12%"
+          },
+          "bonusSleeper": {
+            "title": "Late 4th-Quarter Jones Drive",
+            "detail": "Daniel Jones engineers a methodical 4th-quarter touchdown drive capped by a successful 2-point conversion to keep Atlanta within a field goal despite the turnover disparity.",
+            "probability": "~18%"
+          },
+          "stage1Prior": {
+            "fairSpread": 4.5,
+            "fairTotal": 45.5,
+            "winProbHome": 0.36,
+            "turnoverRisk": {
+              "away": "MED",
+              "home": "HIGH"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Tampa Bay's #7 defensive EPA/play (-0.037) and November 16-0 shutout of Atlanta create a schematic mismatch against Daniel Jones' first career start for the Falcons.",
+              "Baker Mayfield's Week 15 turnover regression (2 INTs, 0 TDs) introduces ball-security risk against a defense that thrives on takeaways indoors."
+            ],
+            "stage1Rationale": "Tampa Bay's elite defensive front and coaching continuity project as a modest road favorite over Atlanta's quarterback debut uncertainty in a fast, climate-controlled divisional environment."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": 2.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -2.0,
+            "spreadPts": 2.0,
+            "signedTotalEdge": 3.0,
+            "totalPts": 3.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.35,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "TB",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
-          "away": 22.8,
-          "home": 19.5
+          "away": 23.0,
+          "home": 19.6
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Q3 Blitz-Induced Pick-Six Sparks Emergency Andy Dalton Re-Entry",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": 2.62,
-        "fairTotalAvg": 42.25,
-        "winProbHomeAvg": 0.42,
+        "fairSpreadAvg": 3.0,
+        "fairTotalAvg": 42.9,
+        "winProbHomeAvg": 0.406,
         "edgeVsMarket": {
           "marketSpreadHome": 2.5,
           "marketTotal": 42.5,
-          "signedHomeSpreadEdge": -0.12,
-          "spreadPts": 0.12,
-          "signedTotalEdge": -0.25,
-          "totalPts": 0.25
+          "signedHomeSpreadEdge": -0.5,
+          "spreadPts": 0.5,
+          "signedTotalEdge": 0.4,
+          "totalPts": 0.4
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.022,
+        "disagreementIndex": 0.024,
         "consensusTrapFlag": true
       }
     },
@@ -4929,32 +5645,135 @@
           "volatilityTier": "MOD",
           "winProbHome": 0.54,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "9f33f717d7060b1bc518eb7068c2da7d1241084d35f077e9ba86ccdf4566e8ab",
+            "runAtUtc": "2026-12-23T15:28:21Z",
+            "latencySec": 140.66,
+            "usage": {
+              "thoughtTokens": 9180,
+              "totalTokens": 16955,
+              "outputTokens": 9961,
+              "inputTokens": 6994
+            },
+            "stage1Usage": {
+              "inputTokens": 3022,
+              "outputTokens": 3042,
+              "thoughtTokens": 2773,
+              "totalTokens": 6064,
+              "latencySec": 36.55
+            },
+            "stage2Usage": {
+              "inputTokens": 3972,
+              "outputTokens": 6919,
+              "thoughtTokens": 6407,
+              "totalTokens": 10891,
+              "latencySec": 104.11
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:28:21Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "CLE",
+          "projectedScore": {
+            "away": 20,
+            "home": 17
+          },
+          "spreadLean": "CLE +2.5",
+          "totalLean": "Under 40.5",
+          "primaryKey": "Cleveland's playoff desperation and Shedeur Sanders' ball security risk against Baltimore's home-field kicker advantage in a turnover-prone divisional rematch.",
+          "refCall": "Shawn Smith \u2014 low flag count (~12.8/gm) keeps the physical AFC North clash flowing without stoppages, allowing Tyler Loop's long-range leg to become the late-game tiebreaker.",
+          "sentimentEdge": "AWAY +0.5 vs HOME -1.0 \u2014 Cleveland's urgent playoff hunt outweighs Baltimore's gritty spoiler vibe despite the home underdog narrative.",
+          "hiddenMismatch": "BAL STC Anthony Levine Sr. vs CLE STC Byron Storer \u2014 special teams coverage units could decide field position in a low-scoring affair.",
+          "surpriseCall": {
+            "title": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+            "detail": "With Cleveland pressing in a must-win divisional, Shedeur Sanders' ball security (2 INTs Week 15) cracks under Baltimore's disguised pressure, leading to a strip-sack scoop-and-score that breaks the game open in the third quarter.",
+            "ingredients": [
+              "Shedeur Sanders' rookie turnover issues (2 INTs in Week 15 loss)",
+              "Baltimore's Anthony Weaver defensive scheme targeting backup QB",
+              "Low-scoring October rematch (13-10) where one defensive TD decides the game"
+            ],
+            "probability": "~18%"
+          },
+          "bonusSleeper": {
+            "title": "Muffed Punt Return Sets Up Short-Field TD",
+            "detail": "Baltimore's return unit muffs a punt in the 2nd quarter, setting up a short field that Cleveland converts into a touchdown despite Sanders' turnover struggles.",
+            "probability": "~10%"
+          },
+          "stage1Prior": {
+            "fairSpread": 2.0,
+            "fairTotal": 39.5,
+            "winProbHome": 0.42,
+            "turnoverRisk": {
+              "away": "HIGH",
+              "home": "MED"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Cleveland's 8-6 playoff desperation and prior 13-10 October divisional win vs Baltimore's 4-9-1 spoiler role",
+              "Shedeur Sanders' rookie ball security issues (2 INTs in Week 15) vs Jacoby Brissett's veteran composure (1 INT in Week 15)",
+              "Tyler Loop's 64-yd range vs Andre Szmyt's 56-yd ceiling in calm 46\u00b0F harbor air at M&T Bank Stadium",
+              "Both franchises missing franchise QBs (Watson, Jackson) forcing a low-scoring defensive slugfest"
+            ],
+            "stage1Rationale": "Market-blind prior gives Cleveland a slight 2-point edge behind playoff urgency and the head-to-head win, but Baltimore's home-field kicker advantage and coaching org keep this within a field-goal margin in a turnover-prone defensive battle."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": -2.5,
+            "marketTotal": 40.5,
+            "signedHomeSpreadEdge": -4.5,
+            "spreadPts": 4.5,
+            "signedTotalEdge": -1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.42,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "CLE",
-        "agreement": "2/4",
+        "agreement": "3/5",
         "isSplit": true,
         "avgScore": {
-          "away": 18.2,
-          "home": 18.0
+          "away": 18.6,
+          "home": 17.8
         },
-        "confidenceTier": "TOSS-UP",
+        "confidenceTier": "LEAN",
         "topSurpriseCall": "Q3 Pick-Six & Strip-Sack Double-Score Avalanche",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": 0.12,
-        "fairTotalAvg": 36.0,
-        "winProbHomeAvg": 0.4925,
+        "fairSpreadAvg": 0.5,
+        "fairTotalAvg": 36.7,
+        "winProbHomeAvg": 0.478,
         "edgeVsMarket": {
           "marketSpreadHome": -2.5,
           "marketTotal": 40.5,
-          "signedHomeSpreadEdge": -2.62,
-          "spreadPts": 2.62,
-          "signedTotalEdge": -4.5,
-          "totalPts": 4.5
+          "signedHomeSpreadEdge": -3.0,
+          "spreadPts": 3.0,
+          "signedTotalEdge": -3.8,
+          "totalPts": 3.8
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.339,
+        "disagreementIndex": 0.297,
         "consensusTrapFlag": false
       }
     },
@@ -5527,32 +6346,136 @@
           "volatilityTier": "HIGH",
           "winProbHome": 0.35,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "db78ae94a71efc66f65ad05bd7849838bd7f32b837543196cc2f99e01089de18",
+            "runAtUtc": "2026-12-23T15:27:36Z",
+            "latencySec": 82.34,
+            "usage": {
+              "thoughtTokens": 7480,
+              "totalTokens": 14724,
+              "outputTokens": 8275,
+              "inputTokens": 6449
+            },
+            "stage1Usage": {
+              "inputTokens": 2831,
+              "outputTokens": 3113,
+              "thoughtTokens": 2885,
+              "totalTokens": 5944,
+              "latencySec": 32.73
+            },
+            "stage2Usage": {
+              "inputTokens": 3618,
+              "outputTokens": 5162,
+              "thoughtTokens": 4595,
+              "totalTokens": 8780,
+              "latencySec": 49.6
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:27:36Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "LAC",
+          "projectedScore": {
+            "away": 24,
+            "home": 18
+          },
+          "spreadLean": "LAC -4.5 \u2014 Chargers to cover against the listed -4.5 spread",
+          "totalLean": "Over 41.5 \u2014 lean Over against the listed 41.5 total",
+          "primaryKey": "Justin Herbert's 10-day rest advantage and elite ball security against Malik Willis and Miami's depleted offense creates a decisive quarterback mismatch in ideal scoring conditions.",
+          "refCall": "Brad Allen \u2014 below-average 12.9 flags/game and 'let them play' rhythm speeds up this low-stakes draft-order clash between two eliminated squads.",
+          "sentimentEdge": "AWAY -2.5 vs HOME -4.0 \u2014 rested Chargers' locker-room edge contrasts Miami's tank-watch despair despite the home-field setting.",
+          "hiddenMismatch": "Chargers interim OC Shane Day's extra red-zone installs against Dolphins DB coach Ryan Downard's young, injury-thinned secondary.",
+          "surpriseCall": {
+            "title": "Q3 Strip-Sack Scoop-and-Score on Malik Willis",
+            "detail": "In the third quarter, a rested Chargers defensive front wins interior leverage against Miami's depleted offensive line, strips Malik Willis on a designed keeper, and the loose ball is scooped and returned for a defensive touchdown, swinging momentum in a low-flag game.",
+            "ingredients": [
+              "Malik Willis (backup QB) starting behind a Miami offense missing De'Von Achane and Malik Washington",
+              "Chargers' defensive line rested 10 days after Week 15 TNF, generating fresh interior pressure",
+              "Head Ref Brad Allen's below-average flag volume (12.9/gm) allowing aggressive strip-sack technique without holding calls",
+              "Draft-order stakes driving Miami to press in the second half"
+            ],
+            "probability": "~15%"
+          },
+          "bonusSleeper": {
+            "title": "Malik Willis Multi-Rush-TD Garbage Time",
+            "detail": "Willis uses his mobility (38 rush yds vs. GB) to punch in one or two late rushing touchdowns once the game is out of reach.",
+            "probability": "~25%"
+          },
+          "stage1Prior": {
+            "fairSpread": 6.5,
+            "fairTotal": 42.5,
+            "winProbHome": 0.27,
+            "turnoverRisk": {
+              "away": "LOW",
+              "home": "MED"
+            },
+            "volatilityTier": "MOD",
+            "rawEdgeFactors": [
+              "10-day rest advantage for LAC following Week 15 TNF vs. MIA standard 7-day prep window",
+              "Justin Herbert's elite ball security and downfield capability vs. Malik Willis backup attack missing De'Von Achane and Malik Washington",
+              "Warm 76\u00b0F with gentle 8-10 mph breeze at Hard Rock Stadium eliminates weather total suppression and keeps turf fast",
+              "Jim Harbaugh's extra red-zone install time and coaching org edge vs. Jeff Hafley's rebuilding staff in a draft-order evaluation game"
+            ],
+            "stage1Rationale": "Chargers' rest and quarterback advantage should overwhelm Miami's home field in a low-stakes contest played in ideal scoring conditions."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": 4.5,
+            "marketTotal": 41.5,
+            "signedHomeSpreadEdge": -2.0,
+            "spreadPts": 2.0,
+            "signedTotalEdge": 1.0,
+            "totalPts": 1.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "winProbHome": 0.27,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "LAC",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
-          "away": 23.0,
+          "away": 23.2,
           "home": 18.2
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Q3 Spy-Blitz Strip-Sack Scoop-and-Score Ignites 14-Point Swing",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": 4.25,
-        "fairTotalAvg": 41.25,
-        "winProbHomeAvg": 0.3525,
+        "fairSpreadAvg": 4.7,
+        "fairTotalAvg": 41.5,
+        "winProbHomeAvg": 0.336,
         "edgeVsMarket": {
           "marketSpreadHome": 4.5,
           "marketTotal": 41.5,
-          "signedHomeSpreadEdge": 0.25,
-          "spreadPts": 0.25,
-          "signedTotalEdge": -0.25,
-          "totalPts": 0.25
+          "signedHomeSpreadEdge": -0.2,
+          "spreadPts": 0.2,
+          "signedTotalEdge": 0.0,
+          "totalPts": 0.0
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.022,
+        "disagreementIndex": 0.032,
         "consensusTrapFlag": true
       }
     },
@@ -6121,32 +7044,136 @@
           "volatilityTier": "HIGH",
           "winProbHome": 0.68,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "0e1012e25e3d375d39578744e9d15da285cd4539cbf0d885ec3e0744b58a5ad3",
+            "runAtUtc": "2026-12-23T15:27:52Z",
+            "latencySec": 83.14,
+            "usage": {
+              "thoughtTokens": 6335,
+              "totalTokens": 14006,
+              "outputTokens": 7216,
+              "inputTokens": 6790
+            },
+            "stage1Usage": {
+              "inputTokens": 2973,
+              "outputTokens": 2690,
+              "thoughtTokens": 2412,
+              "totalTokens": 5663,
+              "latencySec": 35.68
+            },
+            "stage2Usage": {
+              "inputTokens": 3817,
+              "outputTokens": 4526,
+              "thoughtTokens": 3923,
+              "totalTokens": 8343,
+              "latencySec": 47.46
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:27:52Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "NO",
+          "projectedScore": {
+            "away": 21,
+            "home": 27
+          },
+          "spreadLean": "PASS \u2014 low-conviction (spreadGate closed at 1.5pts; Stage 1 fair -5.0 vs market -6.5)",
+          "totalLean": "Over 44.5 \u2014 indoor fixed dome with zero wind and fast turf supports Stage 1 47.5 fair total; no Rule B weather suppression triggers",
+          "primaryKey": "Superdome crowd noise and Saints defensive speed force early turnovers from rookie Carson Beck while Spencer Rattler manages the game efficiently against Arizona's interim defensive staff.",
+          "refCall": "Brad Rogers \u2014 his league-low 10.8 flags/game and fast clock favor New Orleans' tempo and prevent penalty yardage from bailing out Arizona's rookie QB.",
+          "sentimentEdge": "AWAY -3.0 vs HOME +0.5 \u2014 Saints carry genuine locker-room momentum after the Tampa Bay road upset while Arizona searches for answers amid a QB carousel.",
+          "hiddenMismatch": "Saints Defensive Pass coach Terry Joseph vs Cardinals QB coach Matt Schaub \u2014 veteran DB teaching against a rookie signal-caller in a loud indoor environment.",
+          "surpriseCall": {
+            "title": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+            "detail": "Saints edge rushers Jay Rodgers and Bo Davis strip rookie Carson Beck on a third-and-long in the third quarter at the Superdome, with the loose ball scooped up by a Saints linebacker for a defensive touchdown that swings momentum and extends the lead to double digits.",
+            "ingredients": [
+              "Rookie QB Carson Beck making first career start with Kedon Slovis sidelined (abdominal injury)",
+              "Superdome crowd noise (70,000+) forcing rushed protection reads from Arizona's unsettled OL",
+              "Saints defensive front seven speed (Bo Davis DL, Jay Rodgers edges) vs Cardinals' backup-heavy line",
+              "HIGH volatility tier with away turnoverRisk HIGH"
+            ],
+            "probability": "~12%"
+          },
+          "bonusSleeper": {
+            "title": "Late Garbage-Time Touchdown from Backup QB",
+            "detail": "Saints backup QB Tyler Shough enters in the 4th quarter and throws a 40-yard TD strike, extending the lead and sealing the Over in a game already out of reach.",
+            "probability": "~10%"
+          },
+          "stage1Prior": {
+            "fairSpread": -5.0,
+            "fairTotal": 47.5,
+            "winProbHome": 0.69,
+            "turnoverRisk": {
+              "away": "HIGH",
+              "home": "MED"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Caesars Superdome home-field noise and fast indoor turf amplify defensive pressure on rookie QB Carson Beck during his first career start",
+              "Spencer Rattler's recent road win momentum (24/35, 241 yds, 1 TD at TB) contrasts with Arizona's QB instability and Kedon Slovis's abdominal injury",
+              "Saints' coaching org chart edge in Tier 2/3 play-calling and position coaching provides crisper December execution under lenient Brad Rogers officiating",
+              "Indoor fixed dome eliminates wind/precip variables, favoring New Orleans' rhythm timing attack and precision kicking range"
+            ],
+            "stage1Rationale": "New Orleans holds a decisive home-field and quarterback-stability advantage over a Cardinals club navigating a rookie starter on the road; expect the Superdome crowd to force early mistakes from Beck while Rattler manages the game efficiently against a vulnerable Arizona secondary."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": -6.5,
+            "marketTotal": 44.5,
+            "signedHomeSpreadEdge": -1.5,
+            "spreadPts": 1.5,
+            "signedTotalEdge": 3.0,
+            "totalPts": 3.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "HIGH",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.68,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "NO",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
-          "away": 19.8,
-          "home": 24.5
+          "away": 20.0,
+          "home": 25.0
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Q3 Disguised-Coverage Pick-Six Sparks Saints Double-Score Swing",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": -4.75,
-        "fairTotalAvg": 44.12,
-        "winProbHomeAvg": 0.6575,
+        "fairSpreadAvg": -4.8,
+        "fairTotalAvg": 44.8,
+        "winProbHomeAvg": 0.662,
         "edgeVsMarket": {
           "marketSpreadHome": -6.5,
           "marketTotal": 44.5,
-          "signedHomeSpreadEdge": -1.75,
-          "spreadPts": 1.75,
-          "signedTotalEdge": -0.38,
-          "totalPts": 0.38
+          "signedHomeSpreadEdge": -1.7,
+          "spreadPts": 1.7,
+          "signedTotalEdge": 0.3,
+          "totalPts": 0.3
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.041,
+        "disagreementIndex": 0.045,
         "consensusTrapFlag": true
       }
     },
@@ -6722,32 +7749,134 @@
           "volatilityTier": "MOD",
           "winProbHome": 0.47,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "b2c60e8ef7c01c88560001686d5358d8cc678b7798797a5ee950604c1e1ca525",
+            "runAtUtc": "2026-12-23T15:29:26Z",
+            "latencySec": 110.2,
+            "usage": {
+              "thoughtTokens": 7662,
+              "totalTokens": 15711,
+              "outputTokens": 8536,
+              "inputTokens": 7175
+            },
+            "stage1Usage": {
+              "inputTokens": 3109,
+              "outputTokens": 4575,
+              "thoughtTokens": 4303,
+              "totalTokens": 7684,
+              "latencySec": 36.54
+            },
+            "stage2Usage": {
+              "inputTokens": 4066,
+              "outputTokens": 3961,
+              "thoughtTokens": 3359,
+              "totalTokens": 8027,
+              "latencySec": 73.66
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:29:26Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "NE",
+          "projectedScore": {
+            "away": 24,
+            "home": 21
+          },
+          "spreadLean": "NE +2.5 \u2014 taking New England against the Jets -2.5 market line",
+          "totalLean": "Over 40.5 \u2014 projecting 45 combined points against the 40.5 market total",
+          "primaryKey": "Tommy DeVito's clutch 3-1 starting record with zero interceptions and Mike Vrabel's elite defense that held Patrick Mahomes to 109 passing yards overcome New England's short-week Monday-night fatigue to edge the rested Jets at MetLife.",
+          "refCall": "Shawn Hochuli \u2014 his crew's strict offensive holding enforcement (~13.3 flags/game) will scrutinize New England's tackles against rookie edge David Bailey, potentially stalling the Jets' pass rush if flags accumulate early.",
+          "sentimentEdge": "AWAY +3.5 vs HOME +0.5 \u2014 contrarian backing of the Patriots' post-Arrowhead locker-room momentum against the public-favored Jets rest spot.",
+          "hiddenMismatch": "Jets rookie edge rusher David Bailey vs. Patriots offensive line (Doug Marrone/Jason Houghtaling) under Hochuli's holding watch, testing New England's pass-protection integrity on critical third downs.",
+          "surpriseCall": {
+            "title": "Fourth-Quarter Strip-Sack Sealer",
+            "detail": "Patriots defensive line strips Tommy DeVito on a blindside hit as he scrambles in the 4th quarter, with the loose ball recovered in the end zone for a defensive touchdown to ice the game.",
+            "ingredients": [
+              "Tommy DeVito is a backup QB on a short-week turnaround (5th straight start following Monday Night Football travel to Kansas City)",
+              "Mike Vrabel's defense just limited Patrick Mahomes to 109 passing yards in the Week 15 upset",
+              "Jets are highly motivated but Geno Smith was briefly concussion-checked in Week 15, creating potential offensive instability"
+            ],
+            "probability": "~12%"
+          },
+          "bonusSleeper": {
+            "title": "Hochuli Holding Flags Neutralize Bailey",
+            "detail": "Shawn Hochuli's crew flags multiple offensive holding penalties on New England's tackles during David Bailey's rushes, disrupting the Jets' edge pressure and allowing DeVito to settle into rhythm in the second half.",
+            "probability": "~28%"
+          },
+          "stage1Prior": {
+            "fairSpread": 2.5,
+            "fairTotal": 43.5,
+            "winProbHome": 0.41,
+            "turnoverRisk": {
+              "away": "MED",
+              "home": "MED"
+            },
+            "volatilityTier": "MOD",
+            "rawEdgeFactors": [
+              "New England faces a short-week turnaround from Monday Night Football at Kansas City to Sunday 1:00 PM, while New York enjoys a full week of rest and home-field advantage at MetLife Stadium",
+              "Jets rookie edge rusher David Bailey presents a mismatch against Patriots offensive tackles, compounded by referee Shawn Hochuli's strict offensive holding enforcement (~13.3 flags/game)",
+              "Tommy DeVito's 3-1 starting record with 0 interceptions in Week 15 provides stability for the Patriots offense against Geno Smith's +0.072 EPA/dropback home efficiency"
+            ],
+            "stage1Rationale": "Despite New England's 8-6 record and elite defensive performance under Mike Vrabel, the Jets' rest advantage and divisional motivation at MetLife narrow the projection to a slight Patriots lean, with DeVito's poise offsetting the short-week fatigue."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": -2.5,
+            "marketTotal": 40.5,
+            "signedHomeSpreadEdge": -5.0,
+            "spreadPts": 5.0,
+            "signedTotalEdge": 3.0,
+            "totalPts": 3.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "MED"
+          },
+          "volatilityTier": "MOD",
+          "winProbHome": 0.38,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "NE",
-        "agreement": "3/4",
+        "agreement": "4/5",
         "isSplit": true,
         "avgScore": {
-          "away": 22.2,
-          "home": 21.5
+          "away": 22.6,
+          "home": 21.4
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Holding-Backed Strip-Sack Scoop-and-Score Swing",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": 0.75,
+        "fairSpreadAvg": 1.1,
         "fairTotalAvg": 43.5,
-        "winProbHomeAvg": 0.485,
+        "winProbHomeAvg": 0.464,
         "edgeVsMarket": {
           "marketSpreadHome": -2.5,
           "marketTotal": 40.5,
-          "signedHomeSpreadEdge": -3.25,
-          "spreadPts": 3.25,
+          "signedHomeSpreadEdge": -3.6,
+          "spreadPts": 3.6,
           "signedTotalEdge": 3.0,
           "totalPts": 3.0
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.179,
+        "disagreementIndex": 0.166,
         "consensusTrapFlag": false
       }
     },
@@ -7322,32 +8451,134 @@
           "volatilityTier": "HIGH",
           "winProbHome": 0.42,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "779a98d5623443348c40af7938368d70814c50926e6c65bacbdc9b0687c10dd0",
+            "runAtUtc": "2026-12-23T15:29:37Z",
+            "latencySec": 104.8,
+            "usage": {
+              "thoughtTokens": 6381,
+              "totalTokens": 14353,
+              "outputTokens": 7168,
+              "inputTokens": 7185
+            },
+            "stage1Usage": {
+              "inputTokens": 3107,
+              "outputTokens": 2096,
+              "thoughtTokens": 1857,
+              "totalTokens": 5203,
+              "latencySec": 21.47
+            },
+            "stage2Usage": {
+              "inputTokens": 4078,
+              "outputTokens": 5072,
+              "thoughtTokens": 4524,
+              "totalTokens": 9150,
+              "latencySec": 83.34
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:29:37Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "CAR",
+          "projectedScore": {
+            "away": 27,
+            "home": 20
+          },
+          "spreadLean": "CAR -2.5 \u2014 Panthers cover with Bryce Young's back-to-back 4-TD form against a backup QB",
+          "totalLean": "Over 42.5 \u2014 fair total of 47.5 with only 7-10 mph wind failing to suppress scoring",
+          "primaryKey": "Bryce Young's 149.2 rating and 4-TD explosion against Will Howard's emergency first start in a desperate AFC North race decides this one.",
+          "refCall": "Bill Vinovich \u2014 his hands-off 11.5-flag crew lets Pittsburgh's physical #6 defense contest every throw while allowing Carolina's receivers to win downfield 50/50 balls.",
+          "sentimentEdge": "AWAY +4.0 vs HOME -1.0 \u2014 Carolina's euphoric division-clinching locker room travels into Pittsburgh's anxious backup-QB pivot with contrarian upset energy.",
+          "hiddenMismatch": "Carolina Tier 3 WR coach Rob Moore and offensive staff executing against Pittsburgh's emergency QB development under Tom Arth with Will Howard on three days' notice.",
+          "surpriseCall": {
+            "title": "Q3 Turnover Avalanche Blowout",
+            "detail": "Will Howard takes a strip-sack in the third quarter that Carolina returns for a touchdown, then throws a pick-six on the ensuing drive, flipping a one-score game into a 14-point cushion before the fourth quarter.",
+            "ingredients": [
+              "Will Howard's first career start under playoff-desperation pressure against a surging defense",
+              "Carolina's opportunistic takeaway unit facing a backup QB with high turnover risk",
+              "High volatility tier amplified by Bryce Young's back-to-back 4-TD explosions creating momentum swings"
+            ],
+            "probability": "~18%"
+          },
+          "bonusSleeper": {
+            "title": "Muffed Punt Return TD",
+            "detail": "Carolina's aggressive punt-rush forces a muffed return by Pittsburgh's coverage unit on the wet late-December grass, setting up a special-teams touchdown in the second quarter.",
+            "probability": "~9%"
+          },
+          "stage1Prior": {
+            "fairSpread": 4.5,
+            "fairTotal": 47.5,
+            "winProbHome": 0.36,
+            "turnoverRisk": {
+              "away": "LOW",
+              "home": "HIGH"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Bryce Young's back-to-back 4-TD explosions (149.2 rating vs CIN, 0 INT) against Will Howard's emergency backup start in a desperate AFC North race",
+              "Carolina's #7 offensive EPA/play (+0.076) attacking Pittsburgh's #6 defense (-0.039) with Bill Vinovich's lenient whistle enabling physical press coverage",
+              "40\u00b0F air with 7-10 mph wind falls below the 12-15 mph sustained threshold for meaningful scoring suppression per wind-vs-temperature separation rules"
+            ],
+            "stage1Rationale": "Carolina's white-hot quarterback play overwhelms Pittsburgh's backup QB situation despite Acrisure Stadium home field, with turnover variance favoring the Panthers' ball security."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": 2.5,
+            "marketTotal": 42.5,
+            "signedHomeSpreadEdge": -2.0,
+            "spreadPts": 2.0,
+            "signedTotalEdge": 5.0,
+            "totalPts": 5.0,
+            "spreadGateOpen": true,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "HIGH"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.36,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "CAR",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
-          "away": 22.5,
+          "away": 23.4,
           "home": 19.8
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Q3 Disguised-Coverage Pick-Six Avalanche Off Will Howard",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": 2.38,
-        "fairTotalAvg": 42.62,
-        "winProbHomeAvg": 0.425,
+        "fairSpreadAvg": 2.8,
+        "fairTotalAvg": 43.6,
+        "winProbHomeAvg": 0.412,
         "edgeVsMarket": {
           "marketSpreadHome": 2.5,
           "marketTotal": 42.5,
-          "signedHomeSpreadEdge": 0.12,
-          "spreadPts": 0.12,
-          "signedTotalEdge": 0.12,
-          "totalPts": 0.12
+          "signedHomeSpreadEdge": -0.3,
+          "spreadPts": 0.3,
+          "signedTotalEdge": 1.1,
+          "totalPts": 1.1
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.022,
+        "disagreementIndex": 0.087,
         "consensusTrapFlag": true
       }
     },
@@ -7919,32 +9150,135 @@
           "volatilityTier": "HIGH",
           "winProbHome": 0.61,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "f9e2db9bb6705cb2abb4d6bc4aa235ef23b979af34b40e41df7013d28c452bc9",
+            "runAtUtc": "2026-12-23T15:29:26Z",
+            "latencySec": 65.0,
+            "usage": {
+              "thoughtTokens": 5750,
+              "totalTokens": 13461,
+              "outputTokens": 6612,
+              "inputTokens": 6849
+            },
+            "stage1Usage": {
+              "inputTokens": 3026,
+              "outputTokens": 2160,
+              "thoughtTokens": 1935,
+              "totalTokens": 5186,
+              "latencySec": 22.83
+            },
+            "stage2Usage": {
+              "inputTokens": 3823,
+              "outputTokens": 4452,
+              "thoughtTokens": 3815,
+              "totalTokens": 8275,
+              "latencySec": 42.17
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:29:26Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "LV",
+          "projectedScore": {
+            "away": 25,
+            "home": 28
+          },
+          "spreadLean": "PASS \u2014 low conviction (0.5pt edge below 2.0 gate; anchored to Stage 1 fair -3.0)",
+          "totalLean": "Over 51.5 \u2014 low conviction (1.5pt edge below 2.5 gate; anchored to Stage 1 fair 53.0)",
+          "primaryKey": "Fernando Mendoza's dual-threat rushing upside (70 yds vs. DEN) against Tennessee's bottom-tier run defense inside the climate-controlled Allegiant dome creates the decisive home-field edge.",
+          "refCall": "John Hussey \u2014 balanced ~13.3 flags/game keeps the indoor shootout tempo clean and prevents pre-snap disruption that would slow both young QBs.",
+          "sentimentEdge": "AWAY +0.5 vs HOME +1.0 \u2014 both locker rooms are peaking in a low-stakes December showcase; fading the public Raiders buzz is premature given Mendoza's 31-30 shootout vs. Denver.",
+          "hiddenMismatch": "Tier 4: Raiders Asst. OL Ben Wilkerson vs. Titans DL coach Travis Smith \u2014 Vegas' interior protection stability in the dome neutralizes Tennessee's interior pass rush against Mendoza.",
+          "surpriseCall": {
+            "title": "Q3 Strip-Sack Scoop-and-Score Avalanche",
+            "detail": "In the third quarter, Mendoza's scrambling forces Tennessee to commit a spy, opening a rush lane; Cam Ward holds the ball too long under John Hussey's clean-flag fast tempo, an LV defender strips the ball on the indoor turf and returns it for a touchdown, swinging momentum 14-0.",
+            "ingredients": [
+              "Mendoza's demonstrated 70-yard rushing performance vs. Denver forces Tennessee to dedicate a spy, opening pass-rush lanes",
+              "Cam Ward's pocket discipline under pressure (snapshot: 'stay clean in protection') creates a high-risk strip opportunity on the slick indoor grass",
+              "Allegiant Stadium's climate-controlled 2,190 ft elevation and zero wind maximize ball-carrier exposure on contact",
+              "John Hussey's balanced ~13.3 flags/game keeps the tempo high and prevents clock-stopping penalties"
+            ],
+            "probability": "~12%"
+          },
+          "bonusSleeper": {
+            "title": "Cam Ward 70+ Yard Bomb TD",
+            "detail": "Ward connects on a deep play-action bomb over the middle to a streaking Titans WR in the second quarter to keep Tennessee within one score in the dome shootout.",
+            "probability": "~18%"
+          },
+          "stage1Prior": {
+            "fairSpread": -3.0,
+            "fairTotal": 53.0,
+            "winProbHome": 0.62,
+            "turnoverRisk": {
+              "away": "LOW",
+              "home": "MED"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Allegiant Stadium climate-controlled dome (70\u00b0F, 0 wind, 2,190 ft) eliminates weather drag and maximizes deep-ball and kicking range for both offenses",
+              "Fernando Mendoza's dual-threat rushing upside (70 yds vs. DEN) against Tennessee's bottom-tier run defense creates explosive-play potential",
+              "Cam Ward's recent ball security (0 INT, 104.4 rating vs. IND) provides stability against Las Vegas' opportunistic secondary"
+            ],
+            "stage1Rationale": "Indoor AFC showcase between two rising young QBs facing porous defenses projects a high-variance shootout with a slight home-field edge to Las Vegas in the dome."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": -2.5,
+            "marketTotal": 51.5,
+            "signedHomeSpreadEdge": 0.5,
+            "spreadPts": 0.5,
+            "signedTotalEdge": 1.5,
+            "totalPts": 1.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.62,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "LV",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
-          "away": 22.0,
-          "home": 25.5
+          "away": 22.6,
+          "home": 26.0
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Aggressive Q4 Go-Ahead Two-Point Conversion Walk-Off",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": -3.25,
-        "fairTotalAvg": 47.38,
-        "winProbHomeAvg": 0.6,
+        "fairSpreadAvg": -3.2,
+        "fairTotalAvg": 48.5,
+        "winProbHomeAvg": 0.604,
         "edgeVsMarket": {
           "marketSpreadHome": -2.5,
           "marketTotal": 51.5,
-          "signedHomeSpreadEdge": 0.75,
-          "spreadPts": 0.75,
-          "signedTotalEdge": -4.12,
-          "totalPts": 4.12
+          "signedHomeSpreadEdge": 0.7,
+          "spreadPts": 0.7,
+          "signedTotalEdge": -3.0,
+          "totalPts": 3.0
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.025,
+        "disagreementIndex": 0.024,
         "consensusTrapFlag": true
       }
     },
@@ -8519,32 +9853,135 @@
           "volatilityTier": "MOD",
           "winProbHome": 0.46,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "51aa982ad6d6de867694a85cc1e7c1badd59be4eeffaa67ee710f7bfbfb77e44",
+            "runAtUtc": "2026-12-23T15:30:13Z",
+            "latencySec": 91.57,
+            "usage": {
+              "thoughtTokens": 8810,
+              "totalTokens": 17576,
+              "outputTokens": 9672,
+              "inputTokens": 7904
+            },
+            "stage1Usage": {
+              "inputTokens": 3490,
+              "outputTokens": 4285,
+              "thoughtTokens": 3982,
+              "totalTokens": 7775,
+              "latencySec": 40.15
+            },
+            "stage2Usage": {
+              "inputTokens": 4414,
+              "outputTokens": 5387,
+              "thoughtTokens": 4828,
+              "totalTokens": 9801,
+              "latencySec": 51.41
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:30:13Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "SF",
+          "projectedScore": {
+            "away": 25,
+            "home": 21
+          },
+          "spreadLean": "PASS \u2014 SF -2.5 (low conviction)",
+          "totalLean": "PASS \u2014 47.5 (low conviction)",
+          "primaryKey": "San Francisco's 10-day rest advantage and NFL-leading offensive EPA overwhelm Kansas City's short-week fatigue despite the Arrowhead wind and kicker mismatch.",
+          "refCall": "Ron Torbert \u2014 his balanced ~12.8 flags/gm big-game crew keeps the focus on execution, allowing Kyle Shanahan's aggressive 4th-down calls to exploit KC's depleted defensive line without penalty interference.",
+          "sentimentEdge": "AWAY +4.5 vs HOME -1.5 \u2014 contrarian locker-room takeaway: the market overprices Mahomes' home magic against a 13-1 road juggernaut with extra rest.",
+          "hiddenMismatch": "Tier 4 special-teams duel: Justin Tucker's 66-yd career long vs Eddy Pi\u00f1eiro's 68.2% FG crisis in 32\u00b0F/10-15 mph swirling Arrowhead wind.",
+          "surpriseCall": {
+            "title": "Blocked Field Goal Return for Touchdown in Q4",
+            "detail": "With Pi\u00f1eiro's accuracy crumbling in 10-15 mph Arrowhead wind and KC's defensive line depleted by Anudike-Uzomah's dislocated elbow, SF's Brant Boyer-led special teams blocks a late-game field goal and returns it for a decisive touchdown.",
+            "ingredients": [
+              "Eddy Pi\u00f1eiro's NFL-worst 12 missed kicks (68.2% FG) in cold wind",
+              "Felix Anudike-Uzomah's dislocated elbow depleting KC's defensive line",
+              "SF's aggressive special-teams unit under Brant Boyer seeking game-sealing points"
+            ],
+            "probability": "~7%"
+          },
+          "bonusSleeper": {
+            "title": "Mike Evans plays through bilateral Achilles tendinitis for a 40-yard TD",
+            "detail": "Mike Evans manages his bilateral Achilles tendinitis to haul in a 40-yard touchdown pass in the second quarter.",
+            "probability": "~30%"
+          },
+          "stage1Prior": {
+            "fairSpread": 3.5,
+            "fairTotal": 47.0,
+            "winProbHome": 0.35,
+            "turnoverRisk": {
+              "away": "LOW",
+              "home": "MED"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "San Francisco's 10-day rest advantage vs Kansas City's 6-day short week following Monday Night Football loss to New England",
+              "Eddy Pi\u00f1eiro's NFL-worst 12 missed kicks (68.2% FG) vs Justin Tucker's 66-yard career long in 32\u00b0F/13-17 mph swirling Arrowhead wind",
+              "SF #1 Offensive EPA/play (+0.181, 52.1% success rate) vs KC #6 (+0.102) with Patrick Mahomes held to 109 passing yards in Week 15",
+              "Felix Anudike-Uzomah's dislocated elbow injury depleting Kansas City's defensive line depth against SF's zone-rushing attack"
+            ],
+            "stage1Rationale": "San Francisco's rest advantage and league-leading offensive EPA project as a 3-4 point road favorite, but Pi\u00f1eiro's kicking crisis in sustained Arrowhead wind creates high variance where Tucker's leg and Mahomes' home magic can keep Kansas City within a one-score margin."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": 2.5,
+            "marketTotal": 47.5,
+            "signedHomeSpreadEdge": -1.0,
+            "spreadPts": 1.0,
+            "signedTotalEdge": -0.5,
+            "totalPts": 0.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": false,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "LOW",
+            "home": "MED"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.35,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "SF",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
-          "away": 23.8,
-          "home": 22.2
+          "away": 24.0,
+          "home": 22.0
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Shanahan's No-Kick Q4 Walk-Off 4th-Down Aggression",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": 1.38,
-        "fairTotalAvg": 46.0,
-        "winProbHomeAvg": 0.46,
+        "fairSpreadAvg": 1.8,
+        "fairTotalAvg": 46.2,
+        "winProbHomeAvg": 0.438,
         "edgeVsMarket": {
           "marketSpreadHome": 2.5,
           "marketTotal": 47.5,
-          "signedHomeSpreadEdge": 1.12,
-          "spreadPts": 1.12,
-          "signedTotalEdge": -1.5,
-          "totalPts": 1.5
+          "signedHomeSpreadEdge": 0.7,
+          "spreadPts": 0.7,
+          "signedTotalEdge": -1.3,
+          "totalPts": 1.3
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.025,
+        "disagreementIndex": 0.055,
         "consensusTrapFlag": true
       },
       "studioNarration": {
@@ -9143,32 +10580,136 @@
           "volatilityTier": "HIGH",
           "winProbHome": 0.42,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "75e3b8f034f0152655b94a1fff72b10e73b41d7af05a1e21f2e2ab145cad7428",
+            "runAtUtc": "2026-12-23T15:30:52Z",
+            "latencySec": 86.78,
+            "usage": {
+              "thoughtTokens": 5078,
+              "totalTokens": 13440,
+              "outputTokens": 5999,
+              "inputTokens": 7441
+            },
+            "stage1Usage": {
+              "inputTokens": 3338,
+              "outputTokens": 1945,
+              "thoughtTokens": 1647,
+              "totalTokens": 5283,
+              "latencySec": 49.45
+            },
+            "stage2Usage": {
+              "inputTokens": 4103,
+              "outputTokens": 4054,
+              "thoughtTokens": 3431,
+              "totalTokens": 8157,
+              "latencySec": 37.33
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:30:52Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "JAX",
+          "projectedScore": {
+            "away": 26,
+            "home": 22
+          },
+          "spreadLean": "JAX -3.5 \u2014 low conviction PASS (spread gate closed at 0.0 edge)",
+          "totalLean": "Under 54.0 \u2014 6.0-pt edge vs Stage 1 fair total 48.0",
+          "primaryKey": "Jacksonville's #1-ranked defense (-0.083 EPA/play) clamps Dallas' #4 offense indoors while Trevor Lawrence's concussion clearance remains the decisive swing factor.",
+          "refCall": "Alan Eck \u2014 ~14.1 flags/gm (slightly above 2026 avg) but clean primetime pacing; expect few but costly penalties that could extend JAX drives or bail out DAL in tight spots.",
+          "sentimentEdge": "AWAY +3.0 vs HOME -2.0 \u2014 JAX locker room celebrates AFC South title (10-4) vs DAL eliminated pride mode; contrarian lean on JAX focus over Dallas' 'nothing to lose' narrative.",
+          "hiddenMismatch": "JAX DB coach Anthony Perkins vs DAL WR coach Junior Adams \u2014 bracket coverage on CeeDee Lamb in the slot against banged-up DAL secondary (Durant concussion, Revel finger).",
+          "surpriseCall": {
+            "title": "Q3 Strip-Sack Avalanche & Scoop-and-Score",
+            "detail": "JAX's elite pass rush strips Prescott on consecutive Q3 drives, with one fumble scooped and returned for a defensive TD, flipping a one-score game into a two-possession lead before Dallas can respond.",
+            "ingredients": [
+              "Trevor Lawrence concussion protocol risk creating potential backup QB volatility and conservative JAX offensive script",
+              "JAX #1 defense EPA/play (-0.083 to -0.102) generating takeaways against DAL #4 offense (+0.126 EPA/play)",
+              "DAL CB Cobie Durant (concussion) and Shavon Revel Jr. (finger) injuries weakening coverage on explosive WRs",
+              "Indoor fast Matrix turf at AT&T Stadium (600 ft elevation, 0 mph wind) maximizing pass rush speed and fumble risk"
+            ],
+            "probability": "~16%"
+          },
+          "bonusSleeper": {
+            "title": "Late Pick-Six Seals Cover",
+            "detail": "If Lawrence exits mid-game, Quinn Ewers throws a late interception returned for a touchdown, cementing a JAX cover despite the QB downgrade.",
+            "probability": "~11%"
+          },
+          "stage1Prior": {
+            "fairSpread": 3.5,
+            "fairTotal": 48.0,
+            "winProbHome": 0.4,
+            "turnoverRisk": {
+              "away": "MED",
+              "home": "LOW"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "JAX #1 Def EPA/play (-0.083 to -0.102) vs DAL #4 Off EPA/play (+0.126, 49.9% success) creates elite mismatch on one side of the ball",
+              "Trevor Lawrence concussion protocol uncertainty (Quinn Ewers backup: 11/23, 80 yds, 1 INT in Week 15) introduces QB volatility for the away offense",
+              "Indoor AT&T Stadium (72\u00b0F, 0 mph wind, fast Matrix turf) eliminates weather drag and maximizes passing efficiency for both attacks",
+              "Dual historic indoor kickers (Cam Little 68-yd career long vs Brandon Aubrey 65-yd career long) extend FG range and increase late-game swing potential"
+            ],
+            "stage1Rationale": "Jacksonville's top-ranked defense and playoff seeding stakes justify a modest road number against Dallas' eliminated but explosive top-4 offense, though Lawrence's health status and primetime variance keep this in the high-volatility tier."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": 3.5,
+            "marketTotal": 54.0,
+            "signedHomeSpreadEdge": 0.0,
+            "spreadPts": 0.0,
+            "signedTotalEdge": -6.0,
+            "totalPts": 6.0,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "LOW"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.4,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "JAX",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
-          "away": 25.0,
-          "home": 22.5
+          "away": 25.2,
+          "home": 22.4
         },
         "confidenceTier": "LEAN",
         "topSurpriseCall": "Q3 Red-Zone Takeaway & Double-Score Swing Against Dak Prescott",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": 2.5,
-        "fairTotalAvg": 46.88,
-        "winProbHomeAvg": 0.42,
+        "fairSpreadAvg": 2.7,
+        "fairTotalAvg": 47.1,
+        "winProbHomeAvg": 0.416,
         "edgeVsMarket": {
           "marketSpreadHome": 3.5,
           "marketTotal": 54.0,
-          "signedHomeSpreadEdge": 1.0,
-          "spreadPts": 1.0,
-          "signedTotalEdge": -7.12,
-          "totalPts": 7.12
+          "signedHomeSpreadEdge": 0.8,
+          "spreadPts": 0.8,
+          "signedTotalEdge": -6.9,
+          "totalPts": 6.9
         },
         "volatilityTier": "HIGH",
-        "disagreementIndex": 0.056,
+        "disagreementIndex": 0.058,
         "consensusTrapFlag": true
       },
       "studioNarration": {
@@ -9765,11 +11306,114 @@
           "volatilityTier": "MOD",
           "winProbHome": 0.72,
           "grade": null
+        },
+        {
+          "modelId": "mistral-large-4",
+          "modelLabel": "Mistral Large 4",
+          "modelMeta": {
+            "provider": "mistral",
+            "requestedSpec": "mistral:mistral-large-4@medium",
+            "requestedModel": "mistral-large-4",
+            "exactModelId": "mistral-large-4",
+            "harness": "arena-cli-mistral-api",
+            "engineVersion": "3.0.0",
+            "webSearchEnabled": false,
+            "promptSha256": "fa2884b843fea8eb57ad2bd09699565d1eab89adebe6c2ef1175f443b656e8cd",
+            "runAtUtc": "2026-12-23T15:30:48Z",
+            "latencySec": 81.6,
+            "usage": {
+              "thoughtTokens": 7690,
+              "totalTokens": 15992,
+              "outputTokens": 8613,
+              "inputTokens": 7379
+            },
+            "stage1Usage": {
+              "inputTokens": 3267,
+              "outputTokens": 2841,
+              "thoughtTokens": 2581,
+              "totalTokens": 6108,
+              "latencySec": 27.96
+            },
+            "stage2Usage": {
+              "inputTokens": 4112,
+              "outputTokens": 5772,
+              "thoughtTokens": 5109,
+              "totalTokens": 9884,
+              "latencySec": 53.63
+            },
+            "effort": "medium"
+          },
+          "engineVersion": "3.0.0",
+          "status": "locked",
+          "publishedAtUtc": "2026-12-23T15:30:48Z",
+          "receiptUrl": "https://github.com/TheScottyB/nfl-game-scout/commits/main/docs/data/2026-week16-christmas.json",
+          "winnerAbbr": "DET",
+          "projectedScore": {
+            "away": 20,
+            "home": 27
+          },
+          "spreadLean": "DET -5.5 \u2014 low-conviction/PASS (edge 1.5 < 2.0 gate)",
+          "totalLean": "Under 50.5 \u2014 3.5-pt model edge vs 47.0 fair total (indoor dome, no wind/precip suppression)",
+          "primaryKey": "Detroit's #2-ranked home offense (+0.128 EPA/play, 50.5% success rate) attacks a Giants secondary depleted by Deonte Banks (concussion protocol) and Paulson Adebo (shoulder) inside Ford Field's loud dome.",
+          "refCall": "Scott Novak \u2014 ~16.4 flags/gm in 2026 creates automatic first downs that extend Detroit drives and disrupt NYG's banged-up OL communication under Ford Field noise.",
+          "sentimentEdge": "AWAY +2.5 vs HOME +4.0 \u2014 contrarian backdoor-cover appeal for NYG if Detroit lets up late, but home locker-room surge post-SNF win dominates.",
+          "hiddenMismatch": "DET STC Dave Fipp vs NYG STC Chris Horton \u2014 Detroit's coverage units exploit NYG's injury-depleted return game while Jake Bates' 59-yd indoor leg out-ranges Ben Sauls' 48-yd max.",
+          "surpriseCall": {
+            "title": "Q3 Strip-Sack Pick-Six Avalanche",
+            "detail": "J.J. McCarthy drops back against Detroit's aggressive defensive front; a strip-sack targets backup OT Francis Mauigoa's blindside, the ball pops loose and is returned 65 yards for a defensive TD, followed by a scoop-and-score on the ensuing drive, swinging the game 14-0 before halftime.",
+            "ingredients": [
+              "Rookie QB J.J. McCarthy (first career start) under heavy Ford Field crowd noise disrupting snap counts",
+              "NYG OT Francis Mauigoa (shoulder) out and G Jon Runyan (ankle) day-to-day creating backup OL pressure leaks",
+              "Detroit defensive front generating strip-sack cascades against the Giants' depleted offensive line",
+              "Scott Novak's high-penalty crew amplifying procedural chaos and extending Detroit's field position"
+            ],
+            "probability": "~12%"
+          },
+          "bonusSleeper": {
+            "title": "Blocked Punt Recovery in End Zone",
+            "detail": "Detroit's special teams unit blocks a NYG punt in the 2nd quarter and recovers it in the end zone for a defensive touchdown, extending the lead and keeping the total under 50.5.",
+            "probability": "~5%"
+          },
+          "stage1Prior": {
+            "fairSpread": -7.0,
+            "fairTotal": 47.0,
+            "winProbHome": 0.73,
+            "turnoverRisk": {
+              "away": "MED",
+              "home": "LOW"
+            },
+            "volatilityTier": "HIGH",
+            "rawEdgeFactors": [
+              "Detroit's #2-ranked home offense (+0.128 EPA/play, 50.5% success rate) attacking a Giants secondary depleted by Deonte Banks (concussion protocol) and Paulson Adebo (shoulder).",
+              "NYG offensive line instability (OT Francis Mauigoa out, G Jon Runyan day-to-day) against Detroit's defensive front elevates sack and turnover risk for rookie QB J.J. McCarthy.",
+              "Scott Novak's league-high penalty rate (~16.4 flags/gm) interacts with Ford Field crowd noise to disrupt NYG communication and extend Detroit drives via automatic first downs."
+            ],
+            "stage1Rationale": "Detroit's home offensive firepower and depth overwhelm a banged-up Giants road squad missing key weapons on both sides of the ball, despite McCarthy's recent ball security."
+          },
+          "edgeVsMarket": {
+            "marketSpreadHome": -5.5,
+            "marketTotal": 50.5,
+            "signedHomeSpreadEdge": 1.5,
+            "spreadPts": 1.5,
+            "signedTotalEdge": -3.5,
+            "totalPts": 3.5,
+            "spreadGateOpen": false,
+            "totalGateOpen": true,
+            "edgeGatePts": 2.0,
+            "totalGatePts": 2.5
+          },
+          "turnoverRisk": {
+            "away": "MED",
+            "home": "LOW"
+          },
+          "volatilityTier": "HIGH",
+          "winProbHome": 0.73,
+          "grade": null
         }
       ],
       "consensus": {
         "winnerAbbr": "DET",
-        "agreement": "4/4",
+        "agreement": "5/5",
         "isSplit": false,
         "avgScore": {
           "away": 20.0,
@@ -9778,16 +11422,16 @@
         "confidenceTier": "LOCK",
         "topSurpriseCall": "Q3 Noise-Induced Strip-Sack Scoop-and-Score",
         "engineVersion": "3.0.0",
-        "fairSpreadAvg": -6.38,
-        "fairTotalAvg": 47.38,
-        "winProbHomeAvg": 0.71,
+        "fairSpreadAvg": -6.5,
+        "fairTotalAvg": 47.3,
+        "winProbHomeAvg": 0.714,
         "edgeVsMarket": {
           "marketSpreadHome": -5.5,
           "marketTotal": 50.5,
-          "signedHomeSpreadEdge": 0.88,
-          "spreadPts": 0.88,
-          "signedTotalEdge": -3.12,
-          "totalPts": 3.12
+          "signedHomeSpreadEdge": 1.0,
+          "spreadPts": 1.0,
+          "signedTotalEdge": -3.2,
+          "totalPts": 3.2
         },
         "volatilityTier": "MOD",
         "disagreementIndex": 0.0,
